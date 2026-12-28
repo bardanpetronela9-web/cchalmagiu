@@ -11,7 +11,7 @@ export const SITE_INFO = {
     'https://www.google.com/maps/place/Centru+Cre%C8%99tin+H%C4%83lmagiu/@46.2618636,22.5768088,16.24z/data=!4m6!3m5!1s0x474f2500101bb57f:0x376054ecc633c80a!8m2!3d46.2612331!4d22.5846104!16s%2Fg%2F11nhm_ydyz?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D',
   googleMapsEmbedUrl:
     'https://maps.google.com/maps?q=46.2612331,22.5846104+(Centru%20Cre%C8%99tin%20H%C4%83lmagiu)&t=&z=16&ie=UTF8&iwloc=&output=embed',
-  streetViewImage: '/assets/aistudio/Screenshot_2026-12-28_173104_4c012695.png',
+  streetViewImage: './assets/aistudio/Screenshot_2026-12-28_173104_4c012695.png',
   email: 'cchalmagiu@yahoo.com',
   phoneDisplay: '0772 211 762',
   phoneHref: 'tel:+40772211762',
@@ -27,16 +27,16 @@ export const SITE_INFO = {
   tiktokProfileUrl: 'https://www.tiktok.com/@uncontsecund',
   tiktokLiveUrl: 'https://www.tiktok.com/@uncontsecund/live',
   tiktokEmbedUrl: 'https://www.tiktok.com/embed/@uncontsecund',
-  oilImage: '/assets/aistudio/Undelemn_sfant_10_ml_sticluta_cu_bila_de_metal_beaffd81.jpeg',
+  oilImage: './assets/aistudio/Undelemn_sfant_10_ml_sticluta_cu_bila_de_metal_beaffd81.jpeg',
 } as const;
 
 export const EDITORIAL_IMAGES = {
-  heroHall: '/src/assets/images/hero_christian_center_1798473050631.jpg',
-  building: '/src/assets/images/community_transformation_1798473051495.jpg',
-  kidsRoom: '/src/assets/images/kids_bible_program_1798473052062.jpg',
-  careHands: '/src/assets/images/community_hands_care_1798473052417.jpg',
-  tvStudio: '/src/assets/images/christian_tv_studio_1798473052683.jpg',
-  openBible: '/src/assets/images/open_bible_peace_1798473052084.jpg',
+  heroHall: './src/assets/images/hero_christian_center_1798473050631.jpg',
+  building: './src/assets/images/community_transformation_1798473051495.jpg',
+  kidsRoom: './src/assets/images/kids_bible_program_1798473052062.jpg',
+  careHands: './src/assets/images/community_hands_care_1798473052417.jpg',
+  tvStudio: './src/assets/images/christian_tv_studio_1798473052683.jpg',
+  openBible: './src/assets/images/open_bible_peace_1798473052084.jpg',
 } as const;
 
 /**

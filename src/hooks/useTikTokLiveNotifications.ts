@@ -36,8 +36,8 @@ async function sendBrowserNotification(title: string, body: string, url: string)
       if (registration && 'showNotification' in registration) {
         await registration.showNotification(title, {
           body,
-          icon: '/pwa-192x192.png',
-          badge: '/pwa-192x192.png',
+          icon: './pwa-192x192.png',
+          badge: './pwa-192x192.png',
           tag: 'tiktok-live-alert',
           data: { url },
         });
@@ -46,7 +46,7 @@ async function sendBrowserNotification(title: string, body: string, url: string)
     }
     const notif = new Notification(title, {
       body,
-      icon: '/pwa-192x192.png',
+      icon: './pwa-192x192.png',
       tag: 'tiktok-live-alert',
     });
     notif.onclick = () => {
@@ -85,6 +85,18 @@ export function useTikTokLiveNotifications() {
   const wasLiveRef = useRef<boolean>(false);
 
   const checkLiveStatus = useCallback(async () => {
+    if (
+      typeof window !== 'undefined' &&
+      window.location.hostname.endsWith('.github.io')
+    ) {
+      setLiveState((prev) => ({
+        ...prev,
+        checking: false,
+        statusSource: 'fallback',
+      }));
+      return;
+    }
+
     setLiveState((prev) => ({ ...prev, checking: true }));
     try {
       const res = await fetch('/api/tiktok-live', {
@@ -93,6 +105,8 @@ export function useTikTokLiveNotifications() {
         cache: 'no-store',
       });
       if (!res.ok) throw new Error('status');
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) throw new Error('content-type');
       const data = await res.json();
 
       const nextIsLive = Boolean(data?.isLive);
