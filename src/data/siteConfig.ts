@@ -23,6 +23,10 @@ export const SITE_INFO = {
   sisterSiteDisplay: 'luminavietv.ro',
   stripeDonateUrl: 'https://luminavietv.ro/doneaza',
   youtubeChannelUrl: 'https://www.youtube.com/@CentruCrestinH%C4%83lmagiu/shorts',
+  tiktokHandle: '@uncontsecund',
+  tiktokProfileUrl: 'https://www.tiktok.com/@uncontsecund',
+  tiktokLiveUrl: 'https://www.tiktok.com/@uncontsecund/live',
+  tiktokEmbedUrl: 'https://www.tiktok.com/embed/@uncontsecund',
   oilImage: '/assets/aistudio/Undelemn_sfant_10_ml_sticluta_cu_bila_de_metal_beaffd81.jpeg',
 } as const;
 

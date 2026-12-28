@@ -3,6 +3,8 @@ import type { PageRoute } from './types';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { CookieNotice } from './components/CookieNotice';
+import { PWAInstallBanner } from './components/PWAInstallBanner';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { BeliefsPage } from './pages/BeliefsPage';
@@ -111,6 +113,8 @@ export default function App() {
       <main className="flex-1">{renderPage()}</main>
       <Footer onNavigate={handleNavigate} />
       <CookieNotice onNavigate={handleNavigate} />
+      <PWAInstallBanner />
+      <OfflineIndicator />
     </div>
   );
 }

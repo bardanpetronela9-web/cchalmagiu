@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Centru Creștin Hălmagiu">
+  <rect width="512" height="512" rx="96" fill="#14243D"/>
+  <rect x="44" y="44" width="424" height="424" rx="68" fill="none" stroke="#C6A96E" stroke-opacity="0.35" stroke-width="6"/>
+  <rect x="234" y="128" width="44" height="256" rx="8" fill="#FAF8F3"/>
+  <rect x="156" y="196" width="200" height="42" rx="8" fill="#C6A96E"/>
+</svg>

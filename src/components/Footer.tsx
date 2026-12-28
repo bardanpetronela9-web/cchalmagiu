@@ -132,6 +132,15 @@ export function Footer({ onNavigate }: FooterProps) {
                 <span>Canalul nostru YouTube</span>
                 <ExternalLink className="w-3 h-3" aria-hidden="true" />
               </a>
+              <a
+                href={SITE_INFO.tiktokProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 text-xs font-medium text-[#FAF8F3]/85 hover:text-[#C6A96E] transition-colors"
+              >
+                <span>TikTok: {SITE_INFO.tiktokHandle}</span>
+                <ExternalLink className="w-3 h-3" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>

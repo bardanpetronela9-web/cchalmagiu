@@ -3,6 +3,7 @@ import type { PageRoute } from '../types';
 import { EDITORIAL_IMAGES, SITE_INFO, UNDELEMN_INFO } from '../data/siteConfig';
 import { SafeImage } from '../components/SafeImage';
 import { PrayerSection } from '../components/PrayerSection';
+import { TikTokLiveSection } from '../components/TikTokLiveSection';
 
 interface HomePageProps {
   onNavigate: (route: PageRoute) => void;
@@ -115,6 +116,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      {/* TikTok Channel Link, Notifications & Conditional LIVE Player */}
+      <TikTokLiveSection />
 
       {/* Featured Clickable Banner: Undelemn Sfânt (unica fotografie originală de pe prima pagină) */}
       <section className="py-16 lg:py-20 bg-[#FAF8F3]">
