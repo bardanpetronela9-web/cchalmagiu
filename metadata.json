@@ -1,0 +1,6 @@
+{
+  "name": "Centru Creștin Hălmagiu",
+  "description": "Site-ul oficial de prezentare al Asociației Centru Creștin Hălmagiu — o comunitate creștină în formare dedicată Evangheliei lui Isus Hristos și ajutorării oamenilor din zona Hălmagiu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
