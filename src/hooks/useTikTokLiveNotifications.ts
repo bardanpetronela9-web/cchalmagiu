@@ -83,12 +83,18 @@ export function useTikTokLiveNotifications() {
   );
   const [feedback, setFeedback] = useState<string>('');
   const wasLiveRef = useRef<boolean>(false);
+  const apiUnavailableRef = useRef<boolean>(false);
 
   const checkLiveStatus = useCallback(async () => {
+    if (apiUnavailableRef.current) {
+      return;
+    }
+
     if (
       typeof window !== 'undefined' &&
       window.location.hostname.endsWith('.github.io')
     ) {
+      apiUnavailableRef.current = true;
       setLiveState((prev) => ({
         ...prev,
         checking: false,
@@ -104,9 +110,26 @@ export function useTikTokLiveNotifications() {
         headers: { Accept: 'application/json' },
         cache: 'no-store',
       });
+      if (res.status === 404 || res.status === 405) {
+        apiUnavailableRef.current = true;
+        setLiveState((prev) => ({
+          ...prev,
+          checking: false,
+          statusSource: 'fallback',
+        }));
+        return;
+      }
       if (!res.ok) throw new Error('status');
       const contentType = res.headers.get('content-type') || '';
-      if (!contentType.includes('application/json')) throw new Error('content-type');
+      if (!contentType.includes('application/json')) {
+        apiUnavailableRef.current = true;
+        setLiveState((prev) => ({
+          ...prev,
+          checking: false,
+          statusSource: 'fallback',
+        }));
+        return;
+      }
       const data = await res.json();
 
       const nextIsLive = Boolean(data?.isLive);

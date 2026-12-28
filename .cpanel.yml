@@ -1,8 +1,7 @@
 ---
+# Build-ul Vite (React 19 + Vite 8) se executa automat in GitHub Actions
+# si fisierele din dist/ se incarca prin FTPS in public_html.
+# Acest fisier evita rularea comenzilor npm/Node.js indisponibile in cPanel.
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/cchalmag/public_html/
-    - /bin/mkdir -p $DEPLOYPATH
-    - npm install --legacy-peer-deps --no-audit --no-fund
-    - npm run build
-    - /bin/cp -R dist/. $DEPLOYPATH
+    - echo "Publicarea automata este gestionata prin GitHub Actions (FTPS)."
