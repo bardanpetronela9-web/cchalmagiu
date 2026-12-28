@@ -11,7 +11,7 @@ import {
 } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
-export const ADMIN_EMAIL = 'bardan.robert1982@yahoo.com';
+export const ADMIN_EMAIL = 'bardan.robert1982@gmail.com';
 
 // Exact schema boundaries synchronized with firebase-blueprint.json & firestore.rules
 export const MESSAGE_LIMITS = {

@@ -4,7 +4,7 @@
 - `/messages/{messageId}`:
   - Public visitors may **only create** valid messages (`type` in `['prayer', 'contact']`, `consent == true`, `status == 'unread'`, `createdAt == request.time`, no extra keys, all string lengths strictly bounded).
   - For `contact` messages, `name` must be non-empty (`>= 1`). For `prayer` messages, `name` and `contact` may be empty (anonymous prayer allowed).
-  - Only a verified administrator (`bardan.robert1982@yahoo.com` with `email_verified == true`, or a document in `/admins/{uid}`) may **read, list, update status, or delete** messages.
+  - Only a verified administrator (`bardan.robert1982@gmail.com` with `email_verified == true`, or a document in `/admins/{uid}`) may **read, list, update status, or delete** messages.
   - Admins updating a message may only modify `['status', 'updatedAt']`, preserving `createdAt`, `type`, `name`, `contact`, `subject`, `message`, and `consent`, with `updatedAt == request.time`.
 - `/admins/{adminUid}`:
   - Never writable from client SDKs.
@@ -14,7 +14,7 @@
 ## 2. The "Dirty Dozen" Adversarial Payloads (all MUST return `PERMISSION_DENIED`)
 1. **Unauthenticated read/list** on `/messages` or `/messages/abc123`.
 2. **Non-admin Google user read/list** (`other@gmail.com`, `email_verified: true`) on `/messages`.
-3. **Spoofed unverified admin read** (`bardan.robert1982@yahoo.com`, `email_verified: false`) on `/messages`.
+3. **Spoofed unverified admin read** (`bardan.robert1982@gmail.com`, `email_verified: false`) on `/messages`.
 4. **Ghost field injection** on create (`isAdmin: true` or `extra: "x"`).
 5. **Pre-approved / skipped status** on create (`status: "read"` or `status: "archived"`).
 6. **Missing GDPR consent** on create (`consent: false`).
