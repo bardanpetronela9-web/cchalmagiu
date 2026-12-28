@@ -120,7 +120,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* TikTok Channel Link, Notifications & Conditional LIVE Player */}
       <TikTokLiveSection />
 
-      {/* Featured Clickable Banner: Undelemn Sfânt (unica fotografie originală de pe prima pagină) */}
+      {/* Featured Clickable Banner: Undelemn Special Biblic (unica fotografie originală de pe prima pagină) */}
       <section className="py-16 lg:py-20 bg-transparent">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <button
@@ -132,7 +132,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div className="lg:col-span-5 relative aspect-[4/3] lg:aspect-auto min-h-[260px] overflow-hidden bg-[var(--surface-image-bg)]">
                 <SafeImage
                   src={UNDELEMN_INFO.image}
-                  alt="Undelemn Sfânt 10 ml — sticluță cu bilă metalică și cele 5 componente biblice"
+                  alt="Undelemn Special Biblic 10 ml — sticluță cu bilă metalică și cele 5 componente biblice"
                   loading="eager"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
@@ -142,7 +142,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   Dar de recunoștință pentru primii donatori · {UNDELEMN_INFO.scriptureRef}
                 </div>
                 <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[var(--text-primary)] leading-tight">
-                  Donează minim 250 Lei și primești gratuit Undelemn Sfânt (10 ml)
+                  Donează minim 250 Lei și primești gratuit Undelemn Special Biblic (10 ml)
                 </h2>
                 <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl">
                   Pregătit conform Scripturii din cele 5 componente în cantități

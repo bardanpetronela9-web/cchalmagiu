@@ -184,7 +184,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
                   </h2>
                   <p>
                     Donațiile sunt complet voluntare și susțin activitățile
-                    statutare ale asociației. Undelemnul Sfânt (10 ml) nu se
+                    statutare ale asociației. Undelemnul Special Biblic (10 ml) nu se
                     vinde și nu constituie un produs comercial; este oferit
                     gratuit ca gest de recunoștință pentru primii donatori care
                     sprijină centrul cu minim 250 Lei.

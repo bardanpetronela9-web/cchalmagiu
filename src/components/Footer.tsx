@@ -66,7 +66,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 { label: 'Videoclipuri', route: '/videoclipuri' as PageRoute },
                 { label: 'Susține-ne', route: '/sustine-ne' as PageRoute },
                 { label: 'Donații (IBAN și card)', route: '/donatii' as PageRoute },
-                { label: 'Undelemn Sfânt (10 ml)', route: '/undelemn-sfant' as PageRoute },
+                { label: 'Undelemn Special Biblic (10 ml)', route: '/undelemn-sfant' as PageRoute },
                 { label: 'Contact și rugăciune', route: '/contact' as PageRoute },
               ].map((link) => (
                 <li key={link.route}>

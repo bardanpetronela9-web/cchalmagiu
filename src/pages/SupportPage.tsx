@@ -67,7 +67,7 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
                   onClick={() => onNavigate('/undelemn-sfant')}
                   className="px-6 py-3.5 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:bg-[var(--surface-card)] rounded-md transition-colors cursor-pointer"
                 >
-                  Darul Undelemn Sfânt (10 ml)
+                  Darul Undelemn Special Biblic (10 ml)
                 </button>
               </div>
             </div>
@@ -125,7 +125,7 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
               <div className="md:col-span-4 aspect-[4/3] md:aspect-auto bg-[var(--surface-image-bg)]">
                 <SafeImage
                   src={UNDELEMN_INFO.image}
-                  alt="Undelemn Sfânt 10 ml"
+                  alt="Undelemn Special Biblic 10 ml"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -134,7 +134,7 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
                   Semn de recunoștință
                 </div>
                 <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
-                  Undelemn Sfânt (10 ml) gratuit pentru donații de minim 250 Lei
+                  Undelemn Special Biblic (10 ml) gratuit pentru donații de minim 250 Lei
                 </h3>
                 <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                   Pregătit din cele 5 componente biblice. Nu se vinde — este

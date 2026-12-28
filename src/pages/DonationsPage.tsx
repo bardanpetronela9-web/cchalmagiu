@@ -228,7 +228,7 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
               <div className="lg:col-span-4 aspect-[4/3] lg:aspect-auto bg-[var(--surface-image-bg)]">
                 <SafeImage
                   src={UNDELEMN_INFO.image}
-                  alt="Undelemn Sfânt 10 ml pentru primii donatori"
+                  alt="Undelemn Special Biblic 10 ml pentru primii donatori"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -237,7 +237,7 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
                   Dar gratuit pentru primii donatori
                 </div>
                 <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
-                  Ai donat minim 250 Lei? Îți oferim gratuit Undelemn Sfânt (10 ml).
+                  Ai donat minim 250 Lei? Îți oferim gratuit Undelemn Special Biblic (10 ml).
                 </h3>
                 <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                   După ce ai efectuat donația, trimite-ne pe email ({SITE_INFO.email})

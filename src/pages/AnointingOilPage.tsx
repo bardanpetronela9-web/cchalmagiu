@@ -22,7 +22,7 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
     [
       'Bună ziua, Asociația Centru Creștin Hălmagiu,',
       '',
-      'Am efectuat o donație de minim 250 Lei pentru susținerea Centrului Creștin Hălmagiu și doresc să primesc gratuit sticluța de Undelemn Sfânt (10 ml).',
+      'Am efectuat o donație de minim 250 Lei pentru susținerea Centrului Creștin Hălmagiu și doresc să primesc gratuit sticluța de Undelemn Special Biblic (10 ml).',
       '',
       `Nume și prenume: ${fullName.trim()}`,
       `Adresă completă de livrare: ${address.trim()}`,
@@ -37,7 +37,7 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
     ].join('\n');
 
   const mailtoHref = `mailto:${SITE_INFO.email}?subject=${encodeURIComponent(
-    `Date livrare Undelemn Sfânt - ${fullName.trim() || 'Donator'}`
+    `Date livrare Undelemn Special Biblic - ${fullName.trim() || 'Donator'}`
   )}&body=${encodeURIComponent(buildEmailBody())}`;
 
   const whatsappHref = `${SITE_INFO.whatsappHref}?text=${encodeURIComponent(
@@ -80,7 +80,7 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
                 <div className="aspect-[4/3] lg:aspect-auto lg:h-full min-h-[340px] rounded-md overflow-hidden bg-[var(--surface-image-bg)] border border-[var(--border-subtle)]">
                   <SafeImage
                     src={UNDELEMN_INFO.image}
-                    alt="Undelemn Sfânt 10 ml sticluță cu bilă metalică și cele 5 ingrediente biblice"
+                    alt="Undelemn Special Biblic 10 ml sticluță cu bilă metalică și cele 5 ingrediente biblice"
                     loading="eager"
                     className="w-full h-full object-cover"
                   />

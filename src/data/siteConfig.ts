@@ -90,7 +90,7 @@ export const BANK_ACCOUNTS: BankAccount[] = [
 ];
 
 export const UNDELEMN_INFO = {
-  title: 'Undelemn Sfânt — 10 ml',
+  title: 'Undelemn Special Biblic — 10 ml',
   subtitle: 'Un dar de recunoștință pentru primii donatori ai Centrului Creștin Hălmagiu',
   minDonationRon: 250,
   volume: '10 ml (sticlă cu bilă metalică aplicatoare)',
@@ -142,7 +142,7 @@ export const PRIMARY_NAV: NavGroup[] = [
     children: [
       { label: 'Slujiri și proiecte', route: '/slujiri-si-proiecte', description: 'Lucrarea noastră în zona Hălmagiu' },
       { label: 'Televiziunea creștină', route: '/televiziunea-crestina', description: 'Proiectul Lumina Vie TV' },
-      { label: 'Undelemn Sfânt (dar)', route: '/undelemn-sfant', description: 'Sticluță de 10 ml pentru primii donatori' },
+      { label: 'Undelemn Special Biblic (dar)', route: '/undelemn-sfant', description: 'Sticluță de 10 ml pentru primii donatori' },
     ],
   },
   {

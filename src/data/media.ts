@@ -8,7 +8,7 @@ export const PHOTOS: PhotoItem[] = [
   {
     id: 'undelemn-sfant-10ml',
     src: './assets/aistudio/Undelemn_sfant_10_ml_sticluta_cu_bila_de_metal_beaffd81.jpeg',
-    title: 'Undelemn Sfânt — 10 ml',
+    title: 'Undelemn Special Biblic — 10 ml',
     caption: 'Sticluță de 10 ml cu bilă metalică, pregătită cu cele 5 componente biblice.',
     category: 'undelemn',
     featured: true,
@@ -183,5 +183,5 @@ export const PHOTO_CATEGORIES: { id: 'toate' | 'comunitate' | 'renovare' | 'copi
   { id: 'comunitate', label: 'Comunitate și închinare' },
   { id: 'renovare', label: 'Renovarea centrului' },
   { id: 'copii', label: 'Programe copii' },
-  { id: 'undelemn', label: 'Undelemn Sfânt' },
+  { id: 'undelemn', label: 'Undelemn Special Biblic' },
 ];
