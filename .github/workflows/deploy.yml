@@ -59,7 +59,7 @@ jobs:
           protocol: ftps
           port: 21
           security: loose
-          local-dir: ./dist/
+          dist/
           server-dir: ${{ vars.FTP_SERVER_DIR || './public_html/' }}
           dangerous-clean-slate: false
           exclude: |
