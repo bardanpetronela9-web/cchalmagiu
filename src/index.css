@@ -2,8 +2,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "DM Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "DM Sans", system-ui, -apple-system, sans-serif;
 
   --color-cream: #EFF7FE;
   --color-cream-soft: #E0F0FC;
@@ -89,6 +89,7 @@
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-serif);
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 

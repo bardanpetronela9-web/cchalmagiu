@@ -1,0 +1,102 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global hardened helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedAdminEmail() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'bardan.robert1982@yahoo.com';
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        isVerifiedAdminEmail() ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Entity Validation Blueprints (no resource/diff calls inside!) ---
+    function isValidMessageFields(data) {
+      return (data.type == 'prayer' || data.type == 'contact')
+        && data.name is string && data.name.size() <= 120
+        && (data.type != 'contact' || data.name.size() >= 1)
+        && data.contact is string && data.contact.size() <= 160
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 160
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 4000
+        && data.consent is bool && data.consent == true
+        && (data.status == 'unread' || data.status == 'read' || data.status == 'archived')
+        && data.createdAt is timestamp;
+    }
+
+    function isValidMessageCreate(data) {
+      return data.keys().hasAll(['type', 'name', 'contact', 'subject', 'message', 'consent', 'status', 'createdAt'])
+        && data.keys().hasOnly(['type', 'name', 'contact', 'subject', 'message', 'consent', 'status', 'createdAt'])
+        && isValidMessageFields(data)
+        && data.status == 'unread'
+        && data.createdAt == request.time;
+    }
+
+    function isValidMessageUpdate(data) {
+      return data.keys().hasAll(['type', 'name', 'contact', 'subject', 'message', 'consent', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['type', 'name', 'contact', 'subject', 'message', 'consent', 'status', 'createdAt', 'updatedAt'])
+        && isValidMessageFields(data)
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    // --- Collections ---
+    match /messages/{messageId} {
+      // Only verified admin can read or list visitor messages (contains PII).
+      allow get: if isSignedIn() && isValidId(messageId) && isAdmin();
+      allow list: if isSignedIn() && isAdmin();
+
+      // Public visitors may submit validated prayer requests or contact messages.
+      allow create: if isValidId(messageId) && isValidMessageCreate(incoming());
+
+      // Only verified admin may update message status, keeping original fields immutable.
+      allow update: if isSignedIn()
+        && isValidId(messageId)
+        && isValidMessageUpdate(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && incoming().createdAt == existing().createdAt
+        && incoming().type == existing().type
+        && incoming().name == existing().name
+        && incoming().contact == existing().contact
+        && incoming().subject == existing().subject
+        && incoming().message == existing().message
+        && incoming().consent == existing().consent
+        && isAdmin();
+
+      // Only verified admin may delete messages.
+      allow delete: if isSignedIn() && isValidId(messageId) && isAdmin();
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && isValidId(adminUid) && (request.auth.uid == adminUid || isAdmin());
+      allow list: if isSignedIn() && isAdmin();
+      allow create, update, delete: if false;
+    }
+  }
+}

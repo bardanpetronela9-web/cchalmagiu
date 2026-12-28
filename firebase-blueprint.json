@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "Message": {
+      "title": "Message",
+      "description": "Mesaj primit de la vizitatorii site-ului prin formularul de contact sau cererea de rugaciune.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["prayer", "contact"],
+          "description": "Tipul mesajului: cerere de rugaciune sau mesaj de contact."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Numele expeditorului (optional pentru cereri anonime de rugaciune)."
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160,
+          "description": "Email sau telefon (optional pentru cereri anonime de rugaciune)."
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Subiectul mesajului."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "description": "Continutul mesajului."
+        },
+        "consent": {
+          "type": "boolean",
+          "description": "Acordul explicit GDPR al expeditorului."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["unread", "read", "archived"],
+          "description": "Starea mesajului in panoul de administrare."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data si ora serverului la care a fost creat mesajul."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data si ora serverului la ultima actualizare a starii."
+        }
+      },
+      "required": ["type", "name", "contact", "subject", "message", "consent", "status", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Inregistrare de rol administrator gestionata exclusiv in consola Firebase.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Adresa de email a administratorului."
+        }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Colectia privata de mesaje primite de la vizitatori (creare publica validata, citire/actualizare/stergere exclusiv admin)."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Colectia de UID-uri de administratori autorizati (nemodificabila din client)."
+    }
+  }
+}

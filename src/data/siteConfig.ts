@@ -31,7 +31,7 @@ export const SITE_INFO = {
 } as const;
 
 export const EDITORIAL_IMAGES = {
-  heroHall: './src/assets/images/hero_christian_center_1798473050631.jpg',
+  heroHall: './src/assets/images/hero_realistic_community_1798483911307.jpg',
   building: './src/assets/images/community_transformation_1798473051495.jpg',
   kidsRoom: './src/assets/images/kids_bible_program_1798473052062.jpg',
   careHands: './src/assets/images/community_hands_care_1798473052417.jpg',

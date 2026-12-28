@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Check, Copy, Mail, MessageCircle, Send } from 'lucide-react';
 import type { PageRoute } from '../types';
 import { SITE_INFO } from '../data/siteConfig';
+import { MESSAGE_LIMITS, submitVisitorMessage } from '../lib/firebase';
 
 interface PrayerSectionProps {
   onNavigate: (route: PageRoute) => void;
@@ -14,6 +15,7 @@ export function PrayerSection({ onNavigate, compact = false }: PrayerSectionProp
   const [message, setMessage] = useState('');
   const [consent, setConsent] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -40,7 +42,7 @@ export function PrayerSection({ onNavigate, compact = false }: PrayerSectionProp
     `Cerere de rugăciune (${name.trim() || 'Anonim'}):\n${message.trim()}`
   )}`;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!message.trim()) {
       setError('Te rugăm să scrii motivul pentru care dorești să ne rugăm.');
@@ -51,12 +53,24 @@ export function PrayerSection({ onNavigate, compact = false }: PrayerSectionProp
       return;
     }
     setError('');
-    setSubmitted(true);
-
-    // Trigger user's email client pre-addressed to cchalmagiu@yahoo.com
-    const link = document.createElement('a');
-    link.href = mailtoUrl;
-    link.click();
+    setSubmitting(true);
+    try {
+      await submitVisitorMessage({
+        type: 'prayer',
+        name,
+        contact,
+        subject: `Cerere de rugăciune${name.trim() ? ` - ${name.trim()}` : ''}`,
+        message,
+        consent: true,
+      });
+      setSubmitted(true);
+    } catch {
+      setError(
+        `Nu am putut salva cererea în acest moment. Încearcă din nou sau trimite-o direct pe ${SITE_INFO.email} ori pe WhatsApp.`
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleCopy = async () => {
@@ -122,6 +136,7 @@ export function PrayerSection({ onNavigate, compact = false }: PrayerSectionProp
                     <input
                       id="prayer-name"
                       type="text"
+                      maxLength={MESSAGE_LIMITS.nameMax}
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Poți lăsa necompletat"
@@ -138,6 +153,7 @@ export function PrayerSection({ onNavigate, compact = false }: PrayerSectionProp
                     <input
                       id="prayer-contact"
                       type="text"
+                      maxLength={MESSAGE_LIMITS.contactMax}
                       value={contact}
                       onChange={(e) => setContact(e.target.value)}
                       placeholder="Dacă dorești un răspuns"
@@ -157,6 +173,7 @@ export function PrayerSection({ onNavigate, compact = false }: PrayerSectionProp
                     id="prayer-message"
                     rows={5}
                     required
+                    maxLength={MESSAGE_LIMITS.messageMax}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Scrie aici pentru ce dorești să ne rugăm..."
@@ -197,10 +214,11 @@ export function PrayerSection({ onNavigate, compact = false }: PrayerSectionProp
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-md transition-colors cursor-pointer"
+                    disabled={submitting}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] disabled:opacity-60 rounded-md transition-colors cursor-pointer"
                   >
                     <Send className="w-4 h-4" aria-hidden="true" />
-                    <span>Trimite cererea de rugăciune</span>
+                    <span>{submitting ? 'Se trimite...' : 'Trimite cererea de rugăciune'}</span>
                   </button>
                   <a
                     href={whatsappUrl}
@@ -217,19 +235,19 @@ export function PrayerSection({ onNavigate, compact = false }: PrayerSectionProp
               <div className="space-y-5 animate-fade-in">
                 <div className="space-y-2">
                   <div className="text-xs font-semibold tracking-wider text-[var(--accent-forest)] dark:text-[#7FD1B2]">
-                    Cerere pregătită pentru trimitere
+                    Cerere înregistrată
                   </div>
                   <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     Mulțumim că ne-ai scris. Ne rugăm pentru tine!
                   </h3>
                   <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                    Aplicația ta de email a fost deschisă automat cu mesajul
-                    pregătit către{' '}
+                    Cererea ta a fost salvată în siguranță pentru echipa
+                    Centrului Creștin Hălmagiu. Dacă dorești, ne-o poți trimite
+                    și direct pe email (
                     <span className="font-medium text-[var(--text-primary)]">
                       {SITE_INFO.email}
                     </span>
-                    . Dacă nu s-a deschis automat, folosește butoanele de mai
-                    jos.
+                    ) sau pe WhatsApp.
                   </p>
                 </div>
 
@@ -239,7 +257,7 @@ export function PrayerSection({ onNavigate, compact = false }: PrayerSectionProp
                     className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAF8F3] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-md transition-colors"
                   >
                     <Mail className="w-4 h-4" aria-hidden="true" />
-                    <span>Deschide emailul din nou</span>
+                    <span>Trimite și pe email</span>
                   </a>
                   <a
                     href={whatsappUrl}

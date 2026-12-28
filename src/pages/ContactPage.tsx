@@ -5,6 +5,7 @@ import { EDITORIAL_IMAGES, SITE_INFO } from '../data/siteConfig';
 import { PageIntro } from '../components/PageIntro';
 import { PrayerSection } from '../components/PrayerSection';
 import { SafeImage } from '../components/SafeImage';
+import { MESSAGE_LIMITS, submitVisitorMessage } from '../lib/firebase';
 
 interface ContactPageProps {
   onNavigate: (route: PageRoute) => void;
@@ -18,6 +19,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState('');
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const buildBody = () =>
     [
@@ -31,7 +33,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     subject.trim() || `Mesaj de contact - ${name.trim()}`
   )}&body=${encodeURIComponent(buildBody())}`;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !message.trim()) {
       setError('Te rugăm să completezi numele și mesajul.');
@@ -42,11 +44,24 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
       return;
     }
     setError('');
-    setSent(true);
-
-    const a = document.createElement('a');
-    a.href = mailtoUrl;
-    a.click();
+    setSubmitting(true);
+    try {
+      await submitVisitorMessage({
+        type: 'contact',
+        name,
+        contact: emailOrPhone,
+        subject: subject.trim() || `Mesaj de contact - ${name.trim()}`,
+        message,
+        consent: true,
+      });
+      setSent(true);
+    } catch {
+      setError(
+        `Nu am putut salva mesajul în acest moment. Încearcă din nou sau scrie-ne direct la ${SITE_INFO.email}.`
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -189,6 +204,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                         id="contact-name"
                         type="text"
                         required
+                        maxLength={MESSAGE_LIMITS.nameMax}
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         className="w-full px-3.5 py-2.5 text-sm bg-[var(--surface-input)] border border-[var(--border-subtle)] rounded-md text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-none"
@@ -204,6 +220,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       <input
                         id="contact-info"
                         type="text"
+                        maxLength={MESSAGE_LIMITS.contactMax}
                         value={emailOrPhone}
                         onChange={(e) => setEmailOrPhone(e.target.value)}
                         className="w-full px-3.5 py-2.5 text-sm bg-[var(--surface-input)] border border-[var(--border-subtle)] rounded-md text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-none"
@@ -221,6 +238,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     <input
                       id="contact-subject"
                       type="text"
+                      maxLength={MESSAGE_LIMITS.subjectMax}
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
                       placeholder="Ex: Întrebare despre întâlniri, donații, voluntariat"
@@ -239,6 +257,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       id="contact-message"
                       rows={5}
                       required
+                      maxLength={MESSAGE_LIMITS.messageMax}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       className="w-full px-3.5 py-2.5 text-sm bg-[var(--surface-input)] border border-[var(--border-subtle)] rounded-md text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-none resize-y"
@@ -274,20 +293,22 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[var(--btn-navy-bg)] hover:bg-[var(--btn-navy-hover)] rounded-md transition-colors cursor-pointer"
+                    disabled={submitting}
+                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[var(--btn-navy-bg)] hover:bg-[var(--btn-navy-hover)] disabled:opacity-60 rounded-md transition-colors cursor-pointer"
                   >
                     <Send className="w-4 h-4" aria-hidden="true" />
-                    <span>Trimite mesajul</span>
+                    <span>{submitting ? 'Se trimite...' : 'Trimite mesajul'}</span>
                   </button>
                 </form>
               ) : (
                 <div className="space-y-4 animate-fade-in">
                   <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
-                    Mesajul a fost pregătit pentru {SITE_INFO.email}
+                    Mulțumim! Mesajul tău a fost salvat.
                   </h3>
                   <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                    Dacă aplicația de email nu s-a deschis automat, folosește
-                    linkul de mai jos sau scrie-ne pe WhatsApp.
+                    Echipa Centrului Creștin Hălmagiu a primit mesajul tău în
+                    siguranță. Dacă dorești, poți trimite o copie și pe email
+                    la {SITE_INFO.email} sau scrie-ne pe WhatsApp.
                   </p>
                   <div className="flex flex-wrap gap-3">
                     <a
@@ -295,7 +316,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAF8F3] bg-[var(--btn-navy-bg)] rounded-md"
                     >
                       <Mail className="w-4 h-4" aria-hidden="true" />
-                      <span>Deschide emailul</span>
+                      <span>Trimite și pe email</span>
                     </a>
                     <a
                       href={SITE_INFO.whatsappHref}

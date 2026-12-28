@@ -75,9 +75,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div className="relative w-full aspect-[16/10] lg:aspect-auto lg:h-full min-h-[320px] rounded-md overflow-hidden bg-[var(--surface-image-bg)]">
                 <SafeImage
                   src={EDITORIAL_IMAGES.heroHall}
-                  alt="Sală luminoasă și primitoare de comunitate creștină cu Biblia deschisă"
+                  alt="Întâlnire comunitară duminicală într-o sală primitoare, cu oameni ascultând predicarea din Biblie"
                   loading="eager"
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-[50%_25%]"
                 />
               </div>
             </div>
@@ -119,49 +119,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       {/* TikTok Channel Link, Notifications & Conditional LIVE Player */}
       <TikTokLiveSection />
-
-      {/* Featured Clickable Banner: Undelemn Special Biblic (unica fotografie originală de pe prima pagină) */}
-      <section className="py-16 lg:py-20 bg-transparent">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <button
-            type="button"
-            onClick={() => onNavigate('/undelemn-sfant')}
-            className="group w-full text-left bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] rounded-md overflow-hidden transition-colors cursor-pointer"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-5 relative aspect-[4/3] lg:aspect-auto min-h-[260px] overflow-hidden bg-[var(--surface-image-bg)]">
-                <SafeImage
-                  src={UNDELEMN_INFO.image}
-                  alt="Undelemn Special Biblic 10 ml — sticluță cu bilă metalică și cele 5 componente biblice"
-                  loading="eager"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4">
-                <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
-                  Dar de recunoștință pentru primii donatori · {UNDELEMN_INFO.scriptureRef}
-                </div>
-                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[var(--text-primary)] leading-tight">
-                  Donează minim 250 Lei și primești gratuit Undelemn Special Biblic (10 ml)
-                </h2>
-                <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl">
-                  Pregătit conform Scripturii din cele 5 componente în cantități
-                  proporționate biblic. Nu se vinde — este oferit gratuit ca
-                  semn de recunoștință pentru susținerea Centrului Creștin
-                  Hălmagiu. Transportul este gratuit pe teritoriul României.
-                </p>
-                <div className="pt-2 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2] group-hover:text-[var(--text-primary)] transition-colors">
-                  <span>Vezi toate detaliile și modul de primire</span>
-                  <ArrowRight
-                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </div>
-              </div>
-            </div>
-          </button>
-        </div>
-      </section>
 
       {/* Auto-service transformation story with cohesive generic building image */}
       <section className="py-16 lg:py-24 bg-[var(--surface-band)] border-y border-[var(--border-subtle)]">
@@ -334,6 +291,48 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
             </article>
           </div>
+        </div>
+      </section>
+
+      {/* Featured Clickable Banner: Undelemn Special Biblic — chiar înainte de secțiunea de rugăciune */}
+      <section className="py-16 lg:py-20 bg-transparent border-t border-[var(--border-subtle)]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <button
+            type="button"
+            onClick={() => onNavigate('/undelemn-sfant')}
+            className="group w-full text-left bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] rounded-md overflow-hidden transition-colors cursor-pointer"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              <div className="lg:col-span-5 relative aspect-[4/3] lg:aspect-auto min-h-[260px] overflow-hidden bg-[var(--surface-image-bg)]">
+                <SafeImage
+                  src={UNDELEMN_INFO.image}
+                  alt="Undelemn Special Biblic 10 ml — sticluță cu bilă metalică și cele 5 componente biblice"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-4">
+                <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
+                  Dar de recunoștință pentru primii donatori · {UNDELEMN_INFO.scriptureRef}
+                </div>
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[var(--text-primary)] leading-tight">
+                  Donează minim 250 Lei și primești gratuit Undelemn Special Biblic (10 ml)
+                </h2>
+                <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl">
+                  Pregătit conform Scripturii din cele 5 componente în cantități
+                  proporționate biblic. Nu se vinde — este oferit gratuit ca
+                  semn de recunoștință pentru susținerea Centrului Creștin
+                  Hălmagiu. Transportul este gratuit pe teritoriul României.
+                </p>
+                <div className="pt-2 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2] group-hover:text-[var(--text-primary)] transition-colors">
+                  <span>Vezi toate detaliile și modul de primire</span>
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+            </div>
+          </button>
         </div>
       </section>
 

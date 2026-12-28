@@ -20,6 +20,8 @@ import { DonationsPage } from './pages/DonationsPage';
 import { AnointingOilPage } from './pages/AnointingOilPage';
 import { ContactPage } from './pages/ContactPage';
 import { LegalPage } from './pages/LegalPage';
+import { AdminPage } from './pages/AdminPage';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 const VALID_ROUTES: PageRoute[] = [
   '/',
@@ -39,6 +41,7 @@ const VALID_ROUTES: PageRoute[] = [
   '/politica-cookies',
   '/termeni-si-conditii',
   '/disclaimer-si-acord-media',
+  '/admin',
 ];
 
 function getRouteFromHash(): PageRoute {
@@ -109,19 +112,33 @@ export default function App() {
     }
   };
 
+  if (route === '/admin') {
+    return (
+      <ErrorBoundary>
+        <AdminPage
+          onNavigate={handleNavigate}
+          isDark={isDark}
+          onToggleTheme={toggleTheme}
+        />
+      </ErrorBoundary>
+    );
+  }
+
   return (
-    <div className="min-h-screen flex flex-col text-[var(--text-primary)]">
-      <Header
-        currentRoute={route}
-        onNavigate={handleNavigate}
-        isDark={isDark}
-        onToggleTheme={toggleTheme}
-      />
-      <main className="flex-1">{renderPage()}</main>
-      <Footer onNavigate={handleNavigate} />
-      <CookieNotice onNavigate={handleNavigate} />
-      <PWAInstallBanner />
-      <OfflineIndicator />
-    </div>
+    <ErrorBoundary>
+      <div className="min-h-screen flex flex-col text-[var(--text-primary)]">
+        <Header
+          currentRoute={route}
+          onNavigate={handleNavigate}
+          isDark={isDark}
+          onToggleTheme={toggleTheme}
+        />
+        <main className="flex-1">{renderPage()}</main>
+        <Footer onNavigate={handleNavigate} />
+        <CookieNotice onNavigate={handleNavigate} />
+        <PWAInstallBanner />
+        <OfflineIndicator />
+      </div>
+    </ErrorBoundary>
   );
 }

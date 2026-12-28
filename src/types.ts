@@ -15,7 +15,8 @@ export type PageRoute =
   | '/politica-de-confidentialitate'
   | '/politica-cookies'
   | '/termeni-si-conditii'
-  | '/disclaimer-si-acord-media';
+  | '/disclaimer-si-acord-media'
+  | '/admin';
 
 export interface BankAccount {
   id: string;
