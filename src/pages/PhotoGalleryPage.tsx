@@ -48,10 +48,10 @@ export function PhotoGalleryPage({ onNavigate }: PhotoGalleryPageProps) {
         onNavigate={onNavigate}
       />
 
-      <section className="py-14 lg:py-20 bg-[#FAF8F3]">
+      <section className="py-14 lg:py-20 bg-transparent">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
           {/* Interactive Category Filter Buttons */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E7E0D2] pb-5">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
             <div
               role="tablist"
               aria-label="Filtrează fotografiile"
@@ -71,8 +71,8 @@ export function PhotoGalleryPage({ onNavigate }: PhotoGalleryPageProps) {
                     }}
                     className={`px-4 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                       selected
-                        ? 'bg-[#14243D] text-[#FAF8F3]'
-                        : 'bg-white text-[#4A5A70] border border-[#E7E0D2] hover:text-[#14243D]'
+                        ? 'bg-[var(--btn-navy-bg)] text-[#FAF8F3]'
+                        : 'bg-[var(--surface-card)] text-[var(--text-muted)] border border-[var(--border-subtle)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     {cat.label}
@@ -80,7 +80,7 @@ export function PhotoGalleryPage({ onNavigate }: PhotoGalleryPageProps) {
                 );
               })}
             </div>
-            <div className="text-xs text-[#4A5A70] tabular-nums">
+            <div className="text-xs text-[var(--text-muted)] tabular-nums">
               {filtered.length}{' '}
               {filtered.length === 1 ? 'fotografie' : 'fotografii'}
             </div>
@@ -93,7 +93,7 @@ export function PhotoGalleryPage({ onNavigate }: PhotoGalleryPageProps) {
                 <button
                   type="button"
                   onClick={() => setActiveIndex(index)}
-                  className="relative aspect-[4/3] rounded-md overflow-hidden bg-[#EFEAE0] text-left cursor-pointer focus-visible:outline-2"
+                  className="relative aspect-[4/3] rounded-md overflow-hidden bg-[var(--surface-image-bg)] text-left cursor-pointer focus-visible:outline-2"
                 >
                   <SafeImage
                     src={photo.src}
@@ -102,10 +102,10 @@ export function PhotoGalleryPage({ onNavigate }: PhotoGalleryPageProps) {
                   />
                 </button>
                 <figcaption className="pt-3 space-y-1">
-                  <div className="font-serif text-lg font-semibold text-[#14243D] leading-snug">
+                  <div className="font-serif text-lg font-semibold text-[var(--text-primary)] leading-snug">
                     {photo.title}
                   </div>
-                  <p className="text-xs text-[#4A5A70] leading-relaxed">
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                     {photo.caption}
                   </p>
                 </figcaption>
@@ -114,15 +114,15 @@ export function PhotoGalleryPage({ onNavigate }: PhotoGalleryPageProps) {
           </div>
 
           {/* Note about separate Video Gallery */}
-          <div className="pt-10 border-t border-[#E7E0D2] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-sm text-[#4A5A70]">
+          <div className="pt-10 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-sm text-[var(--text-muted)]">
               Materialele video sunt organizate separat și vom continua să
               adăugăm imagini noi pe măsură ce lucrările avansează.
             </p>
             <button
               type="button"
               onClick={() => onNavigate('/videoclipuri')}
-              className="px-5 py-2.5 text-sm font-medium text-[#14243D] border border-[#14243D]/25 hover:bg-white rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto"
+              className="px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:bg-[var(--surface-card)] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto"
             >
               Vezi galeria video
             </button>

@@ -18,11 +18,11 @@ export function CommunityHelpPage({ onNavigate }: CommunityHelpPageProps) {
         onNavigate={onNavigate}
       />
 
-      <section className="py-16 lg:py-24 bg-[#FAF8F3]">
+      <section className="py-16 lg:py-24 bg-transparent">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-7 space-y-6 text-[#14243D]/90 leading-[1.78]">
-              <h2 className="font-serif text-3xl font-semibold text-[#14243D]">
+            <div className="lg:col-span-7 space-y-6 text-[var(--text-body)] leading-[1.78]">
+              <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">
                 Sprijinirea persoanelor cu dizabilități
               </h2>
               <p>
@@ -33,7 +33,7 @@ export function CommunityHelpPage({ onNavigate }: CommunityHelpPageProps) {
                 unde nimeni nu se simte uitat sau marginalizat.
               </p>
 
-              <h2 className="font-serif text-3xl font-semibold text-[#14243D] pt-2">
+              <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)] pt-2">
                 Sprijin moral, spiritual și ajutor practic
               </h2>
               <p>
@@ -44,11 +44,11 @@ export function CommunityHelpPage({ onNavigate }: CommunityHelpPageProps) {
                 practic în limita posibilităților noastre.
               </p>
 
-              <div className="pt-6 border-t border-[#E7E0D2] space-y-3">
-                <h3 className="font-serif text-2xl font-semibold text-[#14243D]">
+              <div className="pt-6 border-t border-[var(--border-subtle)] space-y-3">
+                <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                   Cunoști pe cineva care are nevoie de ajutor sau rugăciune?
                 </h3>
-                <p className="text-sm text-[#4A5A70] leading-relaxed">
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                   Ne poți scrie cu încredere prin pagina de contact sau ne poți
                   apela direct. Nu promitem soluții miraculoase din puterea
                   noastră, dar promitem respect, discreție și implicare sinceră
@@ -58,7 +58,7 @@ export function CommunityHelpPage({ onNavigate }: CommunityHelpPageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('/contact')}
-                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[#14243D] hover:bg-[#203657] rounded-md transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[var(--btn-navy-bg)] hover:bg-[var(--btn-navy-hover)] rounded-md transition-colors cursor-pointer"
                   >
                     <span>Ia legătura cu noi</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -66,7 +66,7 @@ export function CommunityHelpPage({ onNavigate }: CommunityHelpPageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('/donatii')}
-                    className="px-6 py-3 text-sm font-medium text-[#14243D] border border-[#14243D]/25 hover:bg-white rounded-md transition-colors cursor-pointer"
+                    className="px-6 py-3 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:bg-[var(--surface-card)] rounded-md transition-colors cursor-pointer"
                   >
                     Susține această lucrare
                   </button>
@@ -75,7 +75,7 @@ export function CommunityHelpPage({ onNavigate }: CommunityHelpPageProps) {
             </div>
 
             <div className="lg:col-span-5 space-y-6">
-              <div className="aspect-[4/3] rounded-md overflow-hidden bg-[#EFEAE0]">
+              <div className="aspect-[4/3] rounded-md overflow-hidden bg-[var(--surface-image-bg)]">
                 <SafeImage
                   src={EDITORIAL_IMAGES.careHands}
                   alt="Sprijin, ascultare și apropiere de oamenii aflați în nevoie"
@@ -83,7 +83,7 @@ export function CommunityHelpPage({ onNavigate }: CommunityHelpPageProps) {
                 />
               </div>
 
-              <div className="aspect-[4/3] rounded-md overflow-hidden bg-[#EFEAE0]">
+              <div className="aspect-[4/3] rounded-md overflow-hidden bg-[var(--surface-image-bg)]">
                 <SafeImage
                   src={EDITORIAL_IMAGES.openBible}
                   alt="Sfânta Scriptură deschisă — speranță și încurajare"
@@ -94,7 +94,7 @@ export function CommunityHelpPage({ onNavigate }: CommunityHelpPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('/galerie-foto')}
-                className="text-xs font-semibold text-[#1E4335] hover:text-[#14243D] underline underline-offset-4 cursor-pointer"
+                className="text-xs font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2] hover:text-[var(--text-primary)] underline underline-offset-4 cursor-pointer"
               >
                 Vezi fotografiile reale ale comunității în galeria foto
               </button>

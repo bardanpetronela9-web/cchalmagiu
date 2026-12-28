@@ -21,12 +21,12 @@ export function SafeImage({
   if (failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-[#EFEAE0] text-[#4A5A70] p-6 text-center ${containerClassName || className}`}
+        className={`flex flex-col items-center justify-center bg-[var(--surface-image-bg)] text-[var(--text-muted)] p-6 text-center ${containerClassName || className}`}
         role="img"
         aria-label={alt}
       >
         <ImageIcon className="w-7 h-7 opacity-40 mb-2" aria-hidden="true" />
-        <span className="text-xs font-medium text-[#14243D]/70 max-w-[20ch] leading-snug">
+        <span className="text-xs font-medium text-[var(--text-muted)] max-w-[20ch] leading-snug">
           {alt}
         </span>
       </div>

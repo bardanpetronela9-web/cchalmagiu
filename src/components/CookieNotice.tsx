@@ -34,7 +34,7 @@ export function CookieNotice({ onNavigate }: CookieNoticeProps) {
     <div
       role="region"
       aria-label="Informare privind cookie-urile"
-      className="fixed bottom-0 inset-x-0 z-30 bg-[#14243D] text-[#FAF8F3] border-t border-white/15 px-4 py-3 sm:px-8"
+      className="fixed bottom-0 inset-x-0 z-30 bg-[var(--footer-bg)] text-[#FAF8F3] border-t border-white/15 px-4 py-3 sm:px-8"
     >
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <p className="text-xs sm:text-sm text-[#FAF8F3]/85 leading-snug">

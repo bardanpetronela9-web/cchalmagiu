@@ -18,12 +18,12 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         onNavigate={onNavigate}
       />
 
-      <section className="py-16 lg:py-24 bg-[#FAF8F3]">
+      <section className="py-16 lg:py-24 bg-transparent">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Editorial reading column */}
-            <div className="lg:col-span-7 space-y-6 text-[#14243D]/90 leading-[1.78]">
-              <h2 className="font-serif text-3xl font-semibold text-[#14243D]">
+            <div className="lg:col-span-7 space-y-6 text-[var(--text-body)] leading-[1.78]">
+              <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">
                 De la un fost autoservice, la un Centru Creștin
               </h2>
               <p>
@@ -41,7 +41,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 comunitate.
               </p>
 
-              <h2 className="font-serif text-3xl font-semibold text-[#14243D] pt-4">
+              <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)] pt-4">
                 Simplitate, respect și apropiere de oameni
               </h2>
               <p>
@@ -58,7 +58,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   href={SITE_INFO.sisterSiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-[#1E4335] underline underline-offset-2 inline-flex items-center gap-1"
+                  className="font-medium text-[var(--accent-forest)] dark:text-[#7FD1B2] underline underline-offset-2 inline-flex items-center gap-1"
                 >
                   <span>{SITE_INFO.sisterSiteName} ({SITE_INFO.sisterSiteDisplay})</span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -67,26 +67,26 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 pereții clădirii noastre.
               </p>
 
-              <div className="pt-6 border-t border-[#E7E0D2] grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="pt-6 border-t border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <div className="text-xs font-semibold text-[#A68443] mb-1">
+                  <div className="text-xs font-semibold text-[var(--accent-gold)] mb-1">
                     Întâlnire săptămânală
                   </div>
-                  <div className="text-sm font-medium text-[#14243D]">
+                  <div className="text-sm font-medium text-[var(--text-primary)]">
                     {SITE_INFO.scheduleTitle}
                   </div>
-                  <div className="text-sm text-[#4A5A70] mt-0.5 tabular-nums">
+                  <div className="text-sm text-[var(--text-muted)] mt-0.5 tabular-nums">
                     {SITE_INFO.scheduleTime}
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs font-semibold text-[#A68443] mb-1">
+                  <div className="text-xs font-semibold text-[var(--accent-gold)] mb-1">
                     Date asociație
                   </div>
-                  <div className="text-sm font-medium text-[#14243D]">
+                  <div className="text-sm font-medium text-[var(--text-primary)]">
                     {SITE_INFO.associationName}
                   </div>
-                  <div className="text-sm text-[#4A5A70] mt-0.5">
+                  <div className="text-sm text-[var(--text-muted)] mt-0.5">
                     CUI {SITE_INFO.cui} · Hălmagiu, jud. Arad
                   </div>
                 </div>
@@ -96,7 +96,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('/ce-credem')}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[#14243D] hover:bg-[#203657] rounded-md transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[var(--btn-navy-bg)] hover:bg-[var(--btn-navy-hover)] rounded-md transition-colors cursor-pointer"
                 >
                   <span>Află ce credem</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -104,7 +104,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('/sustine-ne')}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[#1E4335] hover:bg-[#163328] rounded-md transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-md transition-colors cursor-pointer"
                 >
                   <span>Susține renovarea</span>
                 </button>
@@ -113,7 +113,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
             {/* Side generic editorial photos */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="aspect-[16/10] rounded-md overflow-hidden bg-[#EFEAE0]">
+              <div className="aspect-[16/10] rounded-md overflow-hidden bg-[var(--surface-image-bg)]">
                 <SafeImage
                   src={EDITORIAL_IMAGES.building}
                   alt="Imagine ilustrativă a unui centru comunitar creștin"
@@ -121,7 +121,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 />
               </div>
 
-              <div className="aspect-[16/10] rounded-md overflow-hidden bg-[#EFEAE0]">
+              <div className="aspect-[16/10] rounded-md overflow-hidden bg-[var(--surface-image-bg)]">
                 <SafeImage
                   src={EDITORIAL_IMAGES.heroHall}
                   alt="Sală de întâlnire creștină luminoasă și primitoare"
@@ -129,7 +129,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 />
               </div>
 
-              <div className="aspect-[4/3] rounded-md overflow-hidden bg-[#EFEAE0]">
+              <div className="aspect-[4/3] rounded-md overflow-hidden bg-[var(--surface-image-bg)]">
                 <SafeImage
                   src={EDITORIAL_IMAGES.openBible}
                   alt="Sfânta Scriptură deschisă pe o masă de lemn"
@@ -140,7 +140,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('/galerie-foto')}
-                className="text-xs font-semibold text-[#1E4335] hover:text-[#14243D] underline underline-offset-4 cursor-pointer"
+                className="text-xs font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2] hover:text-[var(--text-primary)] underline underline-offset-4 cursor-pointer"
               >
                 Vezi fotografiile reale ale centrului în galeria foto
               </button>

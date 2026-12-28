@@ -21,16 +21,16 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
         onNavigate={onNavigate}
       />
 
-      <section className="py-14 lg:py-20 bg-[#FAF8F3]">
+      <section className="py-14 lg:py-20 bg-transparent">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-16">
           {/* Local uploaded videos */}
           <div className="space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E7E0D2] pb-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
               <div className="space-y-1">
-                <div className="text-xs font-semibold tracking-wider text-[#A68443]">
+                <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
                   Filmări directe din centru
                 </div>
-                <h2 className="font-serif text-3xl font-semibold text-[#14243D]">
+                <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">
                   Momente din sală și lucrări de renovare
                 </h2>
               </div>
@@ -38,7 +38,7 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
                 href={SITE_INFO.youtubeChannelUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAF8F3] bg-[#14243D] hover:bg-[#203657] rounded-md transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAF8F3] bg-[var(--btn-navy-bg)] hover:bg-[var(--btn-navy-hover)] rounded-md transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
               >
                 <Play className="w-4 h-4" aria-hidden="true" />
                 <span>Vezi canalul nostru YouTube</span>
@@ -52,7 +52,7 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
                 return (
                   <article
                     key={video.id}
-                    className="bg-white border border-[#E7E0D2] rounded-md overflow-hidden flex flex-col"
+                    className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md overflow-hidden flex flex-col"
                   >
                     <div className="bg-[#0D1626] h-[420px] flex items-center justify-center">
                       <video
@@ -66,10 +66,10 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
                       </video>
                     </div>
                     <div className="p-5 space-y-1.5 flex-1">
-                      <h3 className="font-serif text-xl font-semibold text-[#14243D] leading-snug">
+                      <h3 className="font-serif text-xl font-semibold text-[var(--text-primary)] leading-snug">
                         {video.title}
                       </h3>
-                      <p className="text-sm text-[#4A5A70] leading-relaxed">
+                      <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                         {video.description}
                       </p>
                     </div>
@@ -81,11 +81,11 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
 
           {/* YouTube videos & shorts */}
           <div className="space-y-8">
-            <div className="space-y-1 border-b border-[#E7E0D2] pb-4">
-              <div className="text-xs font-semibold tracking-wider text-[#A68443]">
+            <div className="space-y-1 border-b border-[var(--border-subtle)] pb-4">
+              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
                 YouTube oficial
               </div>
-              <h2 className="font-serif text-3xl font-semibold text-[#14243D]">
+              <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">
                 Materiale video și Shorts
               </h2>
             </div>
@@ -96,7 +96,7 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
                 return (
                   <article
                     key={video.id}
-                    className="bg-white border border-[#E7E0D2] rounded-md overflow-hidden flex flex-col"
+                    className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md overflow-hidden flex flex-col"
                   >
                     <div
                       className={`bg-[#0D1626] ${
@@ -114,13 +114,13 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
                     </div>
                     <div className="p-5 space-y-2 flex-1 flex flex-col justify-between">
                       <div className="space-y-1">
-                        <div className="text-xs text-[#A68443] font-medium">
+                        <div className="text-xs text-[var(--accent-gold)] font-medium">
                           {video.format === 'short' ? 'YouTube Shorts' : 'Video YouTube'}
                         </div>
-                        <h3 className="font-serif text-xl font-semibold text-[#14243D] leading-snug">
+                        <h3 className="font-serif text-xl font-semibold text-[var(--text-primary)] leading-snug">
                           {video.title}
                         </h3>
-                        <p className="text-xs text-[#4A5A70] leading-relaxed">
+                        <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                           {video.description}
                         </p>
                       </div>
@@ -128,7 +128,7 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
                         href={video.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="pt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E4335] hover:text-[#14243D] transition-colors self-start"
+                        className="pt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2] hover:text-[var(--text-primary)] transition-colors self-start"
                       >
                         <span>Deschide pe YouTube</span>
                         <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -141,12 +141,12 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
           </div>
 
           {/* Channel CTA */}
-          <div className="bg-white border border-[#E7E0D2] rounded-md p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
-              <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#14243D]">
+              <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
                 Urmărește toate materialele noi pe YouTube
               </h3>
-              <p className="text-sm text-[#4A5A70] leading-relaxed">
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                 Abonează-te la canalul Centru Creștin Hălmagiu pentru predici,
                 secvențe scurte și noutăți din viața comunității.
               </p>
@@ -156,7 +156,7 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
                 href={SITE_INFO.youtubeChannelUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[#1E4335] hover:bg-[#163328] rounded-md transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-md transition-colors whitespace-nowrap"
               >
                 <span>Vezi canalul nostru YouTube</span>
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -164,7 +164,7 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('/galerie-foto')}
-                className="px-5 py-3 text-sm font-medium text-[#14243D] border border-[#14243D]/25 hover:bg-[#FAF8F3] rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                className="px-5 py-3 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:bg-transparent rounded-md transition-colors whitespace-nowrap cursor-pointer"
               >
                 Vezi galeria foto
               </button>

@@ -5,6 +5,7 @@ import { Footer } from './components/Footer';
 import { CookieNotice } from './components/CookieNotice';
 import { PWAInstallBanner } from './components/PWAInstallBanner';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { useTheme } from './hooks/useTheme';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { BeliefsPage } from './pages/BeliefsPage';
@@ -50,6 +51,7 @@ function getRouteFromHash(): PageRoute {
 
 export default function App() {
   const [route, setRoute] = useState<PageRoute>(() => getRouteFromHash());
+  const { isDark, toggleTheme } = useTheme();
 
   useEffect(() => {
     const onHashChange = () => {
@@ -108,8 +110,13 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#14243D]">
-      <Header currentRoute={route} onNavigate={handleNavigate} />
+    <div className="min-h-screen flex flex-col text-[var(--text-primary)]">
+      <Header
+        currentRoute={route}
+        onNavigate={handleNavigate}
+        isDark={isDark}
+        onToggleTheme={toggleTheme}
+      />
       <main className="flex-1">{renderPage()}</main>
       <Footer onNavigate={handleNavigate} />
       <CookieNotice onNavigate={handleNavigate} />

@@ -1,27 +1,90 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  --color-cream: #FAF8F3;
-  --color-cream-soft: #F3EFE6;
-  --color-parchment: #E7E0D2;
+  --color-cream: #EFF7FE;
+  --color-cream-soft: #E0F0FC;
+  --color-parchment: #C5DDF0;
   --color-navy: #14243D;
   --color-navy-light: #203657;
-  --color-navy-muted: #4A5A70;
+  --color-navy-muted: #3A526D;
   --color-forest: #1E4335;
   --color-forest-hover: #163328;
-  --color-gold: #A68443;
+  --color-gold: #947032;
   --color-gold-soft: #C6A96E;
+}
+
+:root {
+  color-scheme: light;
+  --sky-gradient: linear-gradient(180deg, #b8dcfa 0%, #d8eefc 46%, #eef6fd 100%);
+  --header-bg: rgba(200, 229, 251, 0.90);
+  --surface-card: rgba(255, 255, 255, 0.92);
+  --surface-card-solid: #ffffff;
+  --surface-band: rgba(255, 255, 255, 0.48);
+  --surface-input: #f4f9fe;
+  --surface-image-bg: #d9ecfa;
+  --border-subtle: #b9d7ef;
+  --border-soft: #d2e6f6;
+  --text-primary: #10233b;
+  --text-body: #243b57;
+  --text-muted: #3d5673;
+  --accent-gold: #8c692a;
+  --accent-forest: #1b4334;
+  --accent-forest-hover: #143327;
+  --btn-navy-bg: #14243d;
+  --btn-navy-hover: #1f3557;
+  --btn-navy-text: #f7fbff;
+  --footer-bg: #0f2036;
+  --bar-bg: #14243d;
+}
+
+.dark {
+  color-scheme: dark;
+  /* Night mode: ~70% darker sky-blue gradient */
+  --sky-gradient: linear-gradient(180deg, #0b1e34 0%, #112b49 48%, #183a60 100%);
+  --header-bg: rgba(11, 30, 52, 0.92);
+  --surface-card: rgba(19, 43, 71, 0.92);
+  --surface-card-solid: #132b47;
+  --surface-band: rgba(14, 34, 58, 0.56);
+  --surface-input: #0e223a;
+  --surface-image-bg: #102640;
+  --border-subtle: #284c73;
+  --border-soft: #1f3f61;
+  --text-primary: #eff6fc;
+  --text-body: #d7e5f2;
+  --text-muted: #afc5dc;
+  --accent-gold: #d6b87a;
+  --accent-forest: #245b47;
+  --accent-forest-hover: #2d7057;
+  --btn-navy-bg: #1f3c61;
+  --btn-navy-hover: #2a4e7b;
+  --btn-navy-text: #f7fbff;
+  --footer-bg: #081524;
+  --bar-bg: #0c1f35;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: var(--color-cream);
-    color: var(--color-navy);
+    background-color: #c6e3fb;
+    color: var(--text-primary);
+  }
+
+  html.dark {
+    background-color: #0b1e34;
+  }
+
+  body {
+    min-height: 100vh;
+    background-image: var(--sky-gradient);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: var(--text-primary);
+    transition: color 0.2s ease, background-color 0.2s ease;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -30,12 +93,11 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--accent-gold);
     outline-offset: 2px;
   }
 }
 
-/* Smooth hairline reveal without layout shift */
 @keyframes fadeIn {
   from {
     opacity: 0;

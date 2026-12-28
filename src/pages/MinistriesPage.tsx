@@ -89,22 +89,22 @@ export function MinistriesPage({ onNavigate }: MinistriesPageProps) {
         onNavigate={onNavigate}
       />
 
-      <section className="py-16 lg:py-24 bg-[#FAF8F3]">
+      <section className="py-16 lg:py-24 bg-transparent">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
             {MINISTRIES.map((item) => (
               <article
                 key={item.number}
-                className="border-t border-[#E7E0D2] pt-6 flex flex-col justify-between space-y-4"
+                className="border-t border-[var(--border-subtle)] pt-6 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-2.5">
-                  <div className="text-xs font-medium text-[#A68443] tabular-nums">
+                  <div className="text-xs font-medium text-[var(--accent-gold)] tabular-nums">
                     {item.number}
                   </div>
-                  <h2 className="font-serif text-2xl sm:text-[1.7rem] font-semibold text-[#14243D] leading-snug">
+                  <h2 className="font-serif text-2xl sm:text-[1.7rem] font-semibold text-[var(--text-primary)] leading-snug">
                     {item.title}
                   </h2>
-                  <p className="text-sm sm:text-base text-[#4A5A70] leading-relaxed">
+                  <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -113,7 +113,7 @@ export function MinistriesPage({ onNavigate }: MinistriesPageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate(item.route!)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E4335] hover:text-[#14243D] transition-colors cursor-pointer self-start"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2] hover:text-[var(--text-primary)] transition-colors cursor-pointer self-start"
                   >
                     <span>{item.linkLabel}</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -123,12 +123,12 @@ export function MinistriesPage({ onNavigate }: MinistriesPageProps) {
             ))}
           </div>
 
-          <div className="mt-16 pt-12 border-t border-[#E7E0D2] flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="mt-16 pt-12 border-t border-[var(--border-subtle)] flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-xl space-y-2">
-              <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#14243D]">
+              <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
                 Vrei să susții una dintre aceste lucrări?
               </h3>
-              <p className="text-sm text-[#4A5A70] leading-relaxed">
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                 Orice contribuție, rugăciune sau mână de ajutor ne aduce mai
                 aproape de finalizarea spațiului pentru copii și de dezvoltarea
                 centrului.
@@ -137,7 +137,7 @@ export function MinistriesPage({ onNavigate }: MinistriesPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('/sustine-ne')}
-              className="px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[#1E4335] hover:bg-[#163328] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto"
+              className="px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto"
             >
               Susține lucrarea
             </button>

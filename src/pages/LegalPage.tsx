@@ -42,22 +42,22 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
         onNavigate={onNavigate}
       />
 
-      <section className="py-16 lg:py-22 bg-[#FAF8F3]">
+      <section className="py-16 lg:py-22 bg-transparent">
         <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
           {/* Mandatory notice to verify legal text */}
-          <div className="bg-white border border-[#E7E0D2] rounded-md p-5 text-sm text-[#4A5A70] leading-relaxed">
-            <strong className="text-[#14243D]">Mențiune importantă:</strong>{' '}
+          <div className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md p-5 text-sm text-[var(--text-muted)] leading-relaxed">
+            <strong className="text-[var(--text-primary)]">Mențiune importantă:</strong>{' '}
             Acest text juridic are rol orientativ și trebuie verificat, avizat și
             completat cu toate datele reale și actualizate ale asociației
             (inclusiv numărul din Registrul Asociațiilor și Fundațiilor și
             eventualul responsabil GDPR) înainte de lansarea definitivă.
           </div>
 
-          <article className="bg-white border border-[#E7E0D2] rounded-md p-8 sm:p-10 space-y-6 text-sm sm:text-base text-[#14243D]/90 leading-[1.78]">
+          <article className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md p-8 sm:p-10 space-y-6 text-sm sm:text-base text-[var(--text-body)] leading-[1.78]">
             {type === 'privacy' && (
               <>
                 <section className="space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold text-[#14243D]">
+                  <h2 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     1. Operatorul de date
                   </h2>
                   <p>
@@ -67,7 +67,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
                   </p>
                 </section>
                 <section className="space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold text-[#14243D]">
+                  <h2 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     2. Ce date colectăm
                   </h2>
                   <p>
@@ -80,7 +80,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
                   </p>
                 </section>
                 <section className="space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold text-[#14243D]">
+                  <h2 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     3. Scopul și temeiul prelucrării
                   </h2>
                   <p>
@@ -92,7 +92,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
                   </p>
                 </section>
                 <section className="space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold text-[#14243D]">
+                  <h2 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     4. Donațiile cu cardul (Stripe / luminavietv.ro)
                   </h2>
                   <p>
@@ -103,7 +103,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
                   </p>
                 </section>
                 <section className="space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold text-[#14243D]">
+                  <h2 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     5. Drepturile dumneavoastră
                   </h2>
                   <p>
@@ -120,7 +120,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
             {type === 'cookies' && (
               <>
                 <section className="space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold text-[#14243D]">
+                  <h2 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     1. Ce sunt cookie-urile
                   </h2>
                   <p>
@@ -131,7 +131,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
                   </p>
                 </section>
                 <section className="space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold text-[#14243D]">
+                  <h2 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     2. Ce folosim pe acest site
                   </h2>
                   <p>
@@ -142,7 +142,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
                   </p>
                 </section>
                 <section className="space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold text-[#14243D]">
+                  <h2 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     3. Conținut terț incorporat (YouTube)
                   </h2>
                   <p>
@@ -154,7 +154,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
                   </p>
                 </section>
                 <section className="space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold text-[#14243D]">
+                  <h2 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     4. Gestionarea preferințelor
                   </h2>
                   <p>
@@ -168,7 +168,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
             {type === 'terms' && (
               <>
                 <section className="space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold text-[#14243D]">
+                  <h2 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     1. Scopul site-ului
                   </h2>
                   <p>
@@ -179,7 +179,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
                   </p>
                 </section>
                 <section className="space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold text-[#14243D]">
+                  <h2 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     2. Donații și darul de recunoștință
                   </h2>
                   <p>
@@ -191,7 +191,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
                   </p>
                 </section>
                 <section className="space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold text-[#14243D]">
+                  <h2 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     3. Linkuri externe
                   </h2>
                   <p>
@@ -202,7 +202,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
                   </p>
                 </section>
                 <section className="space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold text-[#14243D]">
+                  <h2 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     4. Drepturi de autor
                   </h2>
                   <p>
@@ -219,7 +219,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
             {type === 'media-disclaimer' && (
               <>
                 <section className="space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold text-[#14243D]">
+                  <h2 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     1. Disclaimer editorial
                   </h2>
                   <p>
@@ -233,7 +233,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
                   </p>
                 </section>
                 <section className="space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold text-[#14243D]">
+                  <h2 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     2. Disclaimer privind undelemnul și rugăciunea
                   </h2>
                   <p>
@@ -244,7 +244,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
                   </p>
                 </section>
                 <section className="space-y-2">
-                  <h2 className="font-serif text-2xl font-semibold text-[#14243D]">
+                  <h2 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     3. Acord pentru fotografiere și filmare
                   </h2>
                   <p>
@@ -258,7 +258,7 @@ export function LegalPage({ type, onNavigate }: LegalPageProps) {
                     fotografii sau filmări — ori dacă doriți retragerea unei
                     imagini în care apăreți dumneavoastră sau copilul
                     dumneavoastră — vă rugăm să ne anunțați pe loc sau să ne
-                    scrieți la <strong className="text-[#14243D]">{SITE_INFO.email}</strong>{' '}
+                    scrieți la <strong className="text-[var(--text-primary)]">{SITE_INFO.email}</strong>{' '}
                     (sau telefon/WhatsApp {SITE_INFO.phoneDisplay}), iar noi vom
                     respecta imediat solicitarea și vom elimina materialul.
                   </p>

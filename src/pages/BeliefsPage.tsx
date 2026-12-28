@@ -15,20 +15,20 @@ export function BeliefsPage({ onNavigate }: BeliefsPageProps) {
         onNavigate={onNavigate}
       />
 
-      <section className="py-16 lg:py-24 bg-[#FAF8F3]">
+      <section className="py-16 lg:py-24 bg-transparent">
         <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-14">
           {/* Traditional Nicene-Constantinopolitan Creed (unmodified) */}
-          <article className="bg-white border border-[#E7E0D2] rounded-md p-8 sm:p-12 space-y-6">
-            <div className="space-y-2 border-b border-[#E7E0D2] pb-5">
-              <div className="text-xs font-semibold tracking-wider text-[#A68443]">
+          <article className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md p-8 sm:p-12 space-y-6">
+            <div className="space-y-2 border-b border-[var(--border-subtle)] pb-5">
+              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
                 Mărturisirea istorică a credinței creștine
               </div>
-              <h2 className="font-serif text-3xl font-semibold text-[#14243D]">
+              <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">
                 Crezul (Simbolul de credință niceo-constantinopolitan)
               </h2>
             </div>
 
-            <div className="font-serif text-lg sm:text-[1.1875rem] leading-[1.85] text-[#14243D] space-y-3">
+            <div className="font-serif text-lg sm:text-[1.1875rem] leading-[1.85] text-[var(--text-primary)] space-y-3">
               <p>
                 Cred întru Unul Dumnezeu, Tatăl Atotțiitorul, Făcătorul cerului
                 și al pământului, al tuturor celor văzute și nevăzute.
@@ -71,12 +71,12 @@ export function BeliefsPage({ onNavigate }: BeliefsPageProps) {
           </article>
 
           {/* Explanation */}
-          <article className="space-y-6 text-[#14243D]/90 leading-[1.8]">
-            <div className="space-y-2 border-b border-[#E7E0D2] pb-4">
-              <div className="text-xs font-semibold tracking-wider text-[#A68443]">
+          <article className="space-y-6 text-[var(--text-body)] leading-[1.8]">
+            <div className="space-y-2 border-b border-[var(--border-subtle)] pb-4">
+              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
                 Explicația noastră
               </div>
-              <h2 className="font-serif text-3xl font-semibold text-[#14243D]">
+              <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">
                 Cum înțelegem și trăim această credință
               </h2>
             </div>
@@ -120,11 +120,11 @@ export function BeliefsPage({ onNavigate }: BeliefsPageProps) {
               Dumnezeu.
             </p>
 
-            <div className="pt-6 border-t border-[#E7E0D2] space-y-3">
-              <h3 className="font-serif text-2xl font-semibold text-[#14243D]">
+            <div className="pt-6 border-t border-[var(--border-subtle)] space-y-3">
+              <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                 Deschidere și respect față de toți
               </h3>
-              <p className="text-[#4A5A70]">
+              <p className="text-[var(--text-muted)]">
                 Cu respect mărturisim că nu aparținem unei confesiuni religioase
                 anume și nu dorim să creăm ziduri între oameni. Scopul nostru
                 este o relație vie și sinceră cu Dumnezeu, prin Isus Hristos.
@@ -138,14 +138,14 @@ export function BeliefsPage({ onNavigate }: BeliefsPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('/cine-suntem')}
-              className="px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[#14243D] hover:bg-[#203657] rounded-md transition-colors cursor-pointer"
+              className="px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[var(--btn-navy-bg)] hover:bg-[var(--btn-navy-hover)] rounded-md transition-colors cursor-pointer"
             >
               Vino să ne cunoști
             </button>
             <button
               type="button"
               onClick={() => onNavigate('/contact')}
-              className="px-6 py-3 text-sm font-medium text-[#14243D] border border-[#14243D]/25 hover:bg-white rounded-md transition-colors cursor-pointer"
+              className="px-6 py-3 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:bg-[var(--surface-card)] rounded-md transition-colors cursor-pointer"
             >
               Scrie-ne o întrebare sau o cerere de rugăciune
             </button>

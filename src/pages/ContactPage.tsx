@@ -59,31 +59,31 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
       />
 
       {/* Contact Details + General Form */}
-      <section className="py-16 lg:py-22 bg-[#FAF8F3]">
+      <section className="py-16 lg:py-22 bg-transparent">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Contact Information */}
             <div className="lg:col-span-5 space-y-8">
               <div className="space-y-2">
-                <div className="text-xs font-semibold tracking-wider text-[#A68443]">
+                <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
                   Date oficiale
                 </div>
-                <h2 className="font-serif text-3xl font-semibold text-[#14243D]">
+                <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">
                   {SITE_INFO.associationName}
                 </h2>
-                <p className="text-xs text-[#4A5A70]">
+                <p className="text-xs text-[var(--text-muted)]">
                   CUI: <span className="tabular-nums">{SITE_INFO.cui}</span>
                 </p>
               </div>
 
-              <div className="space-y-5 border-t border-[#E7E0D2] pt-6 text-sm">
+              <div className="space-y-5 border-t border-[var(--border-subtle)] pt-6 text-sm">
                 <div className="flex items-start gap-3.5">
-                  <Mail className="w-5 h-5 text-[#1E4335] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Mail className="w-5 h-5 text-[var(--accent-forest)] dark:text-[#7FD1B2] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <div className="text-xs text-[#4A5A70]">Email</div>
+                    <div className="text-xs text-[var(--text-muted)]">Email</div>
                     <a
                       href={`mailto:${SITE_INFO.email}`}
-                      className="font-medium text-[#14243D] hover:text-[#1E4335] break-all"
+                      className="font-medium text-[var(--text-primary)] hover:text-[var(--accent-forest)] dark:text-[#7FD1B2] break-all"
                     >
                       {SITE_INFO.email}
                     </a>
@@ -91,13 +91,13 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <Phone className="w-5 h-5 text-[#1E4335] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Phone className="w-5 h-5 text-[var(--accent-forest)] dark:text-[#7FD1B2] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <div className="text-xs text-[#4A5A70]">Telefon și WhatsApp</div>
+                    <div className="text-xs text-[var(--text-muted)]">Telefon și WhatsApp</div>
                     <div className="flex flex-wrap items-center gap-3 mt-0.5">
                       <a
                         href={SITE_INFO.phoneHref}
-                        className="font-medium text-[#14243D] hover:text-[#1E4335] tabular-nums"
+                        className="font-medium text-[var(--text-primary)] hover:text-[var(--accent-forest)] dark:text-[#7FD1B2] tabular-nums"
                       >
                         {SITE_INFO.phoneDisplay}
                       </a>
@@ -105,7 +105,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                         href={SITE_INFO.whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#1E4335] underline underline-offset-2"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2] underline underline-offset-2"
                       >
                         <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Deschide WhatsApp</span>
@@ -115,33 +115,33 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <Clock className="w-5 h-5 text-[#1E4335] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Clock className="w-5 h-5 text-[var(--accent-forest)] dark:text-[#7FD1B2] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <div className="text-xs text-[#4A5A70]">Program duminical</div>
-                    <div className="font-medium text-[#14243D]">
+                    <div className="text-xs text-[var(--text-muted)]">Program duminical</div>
+                    <div className="font-medium text-[var(--text-primary)]">
                       {SITE_INFO.scheduleTitle}
                     </div>
-                    <div className="text-[#4A5A70] tabular-nums">
+                    <div className="text-[var(--text-muted)] tabular-nums">
                       {SITE_INFO.scheduleTime}
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <MapPin className="w-5 h-5 text-[#1E4335] shrink-0 mt-0.5" aria-hidden="true" />
+                  <MapPin className="w-5 h-5 text-[var(--accent-forest)] dark:text-[#7FD1B2] shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="space-y-1">
-                    <div className="text-xs text-[#4A5A70]">Sediu / Adresă</div>
-                    <div className="text-[#14243D] leading-relaxed">
+                    <div className="text-xs text-[var(--text-muted)]">Sediu / Adresă</div>
+                    <div className="text-[var(--text-primary)] leading-relaxed">
                       {SITE_INFO.address}
                     </div>
-                    <div className="text-xs text-[#4A5A70]">
+                    <div className="text-xs text-[var(--text-muted)]">
                       Cod Plus: {SITE_INFO.plusCode}
                     </div>
                     <a
                       href={SITE_INFO.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E4335] hover:text-[#14243D] underline underline-offset-2 pt-0.5"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2] hover:text-[var(--text-primary)] underline underline-offset-2 pt-0.5"
                     >
                       <span>Deschide locația în Google Maps</span>
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -149,13 +149,13 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#E7E0D2] text-xs text-[#4A5A70] space-y-1">
+                <div className="pt-4 border-t border-[var(--border-subtle)] text-xs text-[var(--text-muted)] space-y-1">
                   <div>Site partener al asociației:</div>
                   <a
                     href={SITE_INFO.sisterSiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-[#14243D] hover:text-[#1E4335]"
+                    className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] hover:text-[var(--accent-forest)] dark:text-[#7FD1B2]"
                   >
                     <span>{SITE_INFO.sisterSiteName} ({SITE_INFO.sisterSiteDisplay})</span>
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -165,14 +165,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             </div>
 
             {/* General Contact Form */}
-            <div className="lg:col-span-7 bg-white border border-[#E7E0D2] rounded-md p-6 sm:p-8 lg:p-10">
+            <div className="lg:col-span-7 bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md p-6 sm:p-8 lg:p-10">
               {!sent ? (
                 <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                   <div className="space-y-1">
-                    <h3 className="font-serif text-2xl font-semibold text-[#14243D]">
+                    <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                       Trimite-ne un mesaj
                     </h3>
-                    <p className="text-xs text-[#4A5A70]">
+                    <p className="text-xs text-[var(--text-muted)]">
                       Mesajul se va pregăti direct către {SITE_INFO.email}.
                     </p>
                   </div>
@@ -181,7 +181,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block text-sm font-medium text-[#14243D] mb-1.5"
+                        className="block text-sm font-medium text-[var(--text-primary)] mb-1.5"
                       >
                         Nume *
                       </label>
@@ -191,13 +191,13 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm bg-[#FAF8F3] border border-[#E7E0D2] rounded-md text-[#14243D] focus:border-[#1E4335] focus:outline-none"
+                        className="w-full px-3.5 py-2.5 text-sm bg-[var(--surface-input)] border border-[var(--border-subtle)] rounded-md text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-none"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="contact-info"
-                        className="block text-sm font-medium text-[#14243D] mb-1.5"
+                        className="block text-sm font-medium text-[var(--text-primary)] mb-1.5"
                       >
                         Email sau telefon
                       </label>
@@ -206,7 +206,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                         type="text"
                         value={emailOrPhone}
                         onChange={(e) => setEmailOrPhone(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm bg-[#FAF8F3] border border-[#E7E0D2] rounded-md text-[#14243D] focus:border-[#1E4335] focus:outline-none"
+                        className="w-full px-3.5 py-2.5 text-sm bg-[var(--surface-input)] border border-[var(--border-subtle)] rounded-md text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -214,7 +214,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   <div>
                     <label
                       htmlFor="contact-subject"
-                      className="block text-sm font-medium text-[#14243D] mb-1.5"
+                      className="block text-sm font-medium text-[var(--text-primary)] mb-1.5"
                     >
                       Subiect
                     </label>
@@ -224,14 +224,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
                       placeholder="Ex: Întrebare despre întâlniri, donații, voluntariat"
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FAF8F3] border border-[#E7E0D2] rounded-md text-[#14243D] focus:border-[#1E4335] focus:outline-none"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[var(--surface-input)] border border-[var(--border-subtle)] rounded-md text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="block text-sm font-medium text-[#14243D] mb-1.5"
+                      className="block text-sm font-medium text-[var(--text-primary)] mb-1.5"
                     >
                       Mesajul tău *
                     </label>
@@ -241,16 +241,16 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       required
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#FAF8F3] border border-[#E7E0D2] rounded-md text-[#14243D] focus:border-[#1E4335] focus:outline-none resize-y"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[var(--surface-input)] border border-[var(--border-subtle)] rounded-md text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-none resize-y"
                     />
                   </div>
 
-                  <label className="flex items-start gap-3 text-xs text-[#4A5A70] leading-relaxed cursor-pointer">
+                  <label className="flex items-start gap-3 text-xs text-[var(--text-muted)] leading-relaxed cursor-pointer">
                     <input
                       type="checkbox"
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-0.5 w-4 h-4 accent-[#1E4335] rounded cursor-pointer shrink-0"
+                      className="mt-0.5 w-4 h-4 accent-[var(--accent-forest)] rounded cursor-pointer shrink-0"
                     />
                     <span>
                       Sunt de acord cu prelucrarea datelor completate exclusiv
@@ -258,7 +258,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       <button
                         type="button"
                         onClick={() => onNavigate('/politica-de-confidentialitate')}
-                        className="underline underline-offset-2 text-[#14243D] cursor-pointer"
+                        className="underline underline-offset-2 text-[var(--text-primary)] cursor-pointer"
                       >
                         Politicii de confidențialitate
                       </button>
@@ -267,14 +267,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   </label>
 
                   {error && (
-                    <p className="text-sm text-[#8B2E2E] font-medium" role="alert">
+                    <p className="text-sm text-[#8B2E2E] dark:text-[#F5A3A3] font-medium" role="alert">
                       {error}
                     </p>
                   )}
 
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[#14243D] hover:bg-[#203657] rounded-md transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[var(--btn-navy-bg)] hover:bg-[var(--btn-navy-hover)] rounded-md transition-colors cursor-pointer"
                   >
                     <Send className="w-4 h-4" aria-hidden="true" />
                     <span>Trimite mesajul</span>
@@ -282,17 +282,17 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 </form>
               ) : (
                 <div className="space-y-4 animate-fade-in">
-                  <h3 className="font-serif text-2xl font-semibold text-[#14243D]">
+                  <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     Mesajul a fost pregătit pentru {SITE_INFO.email}
                   </h3>
-                  <p className="text-sm text-[#4A5A70] leading-relaxed">
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                     Dacă aplicația de email nu s-a deschis automat, folosește
                     linkul de mai jos sau scrie-ne pe WhatsApp.
                   </p>
                   <div className="flex flex-wrap gap-3">
                     <a
                       href={mailtoUrl}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAF8F3] bg-[#14243D] rounded-md"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAF8F3] bg-[var(--btn-navy-bg)] rounded-md"
                     >
                       <Mail className="w-4 h-4" aria-hidden="true" />
                       <span>Deschide emailul</span>
@@ -301,16 +301,16 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       href={SITE_INFO.whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#14243D] border border-[#E7E0D2] rounded-md"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] rounded-md"
                     >
-                      <MessageCircle className="w-4 h-4 text-[#1E4335]" aria-hidden="true" />
+                      <MessageCircle className="w-4 h-4 text-[var(--accent-forest)] dark:text-[#7FD1B2]" aria-hidden="true" />
                       <span>WhatsApp</span>
                     </a>
                   </div>
                   <button
                     type="button"
                     onClick={() => setSent(false)}
-                    className="text-xs text-[#4A5A70] underline underline-offset-2 cursor-pointer"
+                    className="text-xs text-[var(--text-muted)] underline underline-offset-2 cursor-pointer"
                   >
                     Scrie un alt mesaj
                   </button>
@@ -322,17 +322,17 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
       </section>
 
       {/* Google Maps & Street View Location Section */}
-      <section className="py-16 lg:py-20 bg-white border-t border-[#E7E0D2]">
+      <section className="py-16 lg:py-20 bg-[var(--surface-band)] border-t border-[var(--border-subtle)]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-1.5">
-              <div className="text-xs font-semibold tracking-wider text-[#A68443]">
+              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
                 Cum ajungi la noi
               </div>
-              <h2 className="font-serif text-3xl font-semibold text-[#14243D]">
+              <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">
                 Locația pe Google Maps și Street View
               </h2>
-              <p className="text-sm text-[#4A5A70]">
+              <p className="text-sm text-[var(--text-muted)]">
                 {SITE_INFO.address} · {SITE_INFO.plusCode}
               </p>
             </div>
@@ -340,7 +340,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               href={SITE_INFO.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAF8F3] bg-[#14243D] hover:bg-[#203657] rounded-md transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAF8F3] bg-[var(--btn-navy-bg)] hover:bg-[var(--btn-navy-hover)] rounded-md transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
             >
               <MapPin className="w-4 h-4" aria-hidden="true" />
               <span>Indicații rutiere Google Maps</span>
@@ -350,7 +350,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Embedded Google Maps */}
-            <div className="lg:col-span-6 rounded-md overflow-hidden border border-[#E7E0D2] bg-[#EFEAE0] min-h-[340px]">
+            <div className="lg:col-span-6 rounded-md overflow-hidden border border-[var(--border-subtle)] bg-[var(--surface-image-bg)] min-h-[340px]">
               <iframe
                 title="Harta Google Maps — Centru Creștin Hălmagiu"
                 src={SITE_INFO.googleMapsEmbedUrl}
@@ -366,7 +366,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 href={SITE_INFO.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-md overflow-hidden border border-[#E7E0D2] bg-[#EFEAE0] h-full min-h-[340px]"
+                className="block rounded-md overflow-hidden border border-[var(--border-subtle)] bg-[var(--surface-image-bg)] h-full min-h-[340px]"
               >
                 <SafeImage
                   src={EDITORIAL_IMAGES.building}
@@ -374,7 +374,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   className="w-full h-full object-cover object-center"
                 />
               </a>
-              <figcaption className="text-xs font-serif italic text-[#4A5A70] mt-2.5 flex flex-wrap items-center justify-between gap-2">
+              <figcaption className="text-xs font-serif italic text-[var(--text-muted)] mt-2.5 flex flex-wrap items-center justify-between gap-2">
                 <span>
                   Imagine ilustrativă · Locația exactă este afișată pe harta
                   Google Maps.
@@ -382,7 +382,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('/galerie-foto')}
-                  className="not-italic font-sans font-semibold text-[#1E4335] hover:text-[#14243D] underline underline-offset-2 cursor-pointer"
+                  className="not-italic font-sans font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2] hover:text-[var(--text-primary)] underline underline-offset-2 cursor-pointer"
                 >
                   Vezi captura Street View în galerie
                 </button>

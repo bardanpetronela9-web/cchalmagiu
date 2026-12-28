@@ -18,25 +18,25 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
         onNavigate={onNavigate}
       />
 
-      <section className="py-16 lg:py-24 bg-[#FAF8F3]">
+      <section className="py-16 lg:py-24 bg-transparent">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
             <div className="lg:col-span-6 space-y-5 flex flex-col justify-center">
-              <div className="text-xs font-semibold tracking-wider text-[#A68443]">
+              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
                 Un mesaj sincer din inima noastră
               </div>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#14243D] leading-tight">
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[var(--text-primary)] leading-tight">
                 Suntem la început și construim pas cu pas, prin harul lui
                 Dumnezeu.
               </h2>
-              <p className="text-[#4A5A70] leading-relaxed">
+              <p className="text-[var(--text-muted)] leading-relaxed">
                 Clădirea fostului autoservice pe care o transformăm într-un
                 centru creștin se află în plină renovare. Am făcut deja pași
                 importanți în sala principală, însă mai avem nevoie de sprijin
                 pentru finalizarea lucrărilor, amenajarea completă a spațiului
                 pentru copii și organizarea activităților comunitare.
               </p>
-              <p className="text-[#4A5A70] leading-relaxed">
+              <p className="text-[var(--text-muted)] leading-relaxed">
                 Nu există donații prea mici. Fiecare gest sincer este folosit cu
                 responsabilitate pentru lucrarea Evangheliei, pentru copii,
                 pentru sprijinirea persoanelor cu dizabilități și pentru
@@ -45,7 +45,7 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
                   href={SITE_INFO.sisterSiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-[#1E4335] underline underline-offset-2 inline-flex items-center gap-1"
+                  className="font-medium text-[var(--accent-forest)] dark:text-[#7FD1B2] underline underline-offset-2 inline-flex items-center gap-1"
                 >
                   <span>{SITE_INFO.sisterSiteName}</span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -57,7 +57,7 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('/donatii')}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-semibold text-[#FAF8F3] bg-[#1E4335] hover:bg-[#163328] rounded-md transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-semibold text-[#FAF8F3] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-md transition-colors cursor-pointer"
                 >
                   <span>Susține lucrarea</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -65,7 +65,7 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('/undelemn-sfant')}
-                  className="px-6 py-3.5 text-sm font-medium text-[#14243D] border border-[#14243D]/25 hover:bg-white rounded-md transition-colors cursor-pointer"
+                  className="px-6 py-3.5 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:bg-[var(--surface-card)] rounded-md transition-colors cursor-pointer"
                 >
                   Darul Undelemn Sfânt (10 ml)
                 </button>
@@ -73,7 +73,7 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="aspect-[16/10] lg:aspect-auto lg:h-full min-h-[280px] rounded-md overflow-hidden bg-[#EFEAE0]">
+              <div className="aspect-[16/10] lg:aspect-auto lg:h-full min-h-[280px] rounded-md overflow-hidden bg-[var(--surface-image-bg)]">
                 <SafeImage
                   src={EDITORIAL_IMAGES.building}
                   alt="Imagine ilustrativă a unui centru creștin renovat"
@@ -84,34 +84,34 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
           </div>
 
           {/* 3 transparent funding priorities */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-[#E7E0D2] pt-14">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-[var(--border-subtle)] pt-14">
             <div className="space-y-2">
-              <div className="text-xs font-medium text-[#A68443]">01</div>
-              <h3 className="font-serif text-2xl font-semibold text-[#14243D]">
+              <div className="text-xs font-medium text-[var(--accent-gold)]">01</div>
+              <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                 Renovarea clădirii
               </h3>
-              <p className="text-sm text-[#4A5A70] leading-relaxed">
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                 Finisaje, izolație, încălzire și dotări de bază pentru ca
                 întâlnirile să se desfășoare în condiții bune tot timpul
                 anului.
               </p>
             </div>
             <div className="space-y-2">
-              <div className="text-xs font-medium text-[#A68443]">02</div>
-              <h3 className="font-serif text-2xl font-semibold text-[#14243D]">
+              <div className="text-xs font-medium text-[var(--accent-gold)]">02</div>
+              <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                 Spațiul pentru copii
               </h3>
-              <p className="text-sm text-[#4A5A70] leading-relaxed">
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                 Mobilier adaptat vârstei copiilor, materiale biblice și
                 amenajarea încăperilor pentru programe educative și creative.
               </p>
             </div>
             <div className="space-y-2">
-              <div className="text-xs font-medium text-[#A68443]">03</div>
-              <h3 className="font-serif text-2xl font-semibold text-[#14243D]">
+              <div className="text-xs font-medium text-[var(--accent-gold)]">03</div>
+              <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                 Comunitate și televiziune
               </h3>
-              <p className="text-sm text-[#4A5A70] leading-relaxed">
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                 Activități de ajutorare pentru oameni în nevoie, sprijinirea
                 persoanelor cu dizabilități și dezvoltarea emisiunilor Lumina
                 Vie TV.
@@ -120,9 +120,9 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
           </div>
 
           {/* Gratitude Gift Teaser */}
-          <div className="bg-white border border-[#E7E0D2] rounded-md overflow-hidden">
+          <div className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
-              <div className="md:col-span-4 aspect-[4/3] md:aspect-auto bg-[#EFEAE0]">
+              <div className="md:col-span-4 aspect-[4/3] md:aspect-auto bg-[var(--surface-image-bg)]">
                 <SafeImage
                   src={UNDELEMN_INFO.image}
                   alt="Undelemn Sfânt 10 ml"
@@ -130,13 +130,13 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
                 />
               </div>
               <div className="md:col-span-8 p-7 sm:p-9 flex flex-col justify-center space-y-3">
-                <div className="text-xs font-semibold tracking-wider text-[#A68443]">
+                <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
                   Semn de recunoștință
                 </div>
-                <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#14243D]">
+                <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
                   Undelemn Sfânt (10 ml) gratuit pentru donații de minim 250 Lei
                 </h3>
-                <p className="text-sm text-[#4A5A70] leading-relaxed">
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                   Pregătit din cele 5 componente biblice. Nu se vinde — este
                   darul nostru gratuit pentru primii donatori, cu transport
                   gratuit în România.
@@ -145,7 +145,7 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('/donatii')}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E4335] hover:text-[#14243D] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                   >
                     <span>Susține lucrarea</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -153,7 +153,7 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('/undelemn-sfant')}
-                    className="text-sm font-medium text-[#4A5A70] hover:text-[#14243D] underline underline-offset-2 cursor-pointer"
+                    className="text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] underline underline-offset-2 cursor-pointer"
                   >
                     Vezi detalii despre undelemn
                   </button>

@@ -10,7 +10,7 @@ export function Footer({ onNavigate }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#14243D] text-[#FAF8F3] border-t border-[#14243D]">
+    <footer className="bg-[var(--footer-bg)] text-[#FAF8F3] border-t border-[var(--border-subtle)]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           {/* Column 1: Brand & Mission */}

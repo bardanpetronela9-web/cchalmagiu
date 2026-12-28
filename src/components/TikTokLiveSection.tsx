@@ -35,27 +35,27 @@ export function TikTokLiveSection() {
   };
 
   return (
-    <section className="bg-[#FAF8F3] border-b border-[#E7E0D2] py-10 sm:py-12">
+    <section className="bg-transparent border-b border-[var(--border-subtle)] py-10 sm:py-12">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-6">
         {/* Always-visible clean TikTok & Alerts Bar */}
-        <div className="bg-white border border-[#E7E0D2] rounded-md p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <div className="text-xs font-semibold tracking-wider text-[#A68443]">
+            <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
               Canal TikTok · {SITE_INFO.tiktokHandle}
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#14243D] leading-snug">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] leading-snug">
               {liveState.isLive
                 ? 'Suntem în direct acum pe TikTok!'
                 : 'Urmărește transmisiunile noastre pe TikTok'}
             </h2>
-            <p className="text-sm text-[#4A5A70] leading-relaxed">
+            <p className="text-sm text-[var(--text-muted)] leading-relaxed">
               {liveState.isLive
                 ? liveState.title ||
                   'Playerul live este deschis mai jos. Poți urmări transmisiunea direct aici sau în aplicația TikTok.'
                 : 'Când contul @uncontsecund intră LIVE, playerul se deschide automat aici, pe prima pagină. Activează notificările și salvează pagina pe telefon.'}
             </p>
             {feedback && (
-              <p className="text-xs font-medium text-[#1E4335] pt-1">
+              <p className="text-xs font-medium text-[var(--accent-forest)] dark:text-[#7FD1B2] pt-1">
                 {feedback}
               </p>
             )}
@@ -66,7 +66,7 @@ export function TikTokLiveSection() {
               href={liveState.isLive ? SITE_INFO.tiktokLiveUrl : SITE_INFO.tiktokProfileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAF8F3] bg-[#14243D] hover:bg-[#203657] rounded-md transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAF8F3] bg-[var(--btn-navy-bg)] hover:bg-[var(--btn-navy-hover)] rounded-md transition-colors whitespace-nowrap"
             >
               <span>
                 {liveState.isLive ? 'Deschide LIVE pe TikTok' : 'Vezi canalul TikTok'}
@@ -78,7 +78,7 @@ export function TikTokLiveSection() {
               <button
                 type="button"
                 onClick={disableAlerts}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-[#1E4335] border border-[#1E4335]/30 hover:bg-[#FAF8F3] rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-[var(--accent-forest)] dark:text-[#7FD1B2] border border-[var(--accent-forest)]/45 hover:bg-transparent rounded-md transition-colors whitespace-nowrap cursor-pointer"
               >
                 <BellOff className="w-4 h-4" aria-hidden="true" />
                 <span>Notificări active</span>
@@ -87,7 +87,7 @@ export function TikTokLiveSection() {
               <button
                 type="button"
                 onClick={enableAlerts}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-[#FAF8F3] bg-[#1E4335] hover:bg-[#163328] rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-[#FAF8F3] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-md transition-colors whitespace-nowrap cursor-pointer"
               >
                 <Bell className="w-4 h-4" aria-hidden="true" />
                 <span>Anunță-mă când e LIVE</span>
@@ -98,9 +98,9 @@ export function TikTokLiveSection() {
               <button
                 type="button"
                 onClick={handleInstallClick}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-[#14243D] border border-[#E7E0D2] hover:bg-[#FAF8F3] rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:bg-transparent rounded-md transition-colors whitespace-nowrap cursor-pointer"
               >
-                <Download className="w-4 h-4 text-[#A68443]" aria-hidden="true" />
+                <Download className="w-4 h-4 text-[var(--accent-gold)]" aria-hidden="true" />
                 <span>Salvează pe telefon</span>
               </button>
             )}
@@ -109,7 +109,7 @@ export function TikTokLiveSection() {
 
         {/* Conditional TikTok LIVE Player — mounts ONLY when @uncontsecund is LIVE */}
         {liveState.isLive && (
-          <div className="bg-[#14243D] text-[#FAF8F3] rounded-md overflow-hidden border border-[#14243D] animate-fade-in">
+          <div className="bg-[var(--btn-navy-bg)] text-[#FAF8F3] rounded-md overflow-hidden border border-[var(--border-subtle)] animate-fade-in">
             <div className="px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-white/12">
               <div className="flex items-center gap-2.5">
                 <Radio className="w-4 h-4 text-[#C6A96E]" aria-hidden="true" />
@@ -157,7 +157,7 @@ export function TikTokLiveSection() {
                   href={SITE_INFO.tiktokLiveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#14243D] bg-[#C6A96E] hover:bg-white rounded-md transition-colors self-start"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#14243D] bg-[#C6A96E] hover:bg-[#E4C991] rounded-md transition-colors self-start"
                 >
                   <span>Urmărește pe TikTok</span>
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -178,15 +178,15 @@ export function TikTokLiveSection() {
           onClick={() => setShowIOSGuide(false)}
         >
           <div
-            className="bg-white border border-[#E7E0D2] rounded-md max-w-md w-full p-6 sm:p-8 space-y-5 animate-fade-in"
+            className="bg-[var(--surface-card-solid)] border border-[var(--border-subtle)] rounded-md max-w-md w-full p-6 sm:p-8 space-y-5 animate-fade-in"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-1">
-                <div className="text-xs font-semibold text-[#A68443]">
+                <div className="text-xs font-semibold text-[var(--accent-gold)]">
                   Acces rapid de pe telefon
                 </div>
-                <h3 className="font-serif text-2xl font-semibold text-[#14243D]">
+                <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                   Salvează Centru Creștin Hălmagiu
                 </h3>
               </div>
@@ -194,40 +194,40 @@ export function TikTokLiveSection() {
                 type="button"
                 aria-label="Închide fereastra"
                 onClick={() => setShowIOSGuide(false)}
-                className="p-1.5 text-[#4A5A70] hover:text-[#14243D] rounded-md cursor-pointer"
+                className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] rounded-md cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {isIOS ? (
-              <ol className="space-y-3 text-sm text-[#4A5A70] leading-relaxed">
+              <ol className="space-y-3 text-sm text-[var(--text-muted)] leading-relaxed">
                 <li className="flex items-start gap-2.5">
-                  <Share2 className="w-4 h-4 text-[#1E4335] mt-0.5 shrink-0" aria-hidden="true" />
+                  <Share2 className="w-4 h-4 text-[var(--accent-forest)] dark:text-[#7FD1B2] mt-0.5 shrink-0" aria-hidden="true" />
                   <span>
-                    Apasă butonul <strong className="text-[#14243D]">Share (Partajare)</strong>{' '}
+                    Apasă butonul <strong className="text-[var(--text-primary)]">Share (Partajare)</strong>{' '}
                     din bara de jos a browserului Safari.
                   </span>
                 </li>
                 <li>
                   Derulează în jos și alege{' '}
-                  <strong className="text-[#14243D]">Add to Home Screen</strong>{' '}
+                  <strong className="text-[var(--text-primary)]">Add to Home Screen</strong>{' '}
                   (Adaugă pe ecranul principal).
                 </li>
                 <li>
-                  Apasă <strong className="text-[#14243D]">Add (Adaugă)</strong>{' '}
+                  Apasă <strong className="text-[var(--text-primary)]">Add (Adaugă)</strong>{' '}
                   în colțul din dreapta sus.
                 </li>
               </ol>
             ) : (
-              <ol className="space-y-3 text-sm text-[#4A5A70] leading-relaxed">
+              <ol className="space-y-3 text-sm text-[var(--text-muted)] leading-relaxed">
                 <li>
                   Deschide meniul browserului (cele trei puncte din colțul din
                   dreapta sus).
                 </li>
                 <li>
                   Alege{' '}
-                  <strong className="text-[#14243D]">
+                  <strong className="text-[var(--text-primary)]">
                     Adaugă pe ecranul principal / Instalează aplicația
                   </strong>
                   .
@@ -242,7 +242,7 @@ export function TikTokLiveSection() {
             <button
               type="button"
               onClick={() => setShowIOSGuide(false)}
-              className="w-full py-2.5 px-4 text-sm font-medium text-[#FAF8F3] bg-[#14243D] hover:bg-[#203657] rounded-md transition-colors cursor-pointer"
+              className="w-full py-2.5 px-4 text-sm font-medium text-[#FAF8F3] bg-[var(--btn-navy-bg)] hover:bg-[var(--btn-navy-hover)] rounded-md transition-colors cursor-pointer"
             >
               Am înțeles
             </button>
