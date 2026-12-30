@@ -77,17 +77,18 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
             <div className="lg:col-span-6">
               <figure className="h-full flex flex-col">
-                <div className="aspect-[4/3] lg:aspect-auto lg:h-full min-h-[340px] rounded-md overflow-hidden bg-[var(--surface-image-bg)] border border-[var(--border-subtle)]">
+                <div className="aspect-[4/3] lg:aspect-auto lg:h-full min-h-[340px] rounded-xl overflow-hidden bg-[var(--surface-image-bg)] border border-[var(--border-subtle)] editorial-shadow">
                   <SafeImage
                     src={UNDELEMN_INFO.image}
-                    alt="Undelemn Special Biblic 10 ml sticluță cu bilă metalică și cele 5 ingrediente biblice"
+                    alt="Sticluță de 10 ml cu Undelemn Special Biblic așezată pe pânză de in alături de scorțișoară, smirnă, trestie aromată și ramură de măslin"
                     loading="eager"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <figcaption className="text-xs font-serif italic text-[var(--text-muted)] mt-2.5">
+                <figcaption className="text-xs font-serif italic text-[var(--text-muted)] mt-3">
                   {UNDELEMN_INFO.volume} — preparat din cele 5 componente
-                  biblice în cantități proporționate conform Scripturii.
+                  biblice în cantități proporționate conform Scripturii. (Fotografia
+                  reală a sticluței se află în Galerie foto.)
                 </figcaption>
               </figure>
             </div>

@@ -56,13 +56,13 @@ export function Header({
     >
       <div
         ref={navRef}
-        className="max-w-7xl mx-auto px-5 sm:px-8 h-18 flex items-center justify-between gap-6 lg:gap-8"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4 lg:gap-8"
       >
         {/* Zone 1: Single-line Brand Wordmark */}
         <button
           type="button"
           onClick={() => handleLink('/')}
-          className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)] hover:text-[var(--accent-gold)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="font-serif text-lg sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)] hover:text-[var(--accent-gold)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           {SITE_INFO.brandShort}
         </button>
@@ -90,7 +90,7 @@ export function Header({
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-[var(--accent-gold)]"
+                      className="absolute left-0 right-0 bottom-0 h-[2px] bg-[var(--accent-gold)]"
                     />
                   )}
                 </button>
@@ -124,13 +124,13 @@ export function Header({
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-[var(--accent-gold)]"
+                      className="absolute left-0 right-0 bottom-0 h-[2px] bg-[var(--accent-gold)]"
                     />
                   )}
                 </button>
 
                 {isOpen && item.children && (
-                  <div className="absolute left-0 top-full mt-2 w-72 bg-[var(--surface-card-solid)] border border-[var(--border-subtle)] shadow-[0_12px_32px_rgba(10,28,50,0.16)] rounded-md py-2 animate-fade-in">
+                  <div className="absolute left-0 top-full mt-2 w-76 bg-[var(--surface-card-solid)] border border-[var(--border-subtle)] shadow-[0_16px_38px_rgba(23,39,33,0.16)] rounded-xl py-2 animate-fade-in">
                     {item.children.map((child) => {
                       const childActive = currentRoute === child.route;
                       return (
@@ -163,23 +163,23 @@ export function Header({
         </nav>
 
         {/* Zone 3: Primary CTA + Zi/Noapte toggle */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onToggleTheme}
             aria-label={isDark ? 'Comută la modul Zi' : 'Comută la modul Noapte'}
-            title={isDark ? 'Mod Zi (albastru cer)' : 'Mod Noapte (albastru închis)'}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:border-[var(--accent-gold)] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            title={isDark ? 'Mod Zi (luminos)' : 'Mod Noapte (întunecat)'}
+            className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-2 text-xs font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:border-[var(--accent-gold)] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {isDark ? (
               <>
                 <Sun className="w-3.5 h-3.5 text-[var(--accent-gold)]" aria-hidden="true" />
-                <span>Zi</span>
+                <span className="hidden xs:inline sm:inline">Zi</span>
               </>
             ) : (
               <>
                 <Moon className="w-3.5 h-3.5 text-[var(--text-primary)]" aria-hidden="true" />
-                <span>Noapte</span>
+                <span className="hidden xs:inline sm:inline">Noapte</span>
               </>
             )}
           </button>
@@ -187,7 +187,7 @@ export function Header({
           <button
             type="button"
             onClick={() => handleLink('/sustine-ne')}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-[#FAF8F3] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden sm:inline-flex items-center justify-center min-h-[40px] px-5 py-2 text-sm font-semibold text-[#FAF7F1] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             Susține-ne
           </button>
@@ -197,7 +197,7 @@ export function Header({
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? 'Închide meniul' : 'Deschide meniul'}
             aria-expanded={mobileOpen}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 text-[var(--text-primary)] hover:bg-[var(--surface-card)] rounded-md transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 text-[var(--text-primary)] hover:bg-[var(--surface-card)] rounded-lg transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -252,14 +252,14 @@ export function Header({
               <button
                 type="button"
                 onClick={() => handleLink('/sustine-ne')}
-                className="w-full py-3 px-4 text-sm font-medium text-[#FAF8F3] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-md transition-colors cursor-pointer"
+                className="w-full min-h-[48px] py-3 px-4 text-sm font-semibold text-[#FAF7F1] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-lg transition-colors cursor-pointer"
               >
                 Susține-ne
               </button>
               <button
                 type="button"
                 onClick={() => handleLink('/donatii')}
-                className="w-full py-3 px-4 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:bg-[var(--surface-input)] rounded-md transition-colors cursor-pointer"
+                className="w-full min-h-[48px] py-3 px-4 text-sm font-semibold text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] rounded-lg transition-colors cursor-pointer"
               >
                 Donează (IBAN și card)
               </button>

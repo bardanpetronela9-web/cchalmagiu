@@ -43,15 +43,15 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
       <section className="py-16 lg:py-22 bg-transparent">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-14">
           {/* Card Donation via Stripe on luminavietv.ro */}
-          <div className="bg-[var(--btn-navy-bg)] text-[#FAF8F3] rounded-md p-8 sm:p-11 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="bg-[var(--btn-navy-bg)] text-[#FAF7F1] rounded-xl p-7 sm:p-11 flex flex-col lg:flex-row lg:items-center justify-between gap-8 editorial-shadow">
             <div className="space-y-3 max-w-2xl">
-              <div className="text-xs font-semibold tracking-wider text-[#C6A96E]">
+              <div className="text-xs font-semibold tracking-[0.12em] uppercase text-[#D6B472]">
                 Plată online cu cardul · Procesator securizat Stripe
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
                 Donează rapid cu cardul prin luminavietv.ro/doneaza
               </h2>
-              <p className="text-sm sm:text-base text-[#FAF8F3]/80 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#FAF7F1]/80 leading-relaxed">
                 Pentru donațiile cu cardul bancar vă direcționăm direct către
                 pagina securizată de plată prin Stripe la{' '}
                 <strong className="text-white">luminavietv.ro/doneaza</strong>,
@@ -65,7 +65,7 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
                 href={SITE_INFO.stripeDonateUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm font-semibold text-[#14243D] bg-[#C6A96E] hover:bg-[#E4C991] rounded-md transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 py-4 text-sm font-semibold text-[#11231D] bg-[#D6B472] hover:bg-[#E7CA8E] rounded-lg transition-colors whitespace-nowrap"
               >
                 <CreditCard className="w-4 h-4" aria-hidden="true" />
                 <span>Donează cu cardul (Stripe)</span>
@@ -223,17 +223,17 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
           </div>
 
           {/* Gratitude Gift Section */}
-          <div className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md overflow-hidden">
+          <div className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden editorial-shadow">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
               <div className="lg:col-span-4 aspect-[4/3] lg:aspect-auto bg-[var(--surface-image-bg)]">
                 <SafeImage
                   src={UNDELEMN_INFO.image}
-                  alt="Undelemn Special Biblic 10 ml pentru primii donatori"
+                  alt="Undelemn Special Biblic 10 ml pe pânză de in cu ingrediente biblice"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="lg:col-span-8 p-7 sm:p-10 flex flex-col justify-center space-y-4">
-                <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
+                <div className="text-xs font-semibold tracking-[0.12em] uppercase text-[var(--accent-gold)]">
                   Dar gratuit pentru primii donatori
                 </div>
                 <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
@@ -250,7 +250,7 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('/undelemn-sfant')}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAF8F3] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-md transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-semibold text-[#FAF7F1] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-lg transition-colors cursor-pointer"
                   >
                     <span>Vezi detalii și trimite adresa</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -52,14 +52,14 @@ export function CookieNotice({ onNavigate }: CookieNoticeProps) {
           <button
             type="button"
             onClick={() => handleChoice('essential')}
-            className="px-3 py-1.5 text-xs font-medium text-[#FAF8F3]/85 border border-white/25 hover:bg-white/10 rounded transition-colors whitespace-nowrap cursor-pointer"
+            className="px-3.5 py-2 text-xs font-medium text-[#FAF7F1]/85 border border-white/25 hover:bg-white/10 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
           >
             Doar necesare
           </button>
           <button
             type="button"
             onClick={() => handleChoice('accepted')}
-            className="px-3 py-1.5 text-xs font-medium text-[#14243D] bg-[#C6A96E] hover:bg-[#FAF8F3] rounded transition-colors whitespace-nowrap cursor-pointer"
+            className="px-3.5 py-2 text-xs font-semibold text-[#11231D] bg-[#D6B472] hover:bg-[#FAF7F1] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
           >
             Înțeles
           </button>

@@ -38,9 +38,9 @@ export function TikTokLiveSection() {
     <section className="bg-transparent border-b border-[var(--border-subtle)] py-10 sm:py-12">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-6">
         {/* Always-visible clean TikTok & Alerts Bar */}
-        <div className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 editorial-shadow">
           <div className="space-y-2 max-w-2xl">
-            <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
+            <div className="text-xs font-semibold tracking-[0.12em] uppercase text-[var(--accent-gold)]">
               Canal TikTok · {SITE_INFO.tiktokHandle}
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)] leading-snug">
@@ -48,14 +48,14 @@ export function TikTokLiveSection() {
                 ? 'Suntem în direct acum pe TikTok!'
                 : 'Urmărește transmisiunile noastre pe TikTok'}
             </h2>
-            <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+            <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
               {liveState.isLive
                 ? liveState.title ||
                   'Playerul live este deschis mai jos. Poți urmări transmisiunea direct aici sau în aplicația TikTok.'
                 : 'Când contul @uncontsecund intră LIVE, playerul se deschide automat aici, pe prima pagină. Activează notificările și salvează pagina pe telefon.'}
             </p>
             {feedback && (
-              <p className="text-xs font-medium text-[var(--accent-forest)] dark:text-[#7FD1B2] pt-1">
+              <p className="text-xs font-medium text-[var(--accent-forest)] dark:text-[#98D2B8] pt-1">
                 {feedback}
               </p>
             )}
@@ -66,7 +66,7 @@ export function TikTokLiveSection() {
               href={liveState.isLive ? SITE_INFO.tiktokLiveUrl : SITE_INFO.tiktokProfileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAF8F3] bg-[var(--btn-navy-bg)] hover:bg-[var(--btn-navy-hover)] rounded-md transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-semibold text-[#FAF7F1] bg-[var(--btn-navy-bg)] hover:bg-[var(--btn-navy-hover)] rounded-lg transition-colors whitespace-nowrap"
             >
               <span>
                 {liveState.isLive ? 'Deschide LIVE pe TikTok' : 'Vezi canalul TikTok'}
@@ -78,7 +78,7 @@ export function TikTokLiveSection() {
               <button
                 type="button"
                 onClick={disableAlerts}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-[var(--accent-forest)] dark:text-[#7FD1B2] border border-[var(--accent-forest)]/45 hover:bg-transparent rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 text-sm font-medium text-[var(--accent-forest)] dark:text-[#98D2B8] border border-[var(--accent-forest)]/45 hover:border-[var(--accent-gold)] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
               >
                 <BellOff className="w-4 h-4" aria-hidden="true" />
                 <span>Notificări active</span>
@@ -87,7 +87,7 @@ export function TikTokLiveSection() {
               <button
                 type="button"
                 onClick={enableAlerts}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-[#FAF8F3] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 text-sm font-semibold text-[#FAF7F1] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
               >
                 <Bell className="w-4 h-4" aria-hidden="true" />
                 <span>Anunță-mă când e LIVE</span>
@@ -98,7 +98,7 @@ export function TikTokLiveSection() {
               <button
                 type="button"
                 onClick={handleInstallClick}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:bg-transparent rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
               >
                 <Download className="w-4 h-4 text-[var(--accent-gold)]" aria-hidden="true" />
                 <span>Salvează pe telefon</span>
@@ -134,7 +134,7 @@ export function TikTokLiveSection() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-8 bg-[#0D1626] min-h-[420px] sm:min-h-[500px] flex items-center justify-center">
+              <div className="lg:col-span-8 bg-[#091310] min-h-[420px] sm:min-h-[500px] flex items-center justify-center">
                 <iframe
                   title={`Transmisiune LIVE TikTok ${SITE_INFO.tiktokHandle}`}
                   src={SITE_INFO.tiktokEmbedUrl}
@@ -148,7 +148,7 @@ export function TikTokLiveSection() {
                 <h3 className="font-serif text-2xl font-semibold text-white">
                   {liveState.title || 'Transmisiune în direct'}
                 </h3>
-                <p className="text-sm text-[#FAF8F3]/80 leading-relaxed">
+                <p className="text-sm text-[#FAF7F1]/80 leading-relaxed">
                   Dacă browserul sau aplicația TikTok restricționează redarea
                   direct în fereastră, poți deschide transmisiunea cu un singur
                   clic în TikTok.
@@ -157,7 +157,7 @@ export function TikTokLiveSection() {
                   href={SITE_INFO.tiktokLiveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#14243D] bg-[#C6A96E] hover:bg-[#E4C991] rounded-md transition-colors self-start"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#11231D] bg-[#D6B472] hover:bg-[#E7CA8E] rounded-lg transition-colors self-start"
                 >
                   <span>Urmărește pe TikTok</span>
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -174,11 +174,11 @@ export function TikTokLiveSection() {
           role="dialog"
           aria-modal="true"
           aria-label="Salvează pagina pe telefon"
-          className="fixed inset-0 z-50 bg-[#0D1626]/70 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#091310]/75 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setShowIOSGuide(false)}
         >
           <div
-            className="bg-[var(--surface-card-solid)] border border-[var(--border-subtle)] rounded-md max-w-md w-full p-6 sm:p-8 space-y-5 animate-fade-in"
+            className="bg-[var(--surface-card-solid)] border border-[var(--border-subtle)] rounded-xl max-w-md w-full p-6 sm:p-8 space-y-5 animate-fade-in editorial-shadow"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">

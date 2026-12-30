@@ -54,7 +54,7 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
                     key={video.id}
                     className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md overflow-hidden flex flex-col"
                   >
-                    <div className="bg-[#0D1626] h-[420px] flex items-center justify-center">
+                    <div className="bg-[#091310] h-[420px] flex items-center justify-center">
                       <video
                         controls
                         preload="metadata"
@@ -99,7 +99,7 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
                     className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md overflow-hidden flex flex-col"
                   >
                     <div
-                      className={`bg-[#0D1626] ${
+                      className={`bg-[#091310] ${
                         video.format === 'short' ? 'aspect-[9/16]' : 'aspect-video'
                       }`}
                     >

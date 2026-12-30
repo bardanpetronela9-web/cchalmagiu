@@ -20,8 +20,8 @@ export default defineConfig(() => {
           short_name: 'CCHălmagiu',
           description:
             'Asociația Centru Creștin Hălmagiu — comunitate creștină, rugăciune, transmisiuni LIVE TikTok și sprijin comunitar.',
-          theme_color: '#B8DCFA',
-          background_color: '#D8EEFC',
+          theme_color: '#1E4438',
+          background_color: '#FAF7F1',
           display: 'standalone',
           lang: 'ro',
           start_url: './',

@@ -136,7 +136,7 @@ export function PhotoGalleryPage({ onNavigate }: PhotoGalleryPageProps) {
           role="dialog"
           aria-modal="true"
           aria-label={activePhoto.title}
-          className="fixed inset-0 z-50 bg-[#0D1626]/95 flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-[#091310]/95 backdrop-blur-xs flex items-center justify-center p-4 sm:p-8"
           onClick={() => setActiveIndex(null)}
         >
           <button

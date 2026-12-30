@@ -120,17 +120,17 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
           </div>
 
           {/* Gratitude Gift Teaser */}
-          <div className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md overflow-hidden">
+          <div className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden editorial-shadow">
             <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
               <div className="md:col-span-4 aspect-[4/3] md:aspect-auto bg-[var(--surface-image-bg)]">
                 <SafeImage
                   src={UNDELEMN_INFO.image}
-                  alt="Undelemn Special Biblic 10 ml"
+                  alt="Undelemn Special Biblic 10 ml pe pânză de in cu ingrediente biblice"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="md:col-span-8 p-7 sm:p-9 flex flex-col justify-center space-y-3">
-                <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
+                <div className="text-xs font-semibold tracking-[0.12em] uppercase text-[var(--accent-gold)]">
                   Semn de recunoștință
                 </div>
                 <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
@@ -145,7 +145,7 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('/donatii')}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-forest)] dark:text-[#98D2B8] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                   >
                     <span>Susține lucrarea</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />

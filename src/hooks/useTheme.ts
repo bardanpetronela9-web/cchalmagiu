@@ -21,7 +21,7 @@ export function applyTheme(mode: ThemeMode) {
   root.classList.toggle('dark', mode === 'dark');
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', mode === 'dark' ? '#0B1E34' : '#B8DCFA');
+    metaTheme.setAttribute('content', mode === 'dark' ? '#0D1915' : '#FAF7F1');
   }
 }
 

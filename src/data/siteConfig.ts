@@ -31,11 +31,12 @@ export const SITE_INFO = {
 } as const;
 
 export const EDITORIAL_IMAGES = {
-  heroHall: './src/assets/images/hero_realistic_community_1798483911307.jpg',
-  building: './src/assets/images/community_transformation_1798473051495.jpg',
-  kidsRoom: './src/assets/images/kids_bible_program_1798473052062.jpg',
-  careHands: './src/assets/images/community_hands_care_1798473052417.jpg',
-  tvStudio: './src/assets/images/christian_tv_studio_1798473052683.jpg',
+  heroHall: './src/assets/images/hero_community_warm_1798639916621.jpg',
+  building: './src/assets/images/center_building_warm_1798639917688.jpg',
+  kidsRoom: './src/assets/images/kids_bible_warm_1798639917950.jpg',
+  careHands: './src/assets/images/community_care_warm_1798639918320.jpg',
+  tvStudio: './src/assets/images/tv_studio_warm_1798639919304.jpg',
+  anointingOil: './src/assets/images/anointing_oil_editorial_1798639919065.jpg',
   openBible: './src/assets/images/open_bible_peace_1798473052084.jpg',
 } as const;
 
@@ -94,7 +95,7 @@ export const UNDELEMN_INFO = {
   subtitle: 'Un dar de recunoștință pentru primii donatori ai Centrului Creștin Hălmagiu',
   minDonationRon: 250,
   volume: '10 ml (sticlă cu bilă metalică aplicatoare)',
-  image: SITE_INFO.oilImage,
+  image: EDITORIAL_IMAGES.anointingOil,
   scriptureRef: 'Exodul 30:22–25',
   ingredients: [
     {
