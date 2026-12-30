@@ -223,12 +223,12 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
                     (prin transfer bancar cu mențiunea „Donatie” sau cu cardul
                     prin Stripe pe{' '}
                     <a
-                      href={SITE_INFO.stripeDonateUrl}
+                      href={SITE_INFO.aiStudioDonateUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="underline underline-offset-2 text-[var(--text-primary)]"
                     >
-                      luminavietv.ro
+                      cchalmagi.ai.studio
                     </a>
                     ).
                   </span>

@@ -22,6 +22,7 @@ export const SITE_INFO = {
   sisterSiteUrl: 'https://luminavietv.ro',
   sisterSiteDisplay: 'luminavietv.ro',
   stripeDonateUrl: 'https://luminavietv.ro/doneaza',
+  aiStudioDonateUrl: 'https://cchalmagi.ai.studio/#/donatii',
   youtubeChannelUrl: 'https://www.youtube.com/@CentruCrestinH%C4%83lmagiu/shorts',
   tiktokHandle: '@uncontsecund',
   tiktokProfileUrl: 'https://www.tiktok.com/@uncontsecund',

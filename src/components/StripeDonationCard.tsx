@@ -86,10 +86,34 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
 
     checkStatus();
 
-    // Check Stripe return query parameters on URL (e.g. /?plata=succes&session_id=cs_...#/donatii)
+    // Check URL parameters for Stripe return or pre-filled donation redirect
     const params = new URLSearchParams(window.location.search);
     const plata = params.get('plata');
     const sessionId = params.get('session_id');
+    const prefillSum = params.get('suma');
+    const prefillNote = params.get('mentiune');
+
+    if (prefillSum) {
+      const parsed = Number(prefillSum.replace(',', '.'));
+      if (Number.isFinite(parsed) && parsed >= MIN_DONATION_RON && parsed <= MAX_DONATION_RON) {
+        if ((PRESET_AMOUNTS_RON as readonly number[]).includes(parsed)) {
+          setSelectedPreset(parsed);
+          setCustomAmount('');
+        } else {
+          setSelectedPreset(null);
+          setCustomAmount(String(parsed));
+        }
+      }
+    }
+
+    if (prefillNote) {
+      const cleanNote = prefillNote
+        .trim()
+        .replace(/^dona[tț]ie[\s:,-]*/i, '')
+        .trim()
+        .slice(0, 160);
+      if (cleanNote) setNote(cleanNote);
+    }
 
     if (plata === 'succes') {
       setReturnBanner({ type: 'success', session: null });
@@ -120,7 +144,7 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [apiBase]);
 
   const handleSelectPreset = (amount: number) => {
     setSelectedPreset(amount);
@@ -147,6 +171,40 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
       ? `${amount}`
       : amount.toFixed(2).replace('.', ',');
 
+  const isAlreadyOnDonateHost = () => {
+    try {
+      return window.location.hostname === 'cchalmagi.ai.studio';
+    } catch {
+      return false;
+    }
+  };
+
+  const buildAiStudioDonateUrl = (amount?: number, noteSuffix?: string) => {
+    const base = new URL(SITE_INFO.aiStudioDonateUrl);
+    if (amount && Number.isFinite(amount) && amount >= MIN_DONATION_RON) {
+      base.searchParams.set('suma', String(amount));
+    }
+    if (noteSuffix && noteSuffix.trim() !== '') {
+      base.searchParams.set('mentiune', noteSuffix.trim().slice(0, 160));
+    }
+    return `${base.origin}${base.pathname}${base.search}${base.hash}`;
+  };
+
+  const redirectToExternalOrShowLink = (targetUrl: string) => {
+    let inIframe = false;
+    try {
+      inIframe = window.self !== window.top;
+    } catch {
+      inIframe = true;
+    }
+
+    if (inIframe) {
+      setCheckoutUrl(targetUrl);
+    } else {
+      window.location.assign(targetUrl);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
@@ -169,6 +227,12 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
       return;
     }
 
+    // If running on a static host without /api/stripe (e.g. cPanel), redirect directly to cchalmagi.ai.studio
+    if (stripeConfigured === false && !isAlreadyOnDonateHost()) {
+      redirectToExternalOrShowLink(buildAiStudioDonateUrl(effectiveAmount, note));
+      return;
+    }
+
     setSubmitting(true);
     setCheckoutUrl(null);
 
@@ -184,10 +248,14 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
       });
 
       const ct = res.headers.get('content-type') || '';
-      if (!ct.includes('application/json')) {
+      if (!ct.includes('application/json') || res.status === 404 || res.status === 503) {
         setStripeConfigured(false);
+        if (!isAlreadyOnDonateHost()) {
+          redirectToExternalOrShowLink(buildAiStudioDonateUrl(effectiveAmount, note));
+          return;
+        }
         setErrorMsg(
-          'Acest server rulează doar versiunea statică (fără backend Node.js pentru /api/stripe), cum este găzduirea cPanel. Puteți finaliza donația imediat cu cardul prin luminavietv.ro/doneaza.'
+          'Puteți finaliza donația direct cu cardul prin pagina luminavietv.ro/doneaza.'
         );
         return;
       }
@@ -198,15 +266,11 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
         message?: string;
       };
 
-      if (res.status === 503 && data.error === 'STRIPE_NOT_CONFIGURED') {
-        setStripeConfigured(false);
-        setErrorMsg(
-          'Cheia Stripe nu este configurată încă pe server. Puteți dona acum cu cardul prin pagina oficială luminavietv.ro/doneaza.'
-        );
-        return;
-      }
-
       if (!res.ok || !data.url) {
+        if (!isAlreadyOnDonateHost()) {
+          redirectToExternalOrShowLink(buildAiStudioDonateUrl(effectiveAmount, note));
+          return;
+        }
         setErrorMsg(
           data.message || 'Nu am putut iniția sesiunea de plată. Încercați din nou sau folosiți pagina luminavietv.ro/doneaza.'
         );
@@ -219,20 +283,12 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
         return;
       }
 
-      // Stripe Checkout forbids iframe embedding; inside an iframe show a safe new-tab link
-      let inIframe = false;
-      try {
-        inIframe = window.self !== window.top;
-      } catch {
-        inIframe = true;
-      }
-
-      if (inIframe) {
-        setCheckoutUrl(data.url);
-      } else {
-        window.location.assign(data.url);
-      }
+      redirectToExternalOrShowLink(data.url);
     } catch {
+      if (!isAlreadyOnDonateHost()) {
+        redirectToExternalOrShowLink(buildAiStudioDonateUrl(effectiveAmount, note));
+        return;
+      }
       setErrorMsg(
         'A apărut o eroare de conexiune. Puteți încerca din nou sau finaliza plata cu cardul pe luminavietv.ro/doneaza.'
       );
@@ -476,8 +532,8 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
           {checkoutUrl && (
             <div className="p-4 sm:p-5 rounded-lg bg-[#D6B472]/18 border border-[#D6B472]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-fade-in">
               <div className="text-sm text-[#FAF7F1] leading-relaxed">
-                <strong className="text-[#D6B472]">Sesiunea Stripe este pregătită!</strong>{' '}
-                Apasă butonul pentru a deschide pagina securizată de plată în fereastră nouă.
+                <strong className="text-[#D6B472]">Pagina de plată este pregătită!</strong>{' '}
+                Apasă butonul pentru a deschide plata securizată cu cardul.
               </div>
               <a
                 href={checkoutUrl}
@@ -486,13 +542,13 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
                 className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 text-sm font-semibold text-[#11231D] bg-[#D6B472] hover:bg-[#E7CA8E] rounded-lg transition-colors whitespace-nowrap shrink-0"
               >
                 <CreditCard className="w-4 h-4" aria-hidden="true" />
-                <span>Deschide Stripe</span>
+                <span>Deschide plata</span>
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
           )}
 
-          {/* Submit Row + Fallback Link to luminavietv.ro/doneaza */}
+          {/* Submit Row + Direct Fallback Link */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/12">
             <button
               type="submit"
@@ -517,35 +573,23 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
             </button>
 
             <a
-              href={SITE_INFO.stripeDonateUrl}
+              href={
+                stripeConfigured === false && !isAlreadyOnDonateHost()
+                  ? SITE_INFO.aiStudioDonateUrl
+                  : SITE_INFO.stripeDonateUrl
+              }
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 text-sm font-medium text-[#FAF7F1]/80 hover:text-[#D6B472] underline underline-offset-4 transition-colors whitespace-nowrap"
             >
-              <span>Sau prin luminavietv.ro/doneaza</span>
+              <span>
+                {stripeConfigured === false && !isAlreadyOnDonateHost()
+                  ? 'Deschide direct pagina de plată'
+                  : 'Sau prin luminavietv.ro/doneaza'}
+              </span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
           </div>
-
-          {stripeConfigured === false && (
-            <div className="p-4 rounded-lg bg-white/8 border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <p className="text-xs text-[#FAF7F1]/80 leading-relaxed">
-                Pe găzduire statică (cum este cPanel fără Node.js) nu rulează
-                ruta server-side <code className="text-[#D6B472]">/api/stripe</code>.
-                Poți finaliza donația direct cu cardul pe pagina oficială
-                Stripe de la <strong>luminavietv.ro/doneaza</strong>.
-              </p>
-              <a
-                href={SITE_INFO.stripeDonateUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 text-xs font-semibold text-[#11231D] bg-[#D6B472] hover:bg-[#E7CA8E] rounded-lg whitespace-nowrap shrink-0"
-              >
-                <span>Deschide luminavietv.ro/doneaza</span>
-                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
-            </div>
-          )}
         </div>
       </form>
     </div>
