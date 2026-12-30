@@ -353,7 +353,62 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
         </div>
       )}
 
-      {/* Main Stripe Donation Card */}
+      {/* Checking server availability */}
+      {stripeConfigured === null && (
+        <div className="bg-[var(--btn-navy-bg)] text-[#FAF7F1] rounded-xl p-8 sm:p-10 editorial-shadow border border-white/10 flex items-center justify-center gap-3 min-h-[180px]">
+          <Loader2 className="w-5 h-5 animate-spin text-[#D6B472]" aria-hidden="true" />
+          <span className="text-sm text-[#FAF7F1]/80">
+            Se pregătește opțiunea de plată cu cardul...
+          </span>
+        </div>
+      )}
+
+      {/* Static host (e.g. cPanel without Node.js): direct single-step button to AI Studio Stripe page */}
+      {stripeConfigured === false && !isAlreadyOnDonateHost() && (
+        <div className="bg-[var(--btn-navy-bg)] text-[#FAF7F1] rounded-xl p-7 sm:p-11 flex flex-col lg:flex-row lg:items-center justify-between gap-8 editorial-shadow border border-white/10">
+          <div className="space-y-3 max-w-2xl">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase text-[#D6B472]">
+              <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Plată securizată cu cardul · Stripe</span>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
+              Donează direct cu cardul (de la 30 Lei)
+            </h2>
+            <p className="text-sm sm:text-base text-[#FAF7F1]/80 leading-relaxed">
+              Apasă butonul pentru a deschide direct pagina securizată de plată
+              Stripe, unde alegi suma (30, 50, 100, 200, 250, 400, 500, 1000 Lei
+              sau sumă personalizată) și completezi mențiunea după{' '}
+              <strong className="text-[#D6B472]">Donatie</strong>.
+            </p>
+            <div className="inline-flex items-center gap-2 text-xs text-[#FAF7F1]/75 pt-1">
+              <ShieldCheck className="w-4 h-4 text-[#D6B472]" aria-hidden="true" />
+              <span>Visa · Mastercard · Apple Pay / Google Pay</span>
+            </div>
+          </div>
+          <div className="shrink-0 flex flex-col gap-3">
+            <a
+              href={SITE_INFO.aiStudioDonateUrl}
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2.5 min-h-[54px] px-8 py-4 text-base font-semibold text-[#11231D] bg-[#D6B472] hover:bg-[#E7CA8E] rounded-lg transition-colors whitespace-nowrap"
+            >
+              <CreditCard className="w-5 h-5" aria-hidden="true" />
+              <span>Plătește cu cardul (Stripe)</span>
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a
+              href={SITE_INFO.stripeDonateUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-center text-xs text-[#FAF7F1]/75 hover:text-[#D6B472] underline underline-offset-4 transition-colors"
+            >
+              Sau prin luminavietv.ro/doneaza
+            </a>
+          </div>
+        </div>
+      )}
+
+      {/* Main Interactive Stripe Donation Form (active on AI Studio / Node.js server) */}
+      {(stripeConfigured === true || (stripeConfigured === false && isAlreadyOnDonateHost())) && (
       <form
         onSubmit={handleSubmit}
         noValidate
@@ -573,25 +628,18 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
             </button>
 
             <a
-              href={
-                stripeConfigured === false && !isAlreadyOnDonateHost()
-                  ? SITE_INFO.aiStudioDonateUrl
-                  : SITE_INFO.stripeDonateUrl
-              }
+              href={SITE_INFO.stripeDonateUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 text-sm font-medium text-[#FAF7F1]/80 hover:text-[#D6B472] underline underline-offset-4 transition-colors whitespace-nowrap"
             >
-              <span>
-                {stripeConfigured === false && !isAlreadyOnDonateHost()
-                  ? 'Deschide direct pagina de plată'
-                  : 'Sau prin luminavietv.ro/doneaza'}
-              </span>
+              <span>Sau prin luminavietv.ro/doneaza</span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>
       </form>
+      )}
     </div>
   );
 }
