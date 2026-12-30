@@ -3,8 +3,6 @@ import {
   ArrowRight,
   Check,
   Copy,
-  CreditCard,
-  ExternalLink,
   Mail,
   MessageCircle,
 } from 'lucide-react';
@@ -12,6 +10,7 @@ import type { PageRoute } from '../types';
 import { BANK_ACCOUNTS, SITE_INFO, UNDELEMN_INFO } from '../data/siteConfig';
 import { PageIntro } from '../components/PageIntro';
 import { SafeImage } from '../components/SafeImage';
+import { StripeDonationCard } from '../components/StripeDonationCard';
 
 interface DonationsPageProps {
   onNavigate: (route: PageRoute) => void;
@@ -36,43 +35,14 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
       <PageIntro
         kicker="Donații"
         title="Susține lucrarea Centrului Creștin Hălmagiu"
-        subtitle="Poți contribui prin plata securizată cu cardul (Stripe) prin site-ul nostru partener luminavietv.ro sau prin transfer bancar în conturile asociației."
+        subtitle="Poți contribui rapid cu cardul (Stripe), de la 30 Lei, alegând o sumă prestabilită sau personalizată, ori prin transfer bancar în conturile asociației."
         onNavigate={onNavigate}
       />
 
       <section className="py-16 lg:py-22 bg-transparent">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-14">
-          {/* Card Donation via Stripe on luminavietv.ro */}
-          <div className="bg-[var(--btn-navy-bg)] text-[#FAF7F1] rounded-xl p-7 sm:p-11 flex flex-col lg:flex-row lg:items-center justify-between gap-8 editorial-shadow">
-            <div className="space-y-3 max-w-2xl">
-              <div className="text-xs font-semibold tracking-[0.12em] uppercase text-[#D6B472]">
-                Plată online cu cardul · Procesator securizat Stripe
-              </div>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
-                Donează rapid cu cardul prin luminavietv.ro/doneaza
-              </h2>
-              <p className="text-sm sm:text-base text-[#FAF7F1]/80 leading-relaxed">
-                Pentru donațiile cu cardul bancar vă direcționăm direct către
-                pagina securizată de plată prin Stripe la{' '}
-                <strong className="text-white">luminavietv.ro/doneaza</strong>,
-                administrată de aceeași asociație ({SITE_INFO.associationName},
-                CUI {SITE_INFO.cui}). Datele cardului nu sunt stocate de site-ul
-                nostru.
-              </p>
-            </div>
-            <div className="shrink-0">
-              <a
-                href={SITE_INFO.stripeDonateUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 py-4 text-sm font-semibold text-[#11231D] bg-[#D6B472] hover:bg-[#E7CA8E] rounded-lg transition-colors whitespace-nowrap"
-              >
-                <CreditCard className="w-4 h-4" aria-hidden="true" />
-                <span>Donează cu cardul (Stripe)</span>
-                <ExternalLink className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+          {/* Interactive Card Donation via Stripe */}
+          <StripeDonationCard onNavigate={onNavigate} />
 
           {/* Bank Transfer Accounts */}
           <div className="space-y-6">

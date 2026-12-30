@@ -1,7 +1,9 @@
+import 'dotenv/config';
 import express from 'express';
 import fs from 'fs';
 import http from 'http';
 import path from 'path';
+import Stripe from 'stripe';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -9,6 +11,61 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
+
+// Stripe donation configuration (server-side authoritative rules)
+const MIN_DONATION_RON = 30;
+const MAX_DONATION_RON = 100_000;
+const GIFT_THRESHOLD_RON = 250;
+const PRESET_DONATION_AMOUNTS_RON = [30, 50, 100, 200, 250, 400, 500, 1000] as const;
+const STRIPE_SESSION_ID_RE = /^cs_(test|live)_[A-Za-z0-9_]+$/;
+const SAFE_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const SAFE_HOST_RE = /^[A-Za-z0-9.-]+(?::\d{1,5})?$/;
+
+const stripeSecretKey = (process.env.STRIPE_SECRET_KEY || '').trim();
+const stripeClient = stripeSecretKey ? new Stripe(stripeSecretKey) : null;
+
+// Simple in-memory rate limiter for checkout creation (per IP, 15 req / min)
+const checkoutHits = new Map<string, { count: number; resetAt: number }>();
+const RATE_WINDOW_MS = 60_000;
+const RATE_MAX_REQ = 15;
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const entry = checkoutHits.get(ip);
+  if (!entry || entry.resetAt <= now) {
+    checkoutHits.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
+    if (checkoutHits.size > 1000) {
+      for (const [key, val] of checkoutHits.entries()) {
+        if (val.resetAt <= now) checkoutHits.delete(key);
+      }
+    }
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > RATE_MAX_REQ;
+}
+
+function getSafeBaseOrigin(req: express.Request): string | null {
+  const envUrl = (process.env.APP_URL || '').trim();
+  if (envUrl) {
+    try {
+      const parsed = new URL(envUrl);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return parsed.origin;
+      }
+    } catch {
+      // Fall back to validated request host
+    }
+  }
+  const rawHost = req.get('host') || '';
+  if (!SAFE_HOST_RE.test(rawHost)) return null;
+  const proto =
+    req.protocol === 'https' ||
+    (!rawHost.startsWith('localhost') && !rawHost.startsWith('127.0.0.1'))
+      ? 'https'
+      : 'http';
+  return `${proto}://${rawHost}`;
+}
 
 // Strict allowlisted TikTok target — never accepts URLs from client requests.
 const TIKTOK_HANDLE = 'uncontsecund';
@@ -234,6 +291,194 @@ async function startServer() {
   const app = express();
   const httpServer = http.createServer(app);
   app.disable('x-powered-by');
+  app.set('trust proxy', 1);
+
+  // Stripe configuration status (public metadata only, never exposes secrets)
+  app.get('/api/stripe/status', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      configured: Boolean(stripeClient),
+      currency: 'RON',
+      minAmountRon: MIN_DONATION_RON,
+      maxAmountRon: MAX_DONATION_RON,
+      giftThresholdRon: GIFT_THRESHOLD_RON,
+      presetAmounts: PRESET_DONATION_AMOUNTS_RON,
+    });
+  });
+
+  // Create a hosted Stripe Checkout session for card donations
+  app.post(
+    '/api/stripe/create-checkout-session',
+    express.json({ limit: '16kb' }),
+    async (req, res) => {
+      res.setHeader('Cache-Control', 'no-store');
+
+      if (!stripeClient) {
+        res.status(503).json({
+          error: 'STRIPE_NOT_CONFIGURED',
+          message:
+            'Plata directă prin Stripe nu este configurată încă pe server (lipsește STRIPE_SECRET_KEY).',
+        });
+        return;
+      }
+
+      const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+      if (isRateLimited(clientIp)) {
+        res.status(429).json({
+          error: 'RATE_LIMITED',
+          message: 'Prea multe încercări. Vă rugăm să așteptați un minut și să încercați din nou.',
+        });
+        return;
+      }
+
+      const body = req.body && typeof req.body === 'object' ? req.body : {};
+      const rawAmount = (body as { amountRon?: unknown }).amountRon;
+      const amountRon =
+        typeof rawAmount === 'number'
+          ? rawAmount
+          : typeof rawAmount === 'string'
+            ? Number(rawAmount.trim().replace(',', '.'))
+            : NaN;
+
+      if (!Number.isFinite(amountRon) || amountRon < MIN_DONATION_RON) {
+        res.status(400).json({
+          error: 'INVALID_AMOUNT',
+          message: `Suma minimă pentru plata cu cardul este ${MIN_DONATION_RON} Lei.`,
+        });
+        return;
+      }
+
+      if (amountRon > MAX_DONATION_RON) {
+        res.status(400).json({
+          error: 'AMOUNT_TOO_HIGH',
+          message: `Pentru donații peste ${MAX_DONATION_RON.toLocaleString('ro-RO')} Lei, vă rugăm să folosiți transferul bancar.`,
+        });
+        return;
+      }
+
+      const amountBani = Math.round(amountRon * 100);
+      if (amountBani < MIN_DONATION_RON * 100) {
+        res.status(400).json({
+          error: 'INVALID_AMOUNT',
+          message: `Suma minimă pentru plata cu cardul este ${MIN_DONATION_RON} Lei.`,
+        });
+        return;
+      }
+
+      const rawEmail = (body as { donorEmail?: unknown }).donorEmail;
+      const donorEmail =
+        typeof rawEmail === 'string' && rawEmail.trim() !== ''
+          ? rawEmail.trim().slice(0, 180)
+          : undefined;
+
+      if (donorEmail && !SAFE_EMAIL_RE.test(donorEmail)) {
+        res.status(400).json({
+          error: 'INVALID_EMAIL',
+          message: 'Adresa de email introdusă nu este validă.',
+        });
+        return;
+      }
+
+      const rawNote = (body as { note?: unknown }).note;
+      const note =
+        typeof rawNote === 'string' ? rawNote.trim().slice(0, 160) : '';
+
+      const baseOrigin = getSafeBaseOrigin(req);
+      if (!baseOrigin) {
+        res.status(400).json({
+          error: 'INVALID_ORIGIN',
+          message: 'Nu s-a putut determina adresa de revenire după plată.',
+        });
+        return;
+      }
+
+      const undelemnGiftEligible = amountRon >= GIFT_THRESHOLD_RON;
+
+      try {
+        const session = await stripeClient.checkout.sessions.create({
+          mode: 'payment',
+          submit_type: 'donate',
+          locale: 'ro',
+          customer_email: donorEmail,
+          line_items: [
+            {
+              price_data: {
+                currency: 'ron',
+                unit_amount: amountBani,
+                product_data: {
+                  name: 'Donație — Asociația Centru Creștin Hălmagiu',
+                  description: undelemnGiftEligible
+                    ? 'Sprijin pentru lucrarea din Hălmagiu (include eligibilitate dar recunoștință Undelemn Special Biblic 10 ml)'
+                    : 'Sprijin pentru lucrarea comunitară din Hălmagiu',
+                },
+              },
+              quantity: 1,
+            },
+          ],
+          metadata: {
+            association: 'Asociația Centru Creștin Hălmagiu',
+            cui: '55999818',
+            undelemnGiftEligible: undelemnGiftEligible ? 'yes' : 'no',
+            note,
+          },
+          success_url: `${baseOrigin}/?plata=succes&session_id={CHECKOUT_SESSION_ID}#/donatii`,
+          cancel_url: `${baseOrigin}/?plata=anulat#/donatii`,
+        });
+
+        if (!session.url || !session.url.startsWith('https://checkout.stripe.com/')) {
+          res.status(502).json({
+            error: 'INVALID_CHECKOUT_URL',
+            message: 'Stripe nu a returnat un link de plată valid.',
+          });
+          return;
+        }
+
+        res.status(200).json({
+          url: session.url,
+          sessionId: session.id,
+        });
+      } catch (err) {
+        console.error('Stripe checkout session error:', err instanceof Error ? err.message : 'unknown');
+        res.status(502).json({
+          error: 'STRIPE_ERROR',
+          message:
+            'Nu am putut crea sesiunea de plată Stripe. Vă rugăm să verificați conexiunea sau să folosiți luminavietv.ro/doneaza.',
+        });
+      }
+    }
+  );
+
+  // Verify Stripe Checkout session status after donor returns
+  app.get('/api/stripe/session-status', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+
+    if (!stripeClient) {
+      res.status(503).json({ error: 'STRIPE_NOT_CONFIGURED' });
+      return;
+    }
+
+    const sessionId = typeof req.query.session_id === 'string' ? req.query.session_id.trim() : '';
+    if (!STRIPE_SESSION_ID_RE.test(sessionId)) {
+      res.status(400).json({ error: 'INVALID_SESSION_ID' });
+      return;
+    }
+
+    try {
+      const session = await stripeClient.checkout.sessions.retrieve(sessionId);
+      const amountRon =
+        typeof session.amount_total === 'number' ? session.amount_total / 100 : null;
+      res.json({
+        paymentStatus: session.payment_status,
+        amountRon,
+        currency: (session.currency || 'ron').toUpperCase(),
+        undelemnGiftEligible:
+          session.metadata?.undelemnGiftEligible === 'yes' ||
+          (amountRon !== null && amountRon >= GIFT_THRESHOLD_RON),
+      });
+    } catch {
+      res.status(404).json({ error: 'SESSION_NOT_FOUND' });
+    }
+  });
 
   app.get('/api/tiktok-live', async (_req, res) => {
     try {
