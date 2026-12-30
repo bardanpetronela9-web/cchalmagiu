@@ -237,14 +237,16 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
                   Dar gratuit pentru primii donatori
                 </div>
                 <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
-                  Ai donat minim 250 Lei? Îți oferim gratuit Undelemn Special Biblic (10 ml).
+                  Undelemn Special Biblic (10 ml) — un semn simplu de mulțumire
                 </h3>
-                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                  După ce ai efectuat donația, trimite-ne pe email ({SITE_INFO.email})
-                  Numele și Prenumele, Adresa completă și Numărul de telefon ca
-                  să îți putem expedia coletul prin curier. Transportul este
-                  achitat de noi în România; pentru străinătate îl trimitem cu
-                  drag, iar transportul se achită de către dumneavoastră.
+                <p className="text-sm text-[var(--text-body)] leading-relaxed">
+                  Nu punem preț pe ceea ce este sfânt și nu vindem un astfel de
+                  dar. Când alegi să sprijini lucrarea noastră cu o donație de
+                  la 250 Lei, îți dăruim acest flacon ca semn de recunoștință,
+                  rugăciune și părtășie. După donație, trimite-ne pe email (
+                  {SITE_INFO.email}) numele, adresa completă și numărul de
+                  telefon — livrarea în România este oferită tot din partea
+                  noastră.
                 </p>
                 <div className="flex flex-wrap items-center gap-4 pt-1">
                   <button

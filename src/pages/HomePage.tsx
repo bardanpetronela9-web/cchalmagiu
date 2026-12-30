@@ -337,13 +337,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <span>Dar de recunoștință · {UNDELEMN_INFO.scriptureRef}</span>
                 </div>
                 <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-[var(--text-primary)] leading-tight">
-                  Donează minim 250 Lei și primești gratuit Undelemn Special Biblic (10 ml)
+                  Undelemn Special Biblic (10 ml) — un dar de suflet din partea noastră
                 </h2>
                 <p className="text-sm sm:text-base text-[var(--text-body)] leading-relaxed max-w-2xl">
-                  Pregătit conform Scripturii din cele 5 componente în cantități
-                  proporționate biblic. Nu se vinde — este oferit gratuit ca
-                  semn de recunoștință pentru susținerea Centrului Creștin
-                  Hălmagiu. Transportul este gratuit pe teritoriul României.
+                  Nu punem preț pe ceea ce este sfânt și nu vindem un astfel de
+                  dar. Când cineva sprijină lucrarea noastră cu o donație de la
+                  250 Lei, oferim acest flacon — pregătit după rânduiala
+                  Scripturii — ca un semn simplu de mulțumire, rugăciune și
+                  părtășie. Livrarea în România este oferită tot din partea
+                  noastră.
                 </p>
                 <div className="pt-2 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-forest)] dark:text-[#98D2B8] group-hover:text-[var(--text-primary)] transition-colors">
                   <span>Vezi toate detaliile și modul de primire</span>

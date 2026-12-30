@@ -134,12 +134,13 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
                   Semn de recunoștință
                 </div>
                 <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
-                  Undelemn Special Biblic (10 ml) gratuit pentru donații de minim 250 Lei
+                  Undelemn Special Biblic (10 ml) — dăruit cu recunoștință
                 </h3>
-                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                  Pregătit din cele 5 componente biblice. Nu se vinde — este
-                  darul nostru gratuit pentru primii donatori, cu transport
-                  gratuit în România.
+                <p className="text-sm text-[var(--text-body)] leading-relaxed">
+                  Nu punem preț pe ceea ce este sfânt și nu vindem un astfel de
+                  dar. La o donație de la 250 Lei, acest flacon pregătit după
+                  rânduiala Scripturii este felul nostru simplu de a spune
+                  mulțumesc — cu livrare gratuită pe teritoriul României.
                 </p>
                 <div className="pt-1 flex flex-wrap gap-4">
                   <button

@@ -95,18 +95,30 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
 
             <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
               <div className="space-y-3">
-                <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
-                  Atenție: acest produs nu se vinde
+                <div className="text-xs font-semibold tracking-[0.12em] uppercase text-[var(--accent-gold)]">
+                  Fără preț · Nu se vinde
                 </div>
                 <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[var(--text-primary)] leading-tight">
-                  Oferit gratuit ca formă de recunoștință
+                  Oferit gratuit ca semn de prețuire și părtășie
                 </h2>
-                <p className="text-[var(--text-muted)] leading-relaxed">
-                  Acest undelemn special <strong className="text-[var(--text-primary)]">nu este de vânzare</strong>.
-                  Este darul nostru de suflet pentru primii donatori care ne
-                  sprijină lucrarea printr-o donație de minim{' '}
-                  <strong className="text-[var(--text-primary)] tabular-nums">250 Lei</strong>.
-                  Simte-te liber să donezi cât îți pune Dumnezeu pe inimă!
+                <p className="text-[var(--text-body)] leading-relaxed">
+                  Din prețuire pentru cei care stau alături de Centrul Creștin
+                  Hălmagiu, dorim să întoarcem un gest cu încărcătură de suflet:
+                  le dăruim, fără niciun preț și fără nicio condiție de
+                  cumpărare, Undelemn Special Biblic (10 ml), pregătit după
+                  rânduiala Scripturii din cele cinci componente în proporții
+                  biblice.
+                </p>
+                <p className="text-[var(--text-body)] leading-relaxed">
+                  Nu punem preț pe ceea ce este sfânt și nu vindem un astfel de
+                  dar. Când cineva alege să sprijine lucrarea noastră cu o
+                  donație de la{' '}
+                  <strong className="text-[var(--text-primary)] tabular-nums">
+                    250 Lei
+                  </strong>
+                  , acest flacon este felul nostru simplu de a spune mulțumesc —
+                  un semn de recunoștință, de rugăciune și de părtășie. Livrarea
+                  pe teritoriul României este oferită tot din partea noastră.
                 </p>
               </div>
 
