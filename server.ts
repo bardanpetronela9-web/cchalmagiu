@@ -21,8 +21,18 @@ const STRIPE_SESSION_ID_RE = /^cs_(test|live)_[A-Za-z0-9_]+$/;
 const SAFE_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SAFE_HOST_RE = /^[A-Za-z0-9.-]+(?::\d{1,5})?$/;
 
-const stripeSecretKey = (process.env.STRIPE_SECRET_KEY || '').trim();
-const stripeClient = stripeSecretKey ? new Stripe(stripeSecretKey) : null;
+let cachedStripeKey = '';
+let cachedStripeClient: Stripe | null = null;
+
+function getStripeClient(): Stripe | null {
+  const key = (process.env.STRIPE_SECRET_KEY || '').trim();
+  if (!key) return null;
+  if (key !== cachedStripeKey || !cachedStripeClient) {
+    cachedStripeKey = key;
+    cachedStripeClient = new Stripe(key);
+  }
+  return cachedStripeClient;
+}
 
 // Simple in-memory rate limiter for checkout creation (per IP, 15 req / min)
 const checkoutHits = new Map<string, { count: number; resetAt: number }>();
@@ -297,7 +307,7 @@ async function startServer() {
   app.get('/api/stripe/status', (_req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     res.json({
-      configured: Boolean(stripeClient),
+      configured: Boolean(getStripeClient()),
       currency: 'RON',
       minAmountRon: MIN_DONATION_RON,
       maxAmountRon: MAX_DONATION_RON,
@@ -306,13 +316,28 @@ async function startServer() {
     });
   });
 
+  // Ensure JSON parser errors on /api/stripe return JSON instead of HTML
+  const stripeJsonParser: express.RequestHandler = (req, res, next) => {
+    express.json({ limit: '16kb' })(req, res, (err) => {
+      if (err) {
+        res.status(400).json({
+          error: 'INVALID_JSON',
+          message: 'Cererea trimisă nu a putut fi citită.',
+        });
+        return;
+      }
+      next();
+    });
+  };
+
   // Create a hosted Stripe Checkout session for card donations
   app.post(
     '/api/stripe/create-checkout-session',
-    express.json({ limit: '16kb' }),
+    stripeJsonParser,
     async (req, res) => {
       res.setHeader('Cache-Control', 'no-store');
 
+      const stripeClient = getStripeClient();
       if (!stripeClient) {
         res.status(503).json({
           error: 'STRIPE_NOT_CONFIGURED',
@@ -464,6 +489,7 @@ async function startServer() {
   app.get('/api/stripe/session-status', async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
 
+    const stripeClient = getStripeClient();
     if (!stripeClient) {
       res.status(503).json({ error: 'STRIPE_NOT_CONFIGURED' });
       return;
@@ -510,6 +536,12 @@ async function startServer() {
         statusSource: 'fallback',
       });
     }
+  });
+
+  // Always return JSON for unmatched /api/* routes (never fall through to HTML)
+  app.all('/api/*', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(404).json({ error: 'API_NOT_FOUND' });
   });
 
   if (!IS_PROD) {

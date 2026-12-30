@@ -35,11 +35,16 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
   const [note, setNote] = useState<string>('');
   const [stripeConfigured, setStripeConfigured] = useState<boolean | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [checkoutUrl, setCheckoutUrl] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [returnBanner, setReturnBanner] = useState<{
     type: 'success' | 'cancelled';
     session?: VerifiedSession | null;
   } | null>(null);
+
+  const apiBase = (
+    (import.meta.env.VITE_DONATION_API_URL as string | undefined) || ''
+  ).replace(/\/+$/, '');
 
   const effectiveAmount = (() => {
     if (customAmount.trim() !== '') {
@@ -62,7 +67,7 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
 
     async function checkStatus() {
       try {
-        const res = await fetch('/api/stripe/status', { cache: 'no-store' });
+        const res = await fetch(`${apiBase}/api/stripe/status`, { cache: 'no-store' });
         if (!res.ok) {
           if (active) setStripeConfigured(false);
           return;
@@ -89,9 +94,10 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
     if (plata === 'succes') {
       setReturnBanner({ type: 'success', session: null });
       if (sessionId && /^cs_(test|live)_[A-Za-z0-9_]+$/.test(sessionId)) {
-        fetch(`/api/stripe/session-status?session_id=${encodeURIComponent(sessionId)}`, {
-          cache: 'no-store',
-        })
+        fetch(
+          `${apiBase}/api/stripe/session-status?session_id=${encodeURIComponent(sessionId)}`,
+          { cache: 'no-store' }
+        )
           .then((r) => (r.ok ? r.json() : null))
           .then((session: VerifiedSession | null) => {
             if (active && session) {
@@ -119,6 +125,7 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
   const handleSelectPreset = (amount: number) => {
     setSelectedPreset(amount);
     setCustomAmount('');
+    setCheckoutUrl(null);
     setErrorMsg(null);
   };
 
@@ -126,6 +133,7 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
     // Allow digits, dot, or comma only
     const cleaned = val.replace(/[^0-9.,]/g, '');
     setCustomAmount(cleaned);
+    setCheckoutUrl(null);
     if (cleaned.trim() !== '') {
       setSelectedPreset(null);
     } else if (selectedPreset === null) {
@@ -162,9 +170,10 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
     }
 
     setSubmitting(true);
+    setCheckoutUrl(null);
 
     try {
-      const res = await fetch('/api/stripe/create-checkout-session', {
+      const res = await fetch(`${apiBase}/api/stripe/create-checkout-session`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -178,7 +187,7 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
       if (!ct.includes('application/json')) {
         setStripeConfigured(false);
         setErrorMsg(
-          'Plata directă din această pagină nu este activă pe serverul curent. Puteți finaliza donația securizată cu cardul prin pagina oficială luminavietv.ro/doneaza de mai jos.'
+          'Acest server rulează doar versiunea statică (fără backend Node.js pentru /api/stripe), cum este găzduirea cPanel. Puteți finaliza donația imediat cu cardul prin luminavietv.ro/doneaza.'
         );
         return;
       }
@@ -210,7 +219,19 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
         return;
       }
 
-      window.location.assign(data.url);
+      // Stripe Checkout forbids iframe embedding; inside an iframe show a safe new-tab link
+      let inIframe = false;
+      try {
+        inIframe = window.self !== window.top;
+      } catch {
+        inIframe = true;
+      }
+
+      if (inIframe) {
+        setCheckoutUrl(data.url);
+      } else {
+        window.location.assign(data.url);
+      }
     } catch {
       setErrorMsg(
         'A apărut o eroare de conexiune. Puteți încerca din nou sau finaliza plata cu cardul pe luminavietv.ro/doneaza.'
@@ -451,6 +472,26 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
             </div>
           )}
 
+          {/* Iframe-safe Stripe Checkout launch button */}
+          {checkoutUrl && (
+            <div className="p-4 sm:p-5 rounded-lg bg-[#D6B472]/18 border border-[#D6B472]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-fade-in">
+              <div className="text-sm text-[#FAF7F1] leading-relaxed">
+                <strong className="text-[#D6B472]">Sesiunea Stripe este pregătită!</strong>{' '}
+                Apasă butonul pentru a deschide pagina securizată de plată în fereastră nouă.
+              </div>
+              <a
+                href={checkoutUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 text-sm font-semibold text-[#11231D] bg-[#D6B472] hover:bg-[#E7CA8E] rounded-lg transition-colors whitespace-nowrap shrink-0"
+              >
+                <CreditCard className="w-4 h-4" aria-hidden="true" />
+                <span>Deschide Stripe</span>
+                <ExternalLink className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
+          )}
+
           {/* Submit Row + Fallback Link to luminavietv.ro/doneaza */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/12">
             <button
@@ -461,7 +502,7 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
               {submitting ? (
                 <>
                   <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
-                  <span>Se deschide Stripe...</span>
+                  <span>Se pregătește Stripe...</span>
                 </>
               ) : (
                 <>
@@ -487,16 +528,23 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
           </div>
 
           {stripeConfigured === false && (
-            <p className="text-xs text-[#FAF7F1]/70 leading-relaxed">
-              Notă: Pentru activarea checkout-ului Stripe direct din această
-              pagină, adaugă cheia secretă{' '}
-              <code className="px-1.5 py-0.5 rounded bg-white/10 text-[#D6B472]">
-                STRIPE_SECRET_KEY
-              </code>{' '}
-              în setările serverului. Între timp, butonul{' '}
-              <strong>luminavietv.ro/doneaza</strong> funcționează direct cu
-              cardul prin Stripe.
-            </p>
+            <div className="p-4 rounded-lg bg-white/8 border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p className="text-xs text-[#FAF7F1]/80 leading-relaxed">
+                Pe găzduire statică (cum este cPanel fără Node.js) nu rulează
+                ruta server-side <code className="text-[#D6B472]">/api/stripe</code>.
+                Poți finaliza donația direct cu cardul pe pagina oficială
+                Stripe de la <strong>luminavietv.ro/doneaza</strong>.
+              </p>
+              <a
+                href={SITE_INFO.stripeDonateUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 text-xs font-semibold text-[#11231D] bg-[#D6B472] hover:bg-[#E7CA8E] rounded-lg whitespace-nowrap shrink-0"
+              >
+                <span>Deschide luminavietv.ro/doneaza</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
           )}
         </div>
       </form>
