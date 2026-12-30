@@ -380,8 +380,11 @@ async function startServer() {
       }
 
       const rawNote = (body as { note?: unknown }).note;
-      const note =
-        typeof rawNote === 'string' ? rawNote.trim().slice(0, 160) : '';
+      const noteSuffix =
+        typeof rawNote === 'string'
+          ? rawNote.trim().replace(/^dona[tț]ie[\s:,-]*/i, '').trim().slice(0, 160)
+          : '';
+      const note = noteSuffix ? `Donatie ${noteSuffix}` : 'Donatie';
 
       const baseOrigin = getSafeBaseOrigin(req);
       if (!baseOrigin) {
@@ -400,6 +403,15 @@ async function startServer() {
           submit_type: 'donate',
           locale: 'ro',
           customer_email: donorEmail,
+          payment_intent_data: {
+            description: note,
+            metadata: {
+              association: 'Asociația Centru Creștin Hălmagiu',
+              cui: '55999818',
+              undelemnGiftEligible: undelemnGiftEligible ? 'yes' : 'no',
+              note,
+            },
+          },
           line_items: [
             {
               price_data: {
@@ -408,8 +420,8 @@ async function startServer() {
                 product_data: {
                   name: 'Donație — Asociația Centru Creștin Hălmagiu',
                   description: undelemnGiftEligible
-                    ? 'Sprijin pentru lucrarea din Hălmagiu (include eligibilitate dar recunoștință Undelemn Special Biblic 10 ml)'
-                    : 'Sprijin pentru lucrarea comunitară din Hălmagiu',
+                    ? `${note} · Include eligibilitate dar recunoștință Undelemn Special Biblic 10 ml`
+                    : note,
                 },
               },
               quantity: 1,

@@ -170,7 +170,7 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
         body: JSON.stringify({
           amountRon: effectiveAmount,
           donorEmail: trimmedEmail || undefined,
-          note: note.trim() || undefined,
+          note: note.trim() ? `Donatie ${note.trim()}` : 'Donatie',
         }),
       });
 
@@ -390,17 +390,33 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
                 htmlFor="donor-note"
                 className="block text-xs font-semibold tracking-[0.1em] uppercase text-[#FAF7F1]/75"
               >
-                Mențiune / gând (opțional)
+                Mențiune plată (opțional)
               </label>
-              <input
-                id="donor-note"
-                type="text"
-                maxLength={160}
-                placeholder="Ex: Pentru centrul copiilor"
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                className="w-full min-h-[48px] px-4 py-3 rounded-lg bg-white/10 border border-white/25 text-white placeholder:text-[#FAF7F1]/45 text-sm focus:outline-none focus:border-[#D6B472]"
-              />
+              <div className="flex items-stretch min-h-[48px] rounded-lg bg-white/10 border border-white/25 overflow-hidden focus-within:border-[#D6B472] transition-colors">
+                <span
+                  aria-hidden="true"
+                  className="inline-flex items-center px-3.5 bg-white/12 border-r border-white/20 text-sm font-semibold text-[#D6B472] select-none shrink-0"
+                >
+                  Donatie
+                </span>
+                <input
+                  id="donor-note"
+                  type="text"
+                  maxLength={160}
+                  placeholder="ex: Pentru copii"
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  className="w-full min-w-0 px-3 py-3 bg-transparent text-white placeholder:text-[#FAF7F1]/45 text-sm focus:outline-none"
+                />
+              </div>
+              {note.trim() !== '' && (
+                <p className="text-[11px] text-[#FAF7F1]/70 truncate">
+                  Text pe plată:{' '}
+                  <span className="text-[#D6B472] font-medium">
+                    Donatie {note.trim()}
+                  </span>
+                </p>
+              )}
             </div>
           </div>
 
