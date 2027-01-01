@@ -22,7 +22,7 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
             <div className="lg:col-span-6 space-y-5 flex flex-col justify-center">
-              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
+              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold-text)]">
                 Un mesaj sincer din inima noastră
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[var(--text-primary)] leading-tight">
@@ -45,7 +45,7 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
                   href={SITE_INFO.sisterSiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-[var(--accent-forest)] dark:text-[#7FD1B2] underline underline-offset-2 inline-flex items-center gap-1"
+                  className="font-medium text-[var(--accent-forest)] dark:text-[#8EC5D6] underline underline-offset-2 inline-flex items-center gap-1"
                 >
                   <span>{SITE_INFO.sisterSiteName}</span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -73,20 +73,26 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="aspect-[16/10] lg:aspect-auto lg:h-full min-h-[280px] rounded-md overflow-hidden bg-[var(--surface-image-bg)]">
-                <SafeImage
-                  src={EDITORIAL_IMAGES.building}
-                  alt="Imagine ilustrativă a unui centru creștin renovat"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              <figure className="h-full flex flex-col">
+                <div className="aspect-[16/10] lg:aspect-auto lg:h-full min-h-[280px] rounded-xl overflow-hidden bg-[var(--surface-image-bg)] border border-[var(--border-subtle)] editorial-shadow">
+                  <SafeImage
+                    src={EDITORIAL_IMAGES.building}
+                    webpSrc={EDITORIAL_IMAGES.building.replace(/\.jpg$/i, '.webp')}
+                    alt="Imagine ilustrativă a unui centru creștin renovat"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <figcaption className="text-xs italic text-[var(--text-muted)] mt-2">
+                  Imagine ilustrativă — fotografiile reale ale clădirii se află în Galeria foto.
+                </figcaption>
+              </figure>
             </div>
           </div>
 
           {/* 3 transparent funding priorities */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-[var(--border-subtle)] pt-14">
             <div className="space-y-2">
-              <div className="text-xs font-medium text-[var(--accent-gold)]">01</div>
+              <div className="text-xs font-medium text-[var(--accent-gold-text)]">01</div>
               <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                 Renovarea clădirii
               </h3>
@@ -97,7 +103,7 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
               </p>
             </div>
             <div className="space-y-2">
-              <div className="text-xs font-medium text-[var(--accent-gold)]">02</div>
+              <div className="text-xs font-medium text-[var(--accent-gold-text)]">02</div>
               <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                 Spațiul pentru copii
               </h3>
@@ -107,7 +113,7 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
               </p>
             </div>
             <div className="space-y-2">
-              <div className="text-xs font-medium text-[var(--accent-gold)]">03</div>
+              <div className="text-xs font-medium text-[var(--accent-gold-text)]">03</div>
               <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                 Comunitate și televiziune
               </h3>
@@ -130,7 +136,7 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
                 />
               </div>
               <div className="md:col-span-8 p-7 sm:p-9 flex flex-col justify-center space-y-3">
-                <div className="text-xs font-semibold tracking-[0.12em] uppercase text-[var(--accent-gold)]">
+                <div className="text-xs font-semibold tracking-[0.12em] uppercase text-[var(--accent-gold-text)]">
                   Semn de recunoștință
                 </div>
                 <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
@@ -146,7 +152,7 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('/donatii')}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-forest)] dark:text-[#98D2B8] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-forest)] dark:text-[#8EC5D6] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                   >
                     <span>Susține lucrarea</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />

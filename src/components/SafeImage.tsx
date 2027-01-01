@@ -7,6 +7,8 @@ interface SafeImageProps {
   className?: string;
   containerClassName?: string;
   loading?: 'lazy' | 'eager';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  webpSrc?: string;
 }
 
 export function SafeImage({
@@ -15,6 +17,8 @@ export function SafeImage({
   className = 'w-full h-full object-cover',
   containerClassName = '',
   loading = 'lazy',
+  fetchPriority = 'auto',
+  webpSrc,
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -33,14 +37,27 @@ export function SafeImage({
     );
   }
 
-  return (
+  const img = (
     <img
       src={src}
       alt={alt}
       loading={loading}
+      decoding={loading === 'eager' ? 'sync' : 'async'}
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}
     />
   );
+
+  if (webpSrc) {
+    return (
+      <picture className="block w-full h-full">
+        <source srcSet={webpSrc} type="image/webp" />
+        {img}
+      </picture>
+    );
+  }
+
+  return img;
 }

@@ -20,8 +20,8 @@ export default defineConfig(() => {
           short_name: 'CCHălmagiu',
           description:
             'Asociația Centru Creștin Hălmagiu — comunitate creștină, rugăciune, transmisiuni LIVE TikTok și sprijin comunitar.',
-          theme_color: '#1E4438',
-          background_color: '#FAF7F1',
+          theme_color: '#123F50',
+          background_color: '#FAF8F3',
           display: 'standalone',
           lang: 'ro',
           start_url: './',
@@ -50,7 +50,7 @@ export default defineConfig(() => {
         workbox: {
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-          navigateFallbackDenylist: [/^\/api\//],
+          navigateFallbackDenylist: [/^\/api\//, /^\/sitemap\.xml$/, /^\/robots\.txt$/],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

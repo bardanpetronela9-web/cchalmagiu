@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, type MouseEvent as ReactMouseEvent } from 'react';
 import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import type { PageRoute } from '../types';
 import { PRIMARY_NAV, SITE_INFO } from '../data/siteConfig';
@@ -40,7 +40,11 @@ export function Header({
     };
   }, []);
 
-  const handleLink = (route: PageRoute) => {
+  const handleLink = (route: PageRoute, e?: ReactMouseEvent<HTMLAnchorElement>) => {
+    if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) {
+      return;
+    }
+    if (e) e.preventDefault();
     setOpenDropdown(null);
     setMobileOpen(false);
     onNavigate(route);
@@ -56,31 +60,32 @@ export function Header({
     >
       <div
         ref={navRef}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4 lg:gap-8"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3 lg:gap-6"
       >
-        {/* Zone 1: Single-line Brand Wordmark */}
-        <button
-          type="button"
-          onClick={() => handleLink('/')}
-          className="font-serif text-lg sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)] hover:text-[var(--accent-gold)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+        {/* Zone 1: Semantic Brand Wordmark */}
+        <a
+          href="/"
+          onClick={(e) => handleLink('/', e)}
+          className="font-serif text-[0.95rem] sm:text-xl lg:text-2xl font-semibold tracking-tight text-[var(--text-primary)] hover:text-[var(--accent-gold-text)] transition-colors whitespace-nowrap min-w-0 truncate"
         >
           {SITE_INFO.brandShort}
-        </button>
+        </a>
 
-        {/* Zone 2: 5 concise single-line desktop nav items */}
+        {/* Zone 2: Concise single-line semantic desktop nav */}
         <nav
           aria-label="Navigare principală"
-          className="hidden lg:flex items-center gap-7 text-sm font-medium text-[var(--text-body)]"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium text-[var(--text-body)]"
         >
           {PRIMARY_NAV.map((item) => {
             if (!item.children && item.route) {
               const active = currentRoute === item.route;
               return (
-                <button
+                <a
                   key={item.label}
-                  type="button"
-                  onClick={() => handleLink(item.route!)}
-                  className={`relative py-2 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  href={item.route}
+                  aria-current={active ? 'page' : undefined}
+                  onClick={(e) => handleLink(item.route!, e)}
+                  className={`relative py-2 whitespace-nowrap shrink-0 transition-colors ${
                     active
                       ? 'text-[var(--text-primary)] font-semibold'
                       : 'hover:text-[var(--text-primary)]'
@@ -93,7 +98,7 @@ export function Header({
                       className="absolute left-0 right-0 bottom-0 h-[2px] bg-[var(--accent-gold)]"
                     />
                   )}
-                </button>
+                </a>
               );
             }
 
@@ -105,6 +110,7 @@ export function Header({
                 <button
                   type="button"
                   aria-expanded={isOpen}
+                  aria-haspopup="true"
                   onClick={() => setOpenDropdown(isOpen ? null : item.label)}
                   className={`relative py-2 inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     active || isOpen
@@ -116,7 +122,7 @@ export function Header({
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-150 ${
                       isOpen
-                        ? 'rotate-180 text-[var(--accent-gold)]'
+                        ? 'rotate-180 text-[var(--accent-gold-text)]'
                         : 'text-[var(--text-muted)]'
                     }`}
                     aria-hidden="true"
@@ -130,17 +136,18 @@ export function Header({
                 </button>
 
                 {isOpen && item.children && (
-                  <div className="absolute left-0 top-full mt-2 w-76 bg-[var(--surface-card-solid)] border border-[var(--border-subtle)] shadow-[0_16px_38px_rgba(23,39,33,0.16)] rounded-xl py-2 animate-fade-in">
+                  <div className="absolute left-0 top-full mt-2 w-76 bg-[var(--surface-card-solid)] border border-[var(--border-subtle)] shadow-[0_16px_38px_rgba(21,43,54,0.16)] rounded-xl py-2 animate-fade-in">
                     {item.children.map((child) => {
                       const childActive = currentRoute === child.route;
                       return (
-                        <button
+                        <a
                           key={child.route}
-                          type="button"
-                          onClick={() => handleLink(child.route)}
-                          className={`w-full text-left px-4 py-2.5 transition-colors cursor-pointer ${
+                          href={child.route}
+                          aria-current={childActive ? 'page' : undefined}
+                          onClick={(e) => handleLink(child.route, e)}
+                          className={`block w-full text-left px-4 py-2.5 transition-colors ${
                             childActive
-                              ? 'bg-[var(--surface-input)] text-[var(--accent-gold)]'
+                              ? 'bg-[var(--surface-input)] text-[var(--accent-gold-text)]'
                               : 'text-[var(--text-primary)] hover:bg-[var(--surface-input)]'
                           }`}
                         >
@@ -152,7 +159,7 @@ export function Header({
                               {child.description}
                             </div>
                           )}
-                        </button>
+                        </a>
                       );
                     })}
                   </div>
@@ -162,35 +169,35 @@ export function Header({
           })}
         </nav>
 
-        {/* Zone 3: Primary CTA + Zi/Noapte toggle */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        {/* Zone 3: Theme Toggle + Primary CTA */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onToggleTheme}
             aria-label={isDark ? 'Comută la modul Zi' : 'Comută la modul Noapte'}
             title={isDark ? 'Mod Zi (luminos)' : 'Mod Noapte (întunecat)'}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-2 text-xs font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:border-[var(--accent-gold)] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3 py-2 text-xs font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:border-[var(--accent-gold)] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {isDark ? (
               <>
-                <Sun className="w-3.5 h-3.5 text-[var(--accent-gold)]" aria-hidden="true" />
-                <span className="hidden xs:inline sm:inline">Zi</span>
+                <Sun className="w-4 h-4 text-[var(--accent-gold-text)]" aria-hidden="true" />
+                <span className="hidden sm:inline">Zi</span>
               </>
             ) : (
               <>
-                <Moon className="w-3.5 h-3.5 text-[var(--text-primary)]" aria-hidden="true" />
-                <span className="hidden xs:inline sm:inline">Noapte</span>
+                <Moon className="w-4 h-4 text-[var(--text-primary)]" aria-hidden="true" />
+                <span className="hidden sm:inline">Noapte</span>
               </>
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={() => handleLink('/sustine-ne')}
-            className="hidden sm:inline-flex items-center justify-center min-h-[40px] px-5 py-2 text-sm font-semibold text-[#FAF7F1] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          <a
+            href="/donatii"
+            onClick={(e) => handleLink('/donatii', e)}
+            className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 py-2 text-sm font-semibold text-[#FAF8F3] bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
-            Susține-ne
-          </button>
+            Susține lucrarea
+          </a>
 
           <button
             type="button"
@@ -206,41 +213,43 @@ export function Header({
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--surface-card-solid)] max-h-[80vh] overflow-y-auto animate-fade-in">
-          <nav aria-label="Navigare mobilă" className="px-5 py-6 space-y-6">
+        <div className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--surface-card-solid)] max-h-[82vh] overflow-y-auto animate-fade-in">
+          <nav aria-label="Navigare mobilă" className="px-5 py-6 space-y-5">
             {PRIMARY_NAV.map((item) => (
-              <div key={item.label} className="space-y-2">
+              <div key={item.label} className="space-y-1.5">
                 {item.route && !item.children ? (
-                  <button
-                    type="button"
-                    onClick={() => handleLink(item.route!)}
-                    className={`w-full text-left py-2 text-base font-medium border-b border-[var(--border-soft)] cursor-pointer ${
+                  <a
+                    href={item.route}
+                    aria-current={currentRoute === item.route ? 'page' : undefined}
+                    onClick={(e) => handleLink(item.route!, e)}
+                    className={`flex items-center min-h-[44px] w-full text-left py-2 text-base font-medium border-b border-[var(--border-soft)] ${
                       currentRoute === item.route
-                        ? 'text-[var(--accent-gold)] font-semibold'
+                        ? 'text-[var(--accent-gold-text)] font-semibold'
                         : 'text-[var(--text-primary)]'
                     }`}
                   >
                     {item.label}
-                  </button>
+                  </a>
                 ) : (
                   <>
-                    <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)] pb-1">
+                    <div className="text-xs font-semibold tracking-wider uppercase text-[var(--accent-gold-text)] pb-1">
                       {item.label}
                     </div>
-                    <div className="space-y-1 pl-2 border-b border-[var(--border-soft)] pb-3">
+                    <div className="space-y-0.5 pl-2 border-b border-[var(--border-soft)] pb-3">
                       {item.children?.map((child) => (
-                        <button
+                        <a
                           key={child.route}
-                          type="button"
-                          onClick={() => handleLink(child.route)}
-                          className={`w-full text-left py-2 text-sm cursor-pointer ${
+                          href={child.route}
+                          aria-current={currentRoute === child.route ? 'page' : undefined}
+                          onClick={(e) => handleLink(child.route, e)}
+                          className={`flex items-center min-h-[44px] w-full text-left py-2 text-sm ${
                             currentRoute === child.route
-                              ? 'text-[var(--accent-gold)] font-semibold'
+                              ? 'text-[var(--accent-gold-text)] font-semibold'
                               : 'text-[var(--text-body)]'
                           }`}
                         >
                           {child.label}
-                        </button>
+                        </a>
                       ))}
                     </div>
                   </>
@@ -249,20 +258,20 @@ export function Header({
             ))}
 
             <div className="pt-2 flex flex-col gap-3">
-              <button
-                type="button"
-                onClick={() => handleLink('/sustine-ne')}
-                className="w-full min-h-[48px] py-3 px-4 text-sm font-semibold text-[#FAF7F1] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-lg transition-colors cursor-pointer"
+              <a
+                href="/donatii"
+                onClick={(e) => handleLink('/donatii', e)}
+                className="flex items-center justify-center w-full min-h-[48px] py-3 px-4 text-sm font-semibold text-[#FAF8F3] bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] rounded-lg transition-colors"
               >
-                Susține-ne
-              </button>
-              <button
-                type="button"
-                onClick={() => handleLink('/donatii')}
-                className="w-full min-h-[48px] py-3 px-4 text-sm font-semibold text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] rounded-lg transition-colors cursor-pointer"
+                Susține lucrarea (IBAN și card)
+              </a>
+              <a
+                href="/implica-te"
+                onClick={(e) => handleLink('/implica-te', e)}
+                className="flex items-center justify-center w-full min-h-[48px] py-3 px-4 text-sm font-semibold text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] rounded-lg transition-colors"
               >
-                Donează (IBAN și card)
-              </button>
+                Implică-te ca voluntar
+              </a>
             </div>
           </nav>
         </div>

@@ -306,7 +306,7 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
           className="bg-[var(--surface-card)] border-2 border-[var(--accent-forest)] rounded-xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-start gap-4 editorial-shadow animate-fade-in"
         >
           <CheckCircle2
-            className="w-6 h-6 text-[var(--accent-forest)] dark:text-[#98D2B8] shrink-0 mt-0.5"
+            className="w-6 h-6 text-[var(--accent-forest)] dark:text-[#8EC5D6] shrink-0 mt-0.5"
             aria-hidden="true"
           />
           <div className="space-y-1.5 flex-1">
@@ -320,7 +320,7 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
                 : 'Plata ta prin Stripe a fost înregistrată. Domnul să îți răsplătească dărnicia!'}
             </p>
             {returnBanner.session?.undelemnGiftEligible && (
-              <p className="text-sm font-medium text-[var(--accent-forest)] dark:text-[#98D2B8] pt-1">
+              <p className="text-sm font-medium text-[var(--accent-forest)] dark:text-[#8EC5D6] pt-1">
                 Ca semn de recunoștință pentru donația ta de la 250 Lei, ne
                 poți trimite numele, adresa completă și telefonul pe{' '}
                 <a
@@ -343,7 +343,7 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
           className="bg-[var(--surface-card)] border border-[var(--accent-gold)] rounded-xl p-5 flex items-start gap-3 animate-fade-in"
         >
           <AlertCircle
-            className="w-5 h-5 text-[var(--accent-gold)] shrink-0 mt-0.5"
+            className="w-5 h-5 text-[var(--accent-gold-text)] shrink-0 mt-0.5"
             aria-hidden="true"
           />
           <p className="text-sm text-[var(--text-body)] leading-relaxed">
@@ -355,9 +355,9 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
 
       {/* Checking server availability */}
       {stripeConfigured === null && (
-        <div className="bg-[var(--btn-navy-bg)] text-[#FAF7F1] rounded-xl p-8 sm:p-10 editorial-shadow border border-white/10 flex items-center justify-center gap-3 min-h-[180px]">
-          <Loader2 className="w-5 h-5 animate-spin text-[#D6B472]" aria-hidden="true" />
-          <span className="text-sm text-[#FAF7F1]/80">
+        <div className="bg-[var(--btn-navy-bg)] text-[#FAF8F3] rounded-xl p-8 sm:p-10 editorial-shadow border border-white/10 flex items-center justify-center gap-3 min-h-[180px]">
+          <Loader2 className="w-5 h-5 animate-spin text-[#DFBA73]" aria-hidden="true" />
+          <span className="text-sm text-[#FAF8F3]/80">
             Se pregătește opțiunea de plată cu cardul...
           </span>
         </div>
@@ -365,23 +365,23 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
 
       {/* Static host (e.g. cPanel without Node.js): direct single-step button to AI Studio Stripe page */}
       {stripeConfigured === false && !isAlreadyOnDonateHost() && (
-        <div className="bg-[var(--btn-navy-bg)] text-[#FAF7F1] rounded-xl p-7 sm:p-11 flex flex-col lg:flex-row lg:items-center justify-between gap-8 editorial-shadow border border-white/10">
+        <div className="bg-[var(--btn-navy-bg)] text-[#FAF8F3] rounded-xl p-7 sm:p-11 flex flex-col lg:flex-row lg:items-center justify-between gap-8 editorial-shadow border border-white/10">
           <div className="space-y-3 max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase text-[#D6B472]">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase text-[#DFBA73]">
               <Lock className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Plată securizată cu cardul · Stripe</span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
               Donează direct cu cardul (de la 30 Lei)
             </h2>
-            <p className="text-sm sm:text-base text-[#FAF7F1]/80 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#FAF8F3]/80 leading-relaxed">
               Apasă butonul pentru a deschide direct pagina securizată de plată
               Stripe, unde alegi suma (30, 50, 100, 200, 250, 400, 500, 1000 Lei
               sau sumă personalizată) și completezi mențiunea după{' '}
-              <strong className="text-[#D6B472]">Donatie</strong>.
+              <strong className="text-[#DFBA73]">Donatie</strong>.
             </p>
-            <div className="inline-flex items-center gap-2 text-xs text-[#FAF7F1]/75 pt-1">
-              <ShieldCheck className="w-4 h-4 text-[#D6B472]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 text-xs text-[#FAF8F3]/75 pt-1">
+              <ShieldCheck className="w-4 h-4 text-[#DFBA73]" aria-hidden="true" />
               <span>Visa · Mastercard · Apple Pay / Google Pay</span>
             </div>
           </div>
@@ -389,7 +389,7 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
             <a
               href={SITE_INFO.aiStudioDonateUrl}
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 min-h-[54px] px-8 py-4 text-base font-semibold text-[#11231D] bg-[#D6B472] hover:bg-[#E7CA8E] rounded-lg transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2.5 min-h-[54px] px-8 py-4 text-base font-semibold text-[#152B36] bg-[#DFBA73] hover:bg-[#ECCB89] rounded-lg transition-colors whitespace-nowrap"
             >
               <CreditCard className="w-5 h-5" aria-hidden="true" />
               <span>Plătește cu cardul (Stripe)</span>
@@ -399,7 +399,7 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
               href={SITE_INFO.stripeDonateUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-center text-xs text-[#FAF7F1]/75 hover:text-[#D6B472] underline underline-offset-4 transition-colors"
+              className="text-center text-xs text-[#FAF8F3]/75 hover:text-[#DFBA73] underline underline-offset-4 transition-colors"
             >
               Sau prin luminavietv.ro/doneaza
             </a>
@@ -412,35 +412,35 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="bg-[var(--btn-navy-bg)] text-[#FAF7F1] rounded-xl overflow-hidden editorial-shadow border border-white/10"
+        className="bg-[var(--btn-navy-bg)] text-[#FAF8F3] rounded-xl overflow-hidden editorial-shadow border border-white/10"
       >
         <div className="p-6 sm:p-10 lg:p-11 space-y-8">
           {/* Header */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-white/12 pb-6">
             <div className="space-y-2.5 max-w-2xl">
-              <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase text-[#D6B472]">
+              <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase text-[#DFBA73]">
                 <Lock className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Plată securizată cu cardul · Stripe</span>
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
                 Alege suma donației tale
               </h2>
-              <p className="text-sm sm:text-base text-[#FAF7F1]/80 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#FAF8F3]/80 leading-relaxed">
                 Suma minimă pentru plata cu cardul este{' '}
                 <strong className="text-white tabular-nums">30 Lei</strong>.
                 Selectează una dintre sumele prestabilite sau introdu suma
                 dorită. Datele cardului sunt procesate exclusiv de Stripe.
               </p>
             </div>
-            <div className="inline-flex items-center gap-2 text-xs text-[#FAF7F1]/75 shrink-0">
-              <ShieldCheck className="w-4 h-4 text-[#D6B472]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 text-xs text-[#FAF8F3]/75 shrink-0">
+              <ShieldCheck className="w-4 h-4 text-[#DFBA73]" aria-hidden="true" />
               <span>Visa · Mastercard · Apple Pay / Google Pay</span>
             </div>
           </div>
 
           {/* Preset Amounts Grid */}
           <div className="space-y-3">
-            <label className="block text-xs font-semibold tracking-[0.1em] uppercase text-[#FAF7F1]/75">
+            <label className="block text-xs font-semibold tracking-[0.1em] uppercase text-[#FAF8F3]/75">
               Sume prestabilite (Lei)
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -454,8 +454,8 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
                     onClick={() => handleSelectPreset(amount)}
                     className={`min-h-[54px] px-4 py-3 rounded-lg text-base sm:text-lg font-semibold tabular-nums transition-all cursor-pointer border ${
                       isActive
-                        ? 'bg-[#D6B472] text-[#11231D] border-[#D6B472] shadow-[0_8px_20px_rgba(214,180,114,0.28)]'
-                        : 'bg-white/6 text-white border-white/20 hover:bg-white/12 hover:border-[#D6B472]/70'
+                        ? 'bg-[#DFBA73] text-[#152B36] border-[#DFBA73] shadow-[0_8px_20px_rgba(214,180,114,0.28)]'
+                        : 'bg-white/6 text-white border-white/20 hover:bg-white/12 hover:border-[#DFBA73]/70'
                     }`}
                   >
                     {amount} Lei
@@ -470,7 +470,7 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
             <div className="lg:col-span-4 space-y-2">
               <label
                 htmlFor="custom-donation-amount"
-                className="block text-xs font-semibold tracking-[0.1em] uppercase text-[#FAF7F1]/75"
+                className="block text-xs font-semibold tracking-[0.1em] uppercase text-[#FAF8F3]/75"
               >
                 Sau introdu altă sumă (minim 30 Lei)
               </label>
@@ -482,9 +482,9 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
                   placeholder="Ex: 150"
                   value={customAmount}
                   onChange={(e) => handleCustomChange(e.target.value)}
-                  className="w-full min-h-[48px] pl-4 pr-14 py-3 rounded-lg bg-white/10 border border-white/25 text-white placeholder:text-[#FAF7F1]/45 text-base font-semibold tabular-nums focus:outline-none focus:border-[#D6B472]"
+                  className="w-full min-h-[48px] pl-4 pr-14 py-3 rounded-lg bg-white/10 border border-white/25 text-white placeholder:text-[#FAF8F3]/45 text-base font-semibold tabular-nums focus:outline-none focus:border-[#DFBA73]"
                 />
-                <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium text-[#D6B472]">
+                <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium text-[#DFBA73]">
                   Lei
                 </span>
               </div>
@@ -499,7 +499,7 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
             <div className="lg:col-span-4 space-y-2">
               <label
                 htmlFor="donor-email"
-                className="block text-xs font-semibold tracking-[0.1em] uppercase text-[#FAF7F1]/75"
+                className="block text-xs font-semibold tracking-[0.1em] uppercase text-[#FAF8F3]/75"
               >
                 Email pentru chitanță (opțional)
               </label>
@@ -513,21 +513,21 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
                   setDonorEmail(e.target.value);
                   setErrorMsg(null);
                 }}
-                className="w-full min-h-[48px] px-4 py-3 rounded-lg bg-white/10 border border-white/25 text-white placeholder:text-[#FAF7F1]/45 text-sm focus:outline-none focus:border-[#D6B472]"
+                className="w-full min-h-[48px] px-4 py-3 rounded-lg bg-white/10 border border-white/25 text-white placeholder:text-[#FAF8F3]/45 text-sm focus:outline-none focus:border-[#DFBA73]"
               />
             </div>
 
             <div className="lg:col-span-4 space-y-2">
               <label
                 htmlFor="donor-note"
-                className="block text-xs font-semibold tracking-[0.1em] uppercase text-[#FAF7F1]/75"
+                className="block text-xs font-semibold tracking-[0.1em] uppercase text-[#FAF8F3]/75"
               >
                 Mențiune plată (opțional)
               </label>
-              <div className="flex items-stretch min-h-[48px] rounded-lg bg-white/10 border border-white/25 overflow-hidden focus-within:border-[#D6B472] transition-colors">
+              <div className="flex items-stretch min-h-[48px] rounded-lg bg-white/10 border border-white/25 overflow-hidden focus-within:border-[#DFBA73] transition-colors">
                 <span
                   aria-hidden="true"
-                  className="inline-flex items-center px-3.5 bg-white/12 border-r border-white/20 text-sm font-semibold text-[#D6B472] select-none shrink-0"
+                  className="inline-flex items-center px-3.5 bg-white/12 border-r border-white/20 text-sm font-semibold text-[#DFBA73] select-none shrink-0"
                 >
                   Donatie
                 </span>
@@ -538,13 +538,13 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
                   placeholder="ex: Pentru copii"
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  className="w-full min-w-0 px-3 py-3 bg-transparent text-white placeholder:text-[#FAF7F1]/45 text-sm focus:outline-none"
+                  className="w-full min-w-0 px-3 py-3 bg-transparent text-white placeholder:text-[#FAF8F3]/45 text-sm focus:outline-none"
                 />
               </div>
               {note.trim() !== '' && (
-                <p className="text-[11px] text-[#FAF7F1]/70 truncate">
+                <p className="text-[11px] text-[#FAF8F3]/70 truncate">
                   Text pe plată:{' '}
-                  <span className="text-[#D6B472] font-medium">
+                  <span className="text-[#DFBA73] font-medium">
                     Donatie {note.trim()}
                   </span>
                 </p>
@@ -554,17 +554,17 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
 
           {/* Dynamic Undelemn Gratitude Message at >= 250 Lei */}
           {isGiftEligible && (
-            <div className="flex items-start gap-3 p-4 rounded-lg bg-[#D6B472]/15 border border-[#D6B472]/40 animate-fade-in">
-              <Gift className="w-5 h-5 text-[#D6B472] shrink-0 mt-0.5" aria-hidden="true" />
-              <div className="text-sm text-[#FAF7F1]/90 leading-relaxed">
-                <strong className="text-[#D6B472]">Mulțumim pentru generozitate!</strong>{' '}
+            <div className="flex items-start gap-3 p-4 rounded-lg bg-[#DFBA73]/15 border border-[#DFBA73]/40 animate-fade-in">
+              <Gift className="w-5 h-5 text-[#DFBA73] shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="text-sm text-[#FAF8F3]/90 leading-relaxed">
+                <strong className="text-[#DFBA73]">Mulțumim pentru generozitate!</strong>{' '}
                 La această donație îți oferim cu drag, fără niciun preț, un flacon
                 de <strong>Undelemn Special Biblic (10 ml)</strong>, cu livrare
                 gratuită în România.{' '}
                 <button
                   type="button"
                   onClick={() => onNavigate('/undelemn-sfant')}
-                  className="underline underline-offset-2 text-[#D6B472] hover:text-white cursor-pointer"
+                  className="underline underline-offset-2 text-[#DFBA73] hover:text-white cursor-pointer"
                 >
                   Vezi detalii
                 </button>
@@ -585,16 +585,16 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
 
           {/* Iframe-safe Stripe Checkout launch button */}
           {checkoutUrl && (
-            <div className="p-4 sm:p-5 rounded-lg bg-[#D6B472]/18 border border-[#D6B472]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-fade-in">
-              <div className="text-sm text-[#FAF7F1] leading-relaxed">
-                <strong className="text-[#D6B472]">Pagina de plată este pregătită!</strong>{' '}
+            <div className="p-4 sm:p-5 rounded-lg bg-[#DFBA73]/18 border border-[#DFBA73]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-fade-in">
+              <div className="text-sm text-[#FAF8F3] leading-relaxed">
+                <strong className="text-[#DFBA73]">Pagina de plată este pregătită!</strong>{' '}
                 Apasă butonul pentru a deschide plata securizată cu cardul.
               </div>
               <a
                 href={checkoutUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 text-sm font-semibold text-[#11231D] bg-[#D6B472] hover:bg-[#E7CA8E] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 text-sm font-semibold text-[#152B36] bg-[#DFBA73] hover:bg-[#ECCB89] rounded-lg transition-colors whitespace-nowrap shrink-0"
               >
                 <CreditCard className="w-4 h-4" aria-hidden="true" />
                 <span>Deschide plata</span>
@@ -608,7 +608,7 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
             <button
               type="submit"
               disabled={submitting || !isAmountValid}
-              className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-8 py-3.5 text-base font-semibold text-[#11231D] bg-[#D6B472] hover:bg-[#E7CA8E] disabled:opacity-55 disabled:cursor-not-allowed rounded-lg transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-8 py-3.5 text-base font-semibold text-[#152B36] bg-[#DFBA73] hover:bg-[#ECCB89] disabled:opacity-55 disabled:cursor-not-allowed rounded-lg transition-colors cursor-pointer"
             >
               {submitting ? (
                 <>
@@ -631,7 +631,7 @@ export function StripeDonationCard({ onNavigate }: StripeDonationCardProps) {
               href={SITE_INFO.stripeDonateUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 text-sm font-medium text-[#FAF7F1]/80 hover:text-[#D6B472] underline underline-offset-4 transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 text-sm font-medium text-[#FAF8F3]/80 hover:text-[#DFBA73] underline underline-offset-4 transition-colors whitespace-nowrap"
             >
               <span>Sau prin luminavietv.ro/doneaza</span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

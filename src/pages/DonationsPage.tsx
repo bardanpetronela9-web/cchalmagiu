@@ -2,14 +2,19 @@ import { useState } from 'react';
 import {
   ArrowRight,
   Check,
+  CheckCircle2,
+  CircleDot,
   Copy,
   Mail,
   MessageCircle,
 } from 'lucide-react';
 import type { PageRoute } from '../types';
-import { BANK_ACCOUNTS, SITE_INFO, UNDELEMN_INFO } from '../data/siteConfig';
+import {
+  BANK_ACCOUNTS,
+  RENOVATION_OBJECTIVES,
+  SITE_INFO,
+} from '../data/siteConfig';
 import { PageIntro } from '../components/PageIntro';
-import { SafeImage } from '../components/SafeImage';
 import { StripeDonationCard } from '../components/StripeDonationCard';
 
 interface DonationsPageProps {
@@ -33,7 +38,7 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
   return (
     <div className="animate-fade-in">
       <PageIntro
-        kicker="Donații"
+        kicker="Donații și transparență"
         title="Susține lucrarea Centrului Creștin Hălmagiu"
         subtitle="Poți contribui rapid cu cardul (Stripe), de la 30 Lei, alegând o sumă prestabilită sau personalizată, ori prin transfer bancar în conturile asociației."
         onNavigate={onNavigate}
@@ -41,14 +46,74 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
 
       <section className="py-16 lg:py-22 bg-transparent">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-          {/* Interactive Card Donation via Stripe */}
+          {/* Interactive Card Donation via Stripe (preserved verbatim) */}
           <StripeDonationCard onNavigate={onNavigate} />
 
-          {/* Bank Transfer Accounts */}
+          {/* Confirmed-only Renovation & Equipment Objectives */}
+          <div className="space-y-6">
+            <div className="space-y-1.5 border-b border-[var(--border-subtle)] pb-4">
+              <div className="text-xs font-semibold tracking-[0.12em] uppercase text-[var(--accent-gold-text)]">
+                Transparență · Obiective confirmate
+              </div>
+              <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">
+                Obiective de renovare și echipare
+              </h2>
+              <p className="text-sm text-[var(--text-muted)] max-w-3xl leading-relaxed">
+                Prezentăm mai jos exclusiv stadiile confirmate ale lucrărilor
+                noastre — fără estimări financiare neconfirmate sau cifre
+                inventate. Fotografiile reale se află în{' '}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/galerie-foto')}
+                  className="underline underline-offset-2 text-[var(--accent-link)] cursor-pointer"
+                >
+                  Galeria foto
+                </button>
+                .
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-xl p-6 sm:p-8 space-y-4 editorial-shadow">
+                <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)] flex items-center gap-2.5">
+                  <CheckCircle2 className="w-5 h-5 text-[var(--accent-primary)] dark:text-[#8EC5D6] shrink-0" aria-hidden="true" />
+                  <span>Ce s-a realizat</span>
+                </h3>
+                <ul className="space-y-3 text-sm text-[var(--text-body)] leading-relaxed">
+                  {RENOVATION_OBJECTIVES.completed.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-[var(--accent-primary)] dark:text-[#8EC5D6] shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-xl p-6 sm:p-8 space-y-4 editorial-shadow">
+                <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)] flex items-center gap-2.5">
+                  <CircleDot className="w-5 h-5 text-[var(--accent-gold-text)] shrink-0" aria-hidden="true" />
+                  <span>Ce mai este necesar</span>
+                </h3>
+                <ul className="space-y-3 text-sm text-[var(--text-body)] leading-relaxed">
+                  {RENOVATION_OBJECTIVES.needed.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)] shrink-0 mt-2"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Bank Transfer Accounts — unchanged beneficiary, IBANs, CUI */}
           <div className="space-y-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
               <div className="space-y-1.5">
-                <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
+                <div className="text-xs font-semibold tracking-[0.12em] uppercase text-[var(--accent-gold-text)]">
                   Transfer bancar · Toate monedele
                 </div>
                 <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">
@@ -68,16 +133,9 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
             </div>
 
             {hasPlaceholders && (
-              <div className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md p-5 text-sm text-[var(--text-muted)] leading-relaxed">
-                <strong className="text-[var(--text-primary)]">Notă înainte de lansare:</strong>{' '}
-                Codurile IBAN exacte de pe luminavietv.ro nu au putut fi
-                preluate automat din sursele publice. Completați-le cu
-                ușurință în fișierul de configurare{' '}
-                <code className="text-xs bg-[var(--surface-input)] px-1.5 py-0.5 rounded border border-[var(--border-subtle)] text-[var(--text-primary)]">
-                  src/data/siteConfig.ts
-                </code>
-                . Până atunci, donatorii pot cere contul IBAN direct pe email
-                sau WhatsApp.
+              <div className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-xl p-5 text-sm text-[var(--text-muted)] leading-relaxed">
+                <strong className="text-[var(--text-primary)]">Notă:</strong>{' '}
+                Completați codurile IBAN în <code className="text-xs">src/data/siteConfig.ts</code>.
               </div>
             )}
 
@@ -85,14 +143,14 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
               {BANK_ACCOUNTS.map((account) => (
                 <article
                   key={account.id}
-                  className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md p-6 sm:p-7 space-y-5 flex flex-col justify-between"
+                  className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-xl p-6 sm:p-7 space-y-5 flex flex-col justify-between editorial-shadow"
                 >
                   <div className="space-y-4">
                     <div className="flex items-baseline justify-between gap-4 border-b border-[var(--border-soft)] pb-3">
                       <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                         Cont {account.currency}
                       </h3>
-                      <span className="text-xs font-medium text-[var(--accent-gold)]">
+                      <span className="text-xs font-medium text-[var(--accent-gold-text)]">
                         {account.currencyLabel}
                       </span>
                     </div>
@@ -116,7 +174,7 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
 
                       <div>
                         <dt className="text-xs text-[var(--text-muted)]">IBAN ({account.currency})</dt>
-                        <dd className="mt-1 flex items-center justify-between gap-3 bg-[var(--surface-input)] border border-[var(--border-subtle)] rounded px-3 py-2">
+                        <dd className="mt-1 flex items-center justify-between gap-3 bg-[var(--surface-input)] border border-[var(--border-subtle)] rounded-lg px-3 py-2.5">
                           <span className="font-mono text-xs sm:text-sm text-[var(--text-primary)] break-all tabular-nums">
                             {account.iban}
                           </span>
@@ -125,7 +183,7 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
                               type="button"
                               onClick={() => handleCopy(account.id, account.iban)}
                               aria-label={`Copiază IBAN ${account.currency}`}
-                              className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-forest)] dark:text-[#7FD1B2] hover:text-[var(--text-primary)] shrink-0 cursor-pointer"
+                              className="inline-flex items-center gap-1 min-h-[36px] px-2 text-xs font-semibold text-[var(--accent-link)] hover:text-[var(--text-primary)] shrink-0 cursor-pointer"
                             >
                               {copiedId === account.id ? (
                                 <>
@@ -156,7 +214,7 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
                         <span className="text-xs text-[var(--text-muted)]">
                           Mențiune plată obligatorie:
                         </span>
-                        <span className="text-sm font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2]">
+                        <span className="text-sm font-semibold text-[var(--accent-link)]">
                           {account.reference}
                         </span>
                       </div>
@@ -169,7 +227,7 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
                         href={`mailto:${SITE_INFO.email}?subject=${encodeURIComponent(
                           `Solicitare IBAN ${account.currency} pentru donație`
                         )}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-primary)] hover:text-[var(--accent-forest)] dark:text-[#7FD1B2] underline underline-offset-2"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-link)] underline underline-offset-2"
                       >
                         <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Solicită IBAN {account.currency} pe email</span>
@@ -180,7 +238,7 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-forest)] dark:text-[#7FD1B2] hover:text-[var(--text-primary)] underline underline-offset-2"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-link)] underline underline-offset-2"
                       >
                         <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Solicită pe WhatsApp</span>
@@ -192,44 +250,27 @@ export function DonationsPage({ onNavigate }: DonationsPageProps) {
             </div>
           </div>
 
-          {/* Gratitude Gift Section */}
-          <div className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-xl overflow-hidden editorial-shadow">
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-4 aspect-[4/3] lg:aspect-auto bg-[var(--surface-image-bg)]">
-                <SafeImage
-                  src={UNDELEMN_INFO.image}
-                  alt="Undelemn Special Biblic 10 ml pe pânză de in cu ingrediente biblice"
-                  className="w-full h-full object-cover"
-                />
+          {/* Discreet, clearly separated informational reference to Undelemn Special Biblic */}
+          <div className="border-t border-[var(--border-subtle)] pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1 max-w-2xl">
+              <div className="text-xs font-semibold tracking-wider uppercase text-[var(--accent-gold-text)]">
+                Pagină informativă separată
               </div>
-              <div className="lg:col-span-8 p-7 sm:p-10 flex flex-col justify-center space-y-4">
-                <div className="text-xs font-semibold tracking-[0.12em] uppercase text-[var(--accent-gold)]">
-                  Dar gratuit pentru primii donatori
-                </div>
-                <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
-                  Undelemn Special Biblic (10 ml) — un semn simplu de mulțumire
-                </h3>
-                <p className="text-sm text-[var(--text-body)] leading-relaxed">
-                  Nu punem preț pe ceea ce este sfânt și nu vindem un astfel de
-                  dar. Când alegi să sprijini lucrarea noastră cu o donație de
-                  la 250 Lei, îți dăruim acest flacon ca semn de recunoștință,
-                  rugăciune și părtășie. După donație, trimite-ne pe email (
-                  {SITE_INFO.email}) numele, adresa completă și numărul de
-                  telefon — livrarea în România este oferită tot din partea
-                  noastră.
-                </p>
-                <div className="flex flex-wrap items-center gap-4 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('/undelemn-sfant')}
-                    className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-semibold text-[#FAF7F1] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-lg transition-colors cursor-pointer"
-                  >
-                    <span>Vezi detalii și trimite adresa</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                Donațiile nu condiționează și nu cumpără beneficii spirituale.
+                Detaliile, condițiile de disponibilitate și livrare pentru darul
+                de recunoștință <strong className="text-[var(--text-primary)]">Undelemn Special Biblic (10 ml)</strong>{' '}
+                sunt prezentate separat.
+              </p>
             </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('/undelemn-sfant')}
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:border-[var(--accent-gold)] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto"
+            >
+              <span>Pagina Undelemn Special Biblic</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
           </div>
 
           <p className="text-center font-serif italic text-xl sm:text-2xl text-[var(--text-primary)] max-w-2xl mx-auto leading-relaxed">

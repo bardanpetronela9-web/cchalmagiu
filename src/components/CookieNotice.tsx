@@ -43,7 +43,7 @@ export function CookieNotice({ onNavigate }: CookieNoticeProps) {
           <button
             type="button"
             onClick={() => onNavigate('/politica-cookies')}
-            className="underline underline-offset-2 text-[#C6A96E] hover:text-white cursor-pointer"
+            className="underline underline-offset-2 text-[#DFBA73] hover:text-white cursor-pointer"
           >
             Politica cookies
           </button>
@@ -52,14 +52,14 @@ export function CookieNotice({ onNavigate }: CookieNoticeProps) {
           <button
             type="button"
             onClick={() => handleChoice('essential')}
-            className="px-3.5 py-2 text-xs font-medium text-[#FAF7F1]/85 border border-white/25 hover:bg-white/10 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+            className="px-3.5 py-2 text-xs font-medium text-[#FAF8F3]/85 border border-white/25 hover:bg-white/10 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
           >
             Doar necesare
           </button>
           <button
             type="button"
             onClick={() => handleChoice('accepted')}
-            className="px-3.5 py-2 text-xs font-semibold text-[#11231D] bg-[#D6B472] hover:bg-[#FAF7F1] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+            className="px-3.5 py-2 text-xs font-semibold text-[#152B36] bg-[#DFBA73] hover:bg-[#FAF8F3] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
           >
             Înțeles
           </button>

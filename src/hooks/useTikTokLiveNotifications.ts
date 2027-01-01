@@ -132,7 +132,8 @@ export function useTikTokLiveNotifications() {
       }
       const data = await res.json();
 
-      const nextIsLive = Boolean(data?.isLive);
+      const isConfirmedCheck = data?.statusSource === 'live_check';
+      const nextIsLive = isConfirmedCheck && Boolean(data?.isLive);
       const nextRoomId = typeof data?.roomId === 'string' ? data.roomId : null;
       const nextTitle = typeof data?.title === 'string' ? data.title : null;
       const nextViewerCount =

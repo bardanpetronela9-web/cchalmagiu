@@ -332,7 +332,7 @@ export function AdminPage({
         ) : !user ? (
           <div className="max-w-md mx-auto bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md p-8 sm:p-10 text-center space-y-6 animate-fade-in">
             <div className="w-12 h-12 rounded-md bg-[var(--surface-input)] border border-[var(--border-subtle)] flex items-center justify-center mx-auto">
-              <Lock className="w-5 h-5 text-[var(--accent-gold)]" aria-hidden="true" />
+              <Lock className="w-5 h-5 text-[var(--accent-gold-text)]" aria-hidden="true" />
             </div>
             <div className="space-y-2">
               <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">
@@ -384,7 +384,7 @@ export function AdminPage({
             {/* Heading & Stats */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
               <div className="space-y-1.5">
-                <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
+                <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold-text)]">
                   Panou privat · {user.email}
                 </div>
                 <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[var(--text-primary)]">
@@ -398,7 +398,7 @@ export function AdminPage({
                 </div>
                 <div>
                   <span className="text-[var(--text-muted)]">Necitite: </span>
-                  <strong className="text-[var(--accent-gold)]">{counts.unread}</strong>
+                  <strong className="text-[var(--accent-gold-text)]">{counts.unread}</strong>
                 </div>
                 <div>
                   <span className="text-[var(--text-muted)]">Rugăciune: </span>
@@ -490,7 +490,7 @@ export function AdminPage({
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
-                            <span className="font-semibold text-[var(--accent-gold)]">
+                            <span className="font-semibold text-[var(--accent-gold-text)]">
                               {item.type === 'prayer' ? 'Cerere de rugăciune' : 'Mesaj de contact'}
                             </span>
                             <span aria-hidden="true">·</span>
@@ -520,14 +520,14 @@ export function AdminPage({
                                 {mailHref ? (
                                   <a
                                     href={mailHref}
-                                    className="underline underline-offset-2 text-[var(--text-primary)] hover:text-[var(--accent-gold)]"
+                                    className="underline underline-offset-2 text-[var(--text-primary)] hover:text-[var(--accent-gold-text)]"
                                   >
                                     {item.contact}
                                   </a>
                                 ) : telHref ? (
                                   <a
                                     href={telHref}
-                                    className="underline underline-offset-2 text-[var(--text-primary)] hover:text-[var(--accent-gold)] tabular-nums"
+                                    className="underline underline-offset-2 text-[var(--text-primary)] hover:text-[var(--accent-gold-text)] tabular-nums"
                                   >
                                     {item.contact}
                                   </a>

@@ -80,7 +80,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             {/* Contact Information */}
             <div className="lg:col-span-5 space-y-8">
               <div className="space-y-2">
-                <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
+                <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold-text)]">
                   Date oficiale
                 </div>
                 <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">
@@ -93,12 +93,12 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
               <div className="space-y-5 border-t border-[var(--border-subtle)] pt-6 text-sm">
                 <div className="flex items-start gap-3.5">
-                  <Mail className="w-5 h-5 text-[var(--accent-forest)] dark:text-[#7FD1B2] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Mail className="w-5 h-5 text-[var(--accent-forest)] dark:text-[#8EC5D6] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <div className="text-xs text-[var(--text-muted)]">Email</div>
                     <a
                       href={`mailto:${SITE_INFO.email}`}
-                      className="font-medium text-[var(--text-primary)] hover:text-[var(--accent-forest)] dark:text-[#7FD1B2] break-all"
+                      className="font-medium text-[var(--text-primary)] hover:text-[var(--accent-forest)] dark:text-[#8EC5D6] break-all"
                     >
                       {SITE_INFO.email}
                     </a>
@@ -106,13 +106,13 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <Phone className="w-5 h-5 text-[var(--accent-forest)] dark:text-[#7FD1B2] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Phone className="w-5 h-5 text-[var(--accent-forest)] dark:text-[#8EC5D6] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <div className="text-xs text-[var(--text-muted)]">Telefon și WhatsApp</div>
                     <div className="flex flex-wrap items-center gap-3 mt-0.5">
                       <a
                         href={SITE_INFO.phoneHref}
-                        className="font-medium text-[var(--text-primary)] hover:text-[var(--accent-forest)] dark:text-[#7FD1B2] tabular-nums"
+                        className="font-medium text-[var(--text-primary)] hover:text-[var(--accent-forest)] dark:text-[#8EC5D6] tabular-nums"
                       >
                         {SITE_INFO.phoneDisplay}
                       </a>
@@ -120,7 +120,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                         href={SITE_INFO.whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2] underline underline-offset-2"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-forest)] dark:text-[#8EC5D6] underline underline-offset-2"
                       >
                         <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Deschide WhatsApp</span>
@@ -130,7 +130,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <Clock className="w-5 h-5 text-[var(--accent-forest)] dark:text-[#7FD1B2] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Clock className="w-5 h-5 text-[var(--accent-forest)] dark:text-[#8EC5D6] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <div className="text-xs text-[var(--text-muted)]">Program duminical</div>
                     <div className="font-medium text-[var(--text-primary)]">
@@ -143,7 +143,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <MapPin className="w-5 h-5 text-[var(--accent-forest)] dark:text-[#7FD1B2] shrink-0 mt-0.5" aria-hidden="true" />
+                  <MapPin className="w-5 h-5 text-[var(--accent-forest)] dark:text-[#8EC5D6] shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="space-y-1">
                     <div className="text-xs text-[var(--text-muted)]">Sediu / Adresă</div>
                     <div className="text-[var(--text-primary)] leading-relaxed">
@@ -156,7 +156,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       href={SITE_INFO.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2] hover:text-[var(--text-primary)] underline underline-offset-2 pt-0.5"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-forest)] dark:text-[#8EC5D6] hover:text-[var(--text-primary)] underline underline-offset-2 pt-0.5"
                     >
                       <span>Deschide locația în Google Maps</span>
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -170,7 +170,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     href={SITE_INFO.sisterSiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] hover:text-[var(--accent-forest)] dark:text-[#7FD1B2]"
+                    className="inline-flex items-center gap-1 font-medium text-[var(--text-primary)] hover:text-[var(--accent-forest)] dark:text-[#8EC5D6]"
                   >
                     <span>{SITE_INFO.sisterSiteName} ({SITE_INFO.sisterSiteDisplay})</span>
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -187,8 +187,17 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                       Trimite-ne un mesaj
                     </h3>
-                    <p className="text-xs text-[var(--text-muted)]">
-                      Mesajul se va pregăti direct către {SITE_INFO.email}.
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                      Mesajul este salvat confidențial pentru echipa asociației
+                      (nu trimite automat un e-mail și nu este public). Poți
+                      folosi oricând și legătura directă către{' '}
+                      <a
+                        href={`mailto:${SITE_INFO.email}`}
+                        className="underline underline-offset-2 text-[var(--accent-link)]"
+                      >
+                        {SITE_INFO.email}
+                      </a>
+                      .
                     </p>
                   </div>
 
@@ -324,7 +333,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] rounded-md"
                     >
-                      <MessageCircle className="w-4 h-4 text-[var(--accent-forest)] dark:text-[#7FD1B2]" aria-hidden="true" />
+                      <MessageCircle className="w-4 h-4 text-[var(--accent-forest)] dark:text-[#8EC5D6]" aria-hidden="true" />
                       <span>WhatsApp</span>
                     </a>
                   </div>
@@ -347,7 +356,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-1.5">
-              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
+              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold-text)]">
                 Cum ajungi la noi
               </div>
               <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">
@@ -403,7 +412,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('/galerie-foto')}
-                  className="not-italic font-sans font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2] hover:text-[var(--text-primary)] underline underline-offset-2 cursor-pointer"
+                  className="not-italic font-sans font-semibold text-[var(--accent-forest)] dark:text-[#8EC5D6] hover:text-[var(--text-primary)] underline underline-offset-2 cursor-pointer"
                 >
                   Vezi captura Street View în galerie
                 </button>

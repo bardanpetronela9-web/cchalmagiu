@@ -92,7 +92,7 @@ export function PrayerSection({ onNavigate, compact = false }: PrayerSectionProp
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Intro text */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
+            <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold-text)]">
               Ne rugăm împreună
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[var(--text-primary)] leading-tight">
@@ -110,19 +110,21 @@ export function PrayerSection({ onNavigate, compact = false }: PrayerSectionProp
               </footer>
             </blockquote>
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-              Mesajul tău este direcționat direct către adresa oficială{' '}
+              Cererile trimise prin acest formular sunt salvate confidențial
+              pentru echipa asociației (nu sunt afișate public și nu trimit
+              automat un e-mail). Opțional, poți deschide propria aplicație de{' '}
               <a
                 href={`mailto:${SITE_INFO.email}`}
-                className="font-medium text-[var(--text-primary)] underline underline-offset-2"
+                className="font-medium text-[var(--accent-link)] underline underline-offset-2"
               >
-                {SITE_INFO.email}
-              </a>
-              . Poți trimite cererea și anonim, fără să lași date de contact.
+                e-mail ({SITE_INFO.email})
+              </a>{' '}
+              sau WhatsApp. Poți trimite cererea și anonim, fără date de contact.
             </p>
           </div>
 
           {/* Form */}
-          <div className="lg:col-span-7 bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md p-6 sm:p-8 lg:p-10">
+          <div className="lg:col-span-7 bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-xl p-6 sm:p-8 lg:p-10 editorial-shadow">
             {!submitted ? (
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -140,7 +142,7 @@ export function PrayerSection({ onNavigate, compact = false }: PrayerSectionProp
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Poți lăsa necompletat"
-                      className="w-full px-3.5 py-2.5 text-sm bg-[var(--surface-input)] border border-[var(--border-subtle)] rounded-md text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/70 focus:border-[var(--accent-gold)] focus:outline-none"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-[var(--surface-input)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/70 focus:border-[var(--accent-gold)] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -157,7 +159,7 @@ export function PrayerSection({ onNavigate, compact = false }: PrayerSectionProp
                       value={contact}
                       onChange={(e) => setContact(e.target.value)}
                       placeholder="Dacă dorești un răspuns"
-                      className="w-full px-3.5 py-2.5 text-sm bg-[var(--surface-input)] border border-[var(--border-subtle)] rounded-md text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/70 focus:border-[var(--accent-gold)] focus:outline-none"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-[var(--surface-input)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/70 focus:border-[var(--accent-gold)] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -177,7 +179,7 @@ export function PrayerSection({ onNavigate, compact = false }: PrayerSectionProp
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Scrie aici pentru ce dorești să ne rugăm..."
-                    className="w-full px-3.5 py-2.5 text-sm bg-[var(--surface-input)] border border-[var(--border-subtle)] rounded-md text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/70 focus:border-[var(--accent-gold)] focus:outline-none resize-y"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[var(--surface-input)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/70 focus:border-[var(--accent-gold)] focus:outline-none resize-y"
                   />
                 </div>
 
@@ -186,18 +188,16 @@ export function PrayerSection({ onNavigate, compact = false }: PrayerSectionProp
                     type="checkbox"
                     checked={consent}
                     onChange={(e) => setConsent(e.target.checked)}
-                    className="mt-0.5 w-4 h-4 accent-[var(--accent-forest)] rounded cursor-pointer shrink-0"
+                    className="mt-0.5 w-4 h-4 accent-[var(--accent-primary)] rounded cursor-pointer shrink-0"
                   />
                   <span>
-                    Sunt de acord ca mesajul meu să fie redirecționat către{' '}
-                    <span className="font-medium text-[var(--text-primary)]">
-                      {SITE_INFO.email}
-                    </span>{' '}
-                    exclusiv în scop de rugăciune și sprijin spiritual, conform{' '}
+                    Sunt de acord ca cererea mea de rugăciune să fie păstrată
+                    confidențial de echipa {SITE_INFO.associationName}, exclusiv
+                    în scop de rugăciune și sprijin spiritual, conform{' '}
                     <button
                       type="button"
                       onClick={() => onNavigate('/politica-de-confidentialitate')}
-                      className="underline underline-offset-2 text-[var(--text-primary)] hover:text-[var(--accent-forest)] dark:text-[#7FD1B2] cursor-pointer"
+                      className="underline underline-offset-2 text-[var(--accent-link)] cursor-pointer"
                     >
                       Politicii de confidențialitate
                     </button>
@@ -215,66 +215,67 @@ export function PrayerSection({ onNavigate, compact = false }: PrayerSectionProp
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] disabled:opacity-60 rounded-md transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 text-sm font-semibold text-[#FAF8F3] bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] disabled:opacity-60 rounded-lg transition-colors cursor-pointer"
                   >
                     <Send className="w-4 h-4" aria-hidden="true" />
-                    <span>{submitting ? 'Se trimite...' : 'Trimite cererea de rugăciune'}</span>
+                    <span>{submitting ? 'Se salvează...' : 'Trimite cererea de rugăciune'}</span>
                   </button>
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:bg-transparent rounded-md transition-colors"
+                    className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] rounded-lg transition-colors"
                   >
-                    <MessageCircle className="w-4 h-4 text-[var(--accent-forest)] dark:text-[#7FD1B2]" aria-hidden="true" />
-                    <span>Trimite pe WhatsApp</span>
+                    <MessageCircle className="w-4 h-4 text-[var(--accent-link)]" aria-hidden="true" />
+                    <span>Deschide WhatsApp</span>
                   </a>
                 </div>
               </form>
             ) : (
               <div className="space-y-5 animate-fade-in">
                 <div className="space-y-2">
-                  <div className="text-xs font-semibold tracking-wider text-[var(--accent-forest)] dark:text-[#7FD1B2]">
-                    Cerere înregistrată
+                  <div className="text-xs font-semibold tracking-wider uppercase text-[var(--accent-link)]">
+                    Confirmare primire
                   </div>
                   <h3 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
                     Mulțumim că ne-ai scris. Ne rugăm pentru tine!
                   </h3>
                   <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                    Cererea ta a fost salvată în siguranță pentru echipa
-                    Centrului Creștin Hălmagiu. Dacă dorești, ne-o poți trimite
-                    și direct pe email (
+                    Cererea ta a fost înregistrată confidențial în baza de date
+                    a echipei Centrului Creștin Hălmagiu. Opțional, butoanele de
+                    mai jos deschid aplicația ta de email sau WhatsApp pentru a
+                    trimite și o copie directă către{' '}
                     <span className="font-medium text-[var(--text-primary)]">
                       {SITE_INFO.email}
                     </span>
-                    ) sau pe WhatsApp.
+                    .
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={mailtoUrl}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#FAF8F3] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-md transition-colors"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-semibold text-[#FAF8F3] bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] rounded-lg transition-colors"
                   >
                     <Mail className="w-4 h-4" aria-hidden="true" />
-                    <span>Trimite și pe email</span>
+                    <span>Deschide aplicația de email</span>
                   </a>
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:bg-transparent rounded-md transition-colors"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] rounded-lg transition-colors"
                   >
-                    <MessageCircle className="w-4 h-4 text-[var(--accent-forest)] dark:text-[#7FD1B2]" aria-hidden="true" />
-                    <span>Trimite pe WhatsApp</span>
+                    <MessageCircle className="w-4 h-4 text-[var(--accent-link)]" aria-hidden="true" />
+                    <span>Deschide WhatsApp</span>
                   </a>
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                   >
                     {copied ? (
-                      <Check className="w-4 h-4 text-[var(--accent-forest)] dark:text-[#7FD1B2]" aria-hidden="true" />
+                      <Check className="w-4 h-4 text-[var(--accent-link)]" aria-hidden="true" />
                     ) : (
                       <Copy className="w-4 h-4" aria-hidden="true" />
                     )}

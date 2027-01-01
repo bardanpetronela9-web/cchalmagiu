@@ -27,7 +27,7 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
           <div className="space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
               <div className="space-y-1">
-                <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
+                <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold-text)]">
                   Filmări directe din centru
                 </div>
                 <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">
@@ -54,7 +54,7 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
                     key={video.id}
                     className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md overflow-hidden flex flex-col"
                   >
-                    <div className="bg-[#091310] h-[420px] flex items-center justify-center">
+                    <div className="bg-[#0C1A21] h-[420px] flex items-center justify-center">
                       <video
                         controls
                         preload="metadata"
@@ -82,7 +82,7 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
           {/* YouTube videos & shorts */}
           <div className="space-y-8">
             <div className="space-y-1 border-b border-[var(--border-subtle)] pb-4">
-              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
+              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold-text)]">
                 YouTube oficial
               </div>
               <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">
@@ -99,7 +99,7 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
                     className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md overflow-hidden flex flex-col"
                   >
                     <div
-                      className={`bg-[#091310] ${
+                      className={`bg-[#0C1A21] ${
                         video.format === 'short' ? 'aspect-[9/16]' : 'aspect-video'
                       }`}
                     >
@@ -114,7 +114,7 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
                     </div>
                     <div className="p-5 space-y-2 flex-1 flex flex-col justify-between">
                       <div className="space-y-1">
-                        <div className="text-xs text-[var(--accent-gold)] font-medium">
+                        <div className="text-xs text-[var(--accent-gold-text)] font-medium">
                           {video.format === 'short' ? 'YouTube Shorts' : 'Video YouTube'}
                         </div>
                         <h3 className="font-serif text-xl font-semibold text-[var(--text-primary)] leading-snug">
@@ -128,7 +128,7 @@ export function VideoGalleryPage({ onNavigate }: VideoGalleryPageProps) {
                         href={video.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="pt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2] hover:text-[var(--text-primary)] transition-colors self-start"
+                        className="pt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-forest)] dark:text-[#8EC5D6] hover:text-[var(--text-primary)] transition-colors self-start"
                       >
                         <span>Deschide pe YouTube</span>
                         <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

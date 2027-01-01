@@ -97,6 +97,7 @@ export function PhotoGalleryPage({ onNavigate }: PhotoGalleryPageProps) {
                 >
                   <SafeImage
                     src={photo.src}
+                    webpSrc={photo.src.replace(/\.(jpe?g|png)$/i, '.webp')}
                     alt={photo.title}
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                   />
@@ -136,7 +137,7 @@ export function PhotoGalleryPage({ onNavigate }: PhotoGalleryPageProps) {
           role="dialog"
           aria-modal="true"
           aria-label={activePhoto.title}
-          className="fixed inset-0 z-50 bg-[#091310]/95 backdrop-blur-xs flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-[#0C1A21]/95 backdrop-blur-xs flex items-center justify-center p-4 sm:p-8"
           onClick={() => setActiveIndex(null)}
         >
           <button
@@ -192,7 +193,7 @@ export function PhotoGalleryPage({ onNavigate }: PhotoGalleryPageProps) {
                 {activePhoto.title}
               </div>
               <p className="text-sm text-white/75">{activePhoto.caption}</p>
-              <div className="text-xs text-[#C6A96E] pt-1 tabular-nums">
+              <div className="text-xs text-[#DFBA73] pt-1 tabular-nums">
                 {activeIndex + 1} / {filtered.length}
               </div>
             </div>

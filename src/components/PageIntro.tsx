@@ -12,7 +12,7 @@ export function PageIntro({ kicker, title, subtitle, onNavigate }: PageIntroProp
     <section className="bg-[var(--surface-band)] border-b border-[var(--border-subtle)] py-12 sm:py-16 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-4">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--accent-gold)] tracking-[0.12em] uppercase">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--accent-gold-text)] tracking-[0.12em] uppercase">
             {onNavigate && (
               <>
                 <button

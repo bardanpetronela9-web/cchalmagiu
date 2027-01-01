@@ -5,6 +5,7 @@ export type PageRoute =
   | '/slujiri-si-proiecte'
   | '/programe-pentru-copii'
   | '/ajutor-pentru-comunitate'
+  | '/implica-te'
   | '/televiziunea-crestina'
   | '/galerie-foto'
   | '/videoclipuri'

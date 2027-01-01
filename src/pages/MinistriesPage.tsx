@@ -98,7 +98,7 @@ export function MinistriesPage({ onNavigate }: MinistriesPageProps) {
                 className="border-t border-[var(--border-subtle)] pt-6 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-2.5">
-                  <div className="text-xs font-medium text-[var(--accent-gold)] tabular-nums">
+                  <div className="text-xs font-medium text-[var(--accent-gold-text)] tabular-nums">
                     {item.number}
                   </div>
                   <h2 className="font-serif text-2xl sm:text-[1.7rem] font-semibold text-[var(--text-primary)] leading-snug">
@@ -113,7 +113,7 @@ export function MinistriesPage({ onNavigate }: MinistriesPageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate(item.route!)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2] hover:text-[var(--text-primary)] transition-colors cursor-pointer self-start"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-forest)] dark:text-[#8EC5D6] hover:text-[var(--text-primary)] transition-colors cursor-pointer self-start"
                   >
                     <span>{item.linkLabel}</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />

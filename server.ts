@@ -458,8 +458,8 @@ async function startServer() {
             undelemnGiftEligible: undelemnGiftEligible ? 'yes' : 'no',
             note,
           },
-          success_url: `${baseOrigin}/?plata=succes&session_id={CHECKOUT_SESSION_ID}#/donatii`,
-          cancel_url: `${baseOrigin}/?plata=anulat#/donatii`,
+          success_url: `${baseOrigin}/donatii?plata=succes&session_id={CHECKOUT_SESSION_ID}`,
+          cancel_url: `${baseOrigin}/donatii?plata=anulat`,
         });
 
         if (!session.url || !session.url.startsWith('https://checkout.stripe.com/')) {
@@ -542,6 +542,25 @@ async function startServer() {
   app.all('/api/*', (_req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     res.status(404).json({ error: 'API_NOT_FOUND' });
+  });
+
+  // Explicit SEO static file handlers so dev/prod always return proper MIME types
+  app.get('/robots.txt', (_req, res) => {
+    const filePath = path.resolve(__dirname, IS_PROD ? 'dist/robots.txt' : 'public/robots.txt');
+    if (fs.existsSync(filePath)) {
+      res.type('text/plain; charset=utf-8').sendFile(filePath);
+    } else {
+      res.status(404).type('text/plain').send('Not found');
+    }
+  });
+
+  app.get('/sitemap.xml', (_req, res) => {
+    const filePath = path.resolve(__dirname, IS_PROD ? 'dist/sitemap.xml' : 'public/sitemap.xml');
+    if (fs.existsSync(filePath)) {
+      res.type('application/xml; charset=utf-8').sendFile(filePath);
+    } else {
+      res.status(404).type('text/plain').send('Not found');
+    }
   });
 
   if (!IS_PROD) {

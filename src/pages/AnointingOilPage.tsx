@@ -86,20 +86,27 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
                   />
                 </div>
                 <figcaption className="text-xs font-serif italic text-[var(--text-muted)] mt-3">
-                  {UNDELEMN_INFO.volume} — preparat din cele 5 componente
-                  biblice în cantități proporționate conform Scripturii. (Fotografia
-                  reală a sticluței se află în Galerie foto.)
+                  Imagine ilustrativă — {UNDELEMN_INFO.volume}. Fotografia reală
+                  a sticluței se află în{' '}
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('/galerie-foto')}
+                    className="not-italic underline underline-offset-2 text-[var(--accent-link)] cursor-pointer"
+                  >
+                    Galeria foto
+                  </button>
+                  .
                 </figcaption>
               </figure>
             </div>
 
             <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
               <div className="space-y-3">
-                <div className="text-xs font-semibold tracking-[0.12em] uppercase text-[var(--accent-gold)]">
-                  Fără preț · Nu se vinde
+                <div className="text-xs font-semibold tracking-[0.12em] uppercase text-[var(--accent-gold-text)]">
+                  Fără preț · Nu se vinde · În limita stocului disponibil
                 </div>
                 <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[var(--text-primary)] leading-tight">
-                  Oferit gratuit ca semn de prețuire și părtășie
+                  Oferit gratuit ca semn de prețuire și recunoștință
                 </h2>
                 <p className="text-[var(--text-body)] leading-relaxed">
                   Din prețuire pentru cei care stau alături de Centrul Creștin
@@ -117,8 +124,10 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
                     250 Lei
                   </strong>
                   , acest flacon este felul nostru simplu de a spune mulțumesc —
-                  un semn de recunoștință, de rugăciune și de părtășie. Livrarea
-                  pe teritoriul României este oferită tot din partea noastră.
+                  un semn de recunoștință, de rugăciune și de părtășie. Oferirea
+                  darului nu condiționează beneficii spirituale și se face în
+                  limita stocului disponibil. Livrarea pe teritoriul României
+                  este oferită tot din partea noastră.
                 </p>
               </div>
 
@@ -131,15 +140,21 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
                   </dd>
                 </div>
                 <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-[var(--text-muted)]">Donație minimă pentru dar</dt>
-                  <dd className="font-semibold text-[var(--accent-forest)] dark:text-[#7FD1B2] text-right tabular-nums">
-                    250 Lei (gratuit ca recunoștință)
+                  <dt className="text-[var(--text-muted)]">Condiții dar</dt>
+                  <dd className="font-semibold text-[var(--accent-link)] text-right tabular-nums">
+                    Gratuit la donații de la 250 Lei (în limita stocului)
+                  </dd>
+                </div>
+                <div className="py-3 flex justify-between gap-4">
+                  <dt className="text-[var(--text-muted)]">Disponibilitate</dt>
+                  <dd className="font-medium text-[var(--text-primary)] text-right">
+                    În limita stocului disponibil
                   </dd>
                 </div>
                 <div className="py-3 flex justify-between gap-4">
                   <dt className="text-[var(--text-muted)]">Transport în România</dt>
                   <dd className="font-medium text-[var(--text-primary)] text-right">
-                    Gratuit (achitat de noi)
+                    Gratuit (achitat de asociație)
                   </dd>
                 </div>
                 <div className="py-3 flex justify-between gap-4">
@@ -154,14 +169,14 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('/donatii')}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#FAF8F3] bg-[var(--accent-forest)] hover:bg-[var(--accent-forest-hover)] rounded-md transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 min-h-[46px] px-6 py-3 text-sm font-semibold text-[#FAF8F3] bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] rounded-lg transition-colors cursor-pointer"
                 >
                   <span>Mergi la pagina de donații</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
                 <a
                   href="#trimite-date-livrare"
-                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:bg-[var(--surface-card)] rounded-md transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[46px] px-5 py-3 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] rounded-lg transition-colors"
                 >
                   <span>Trimite datele de livrare</span>
                 </a>
@@ -172,7 +187,7 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
           {/* 5 Biblical Components */}
           <div className="space-y-8 border-t border-[var(--border-subtle)] pt-14">
             <div className="max-w-2xl space-y-2">
-              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
+              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold-text)]">
                 Rețetă conform Bibliei · {UNDELEMN_INFO.scriptureRef}
               </div>
               <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">
@@ -186,7 +201,7 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
                   key={item.name}
                   className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md p-5 space-y-2"
                 >
-                  <div className="text-xs font-medium text-[var(--accent-gold)] tabular-nums">
+                  <div className="text-xs font-medium text-[var(--accent-gold-text)] tabular-nums">
                     0{idx + 1}
                   </div>
                   <h3 className="font-serif text-xl font-semibold text-[var(--text-primary)] leading-snug">
@@ -206,7 +221,7 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
             className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start border-t border-[var(--border-subtle)] pt-14"
           >
             <div className="lg:col-span-5 space-y-5">
-              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
+              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold-text)]">
                 Cum primești coletul
               </div>
               <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)] leading-tight">
@@ -215,7 +230,7 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
 
               <ol className="space-y-4 text-sm text-[var(--text-muted)] leading-relaxed">
                 <li className="flex gap-3">
-                  <span className="font-serif text-lg font-semibold text-[var(--accent-gold)] leading-none mt-0.5 tabular-nums">
+                  <span className="font-serif text-lg font-semibold text-[var(--accent-gold-text)] leading-none mt-0.5 tabular-nums">
                     1.
                   </span>
                   <span>
@@ -234,7 +249,7 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
                   </span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="font-serif text-lg font-semibold text-[var(--accent-gold)] leading-none mt-0.5 tabular-nums">
+                  <span className="font-serif text-lg font-semibold text-[var(--accent-gold-text)] leading-none mt-0.5 tabular-nums">
                     2.
                   </span>
                   <span>
@@ -244,7 +259,7 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
                   </span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="font-serif text-lg font-semibold text-[var(--accent-gold)] leading-none mt-0.5 tabular-nums">
+                  <span className="font-serif text-lg font-semibold text-[var(--accent-gold-text)] leading-none mt-0.5 tabular-nums">
                     3.
                   </span>
                   <span>
@@ -266,9 +281,16 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
             <div className="lg:col-span-7 bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md p-6 sm:p-8 lg:p-10">
               {!prepared ? (
                 <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                  <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
-                    <PackageCheck className="w-4 h-4 text-[var(--accent-forest)] dark:text-[#7FD1B2]" aria-hidden="true" />
-                    <span>Trimite datele de expediere către {SITE_INFO.email}</span>
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+                      <PackageCheck className="w-4 h-4 text-[var(--accent-link)]" aria-hidden="true" />
+                      <span>Pregătește mesajul de expediere către {SITE_INFO.email}</span>
+                    </div>
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                      Acest formular nu trimite automat datele pe server; la
+                      apăsarea butonului se va deschide aplicația ta de e-mail
+                      (sau poți folosi WhatsApp) pentru a expedia mesajul.
+                    </p>
                   </div>
 
                   <div>
@@ -387,7 +409,7 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:bg-transparent rounded-md transition-colors"
                     >
-                      <MessageCircle className="w-4 h-4 text-[var(--accent-forest)] dark:text-[#7FD1B2]" aria-hidden="true" />
+                      <MessageCircle className="w-4 h-4 text-[var(--accent-forest)] dark:text-[#8EC5D6]" aria-hidden="true" />
                       <span>Trimite pe WhatsApp</span>
                     </a>
                   </div>
@@ -416,7 +438,7 @@ export function AnointingOilPage({ onNavigate }: AnointingOilPageProps) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] border border-[var(--border-subtle)] hover:bg-transparent rounded-md transition-colors"
                     >
-                      <MessageCircle className="w-4 h-4 text-[var(--accent-forest)] dark:text-[#7FD1B2]" aria-hidden="true" />
+                      <MessageCircle className="w-4 h-4 text-[var(--accent-forest)] dark:text-[#8EC5D6]" aria-hidden="true" />
                       <span>Trimite pe WhatsApp</span>
                     </a>
                   </div>

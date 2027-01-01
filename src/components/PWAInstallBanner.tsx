@@ -87,7 +87,7 @@ export function PWAInstallBanner() {
           role="dialog"
           aria-modal="true"
           aria-label="Ghid instalare iPhone"
-          className="fixed inset-0 z-50 bg-[#091310]/75 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#0C1A21]/75 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setShowGuide(false)}
         >
           <div

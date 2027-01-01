@@ -20,7 +20,7 @@ export function BeliefsPage({ onNavigate }: BeliefsPageProps) {
           {/* Traditional Nicene-Constantinopolitan Creed (unmodified) */}
           <article className="bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-md p-8 sm:p-12 space-y-6">
             <div className="space-y-2 border-b border-[var(--border-subtle)] pb-5">
-              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
+              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold-text)]">
                 Mărturisirea istorică a credinței creștine
               </div>
               <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">
@@ -73,7 +73,7 @@ export function BeliefsPage({ onNavigate }: BeliefsPageProps) {
           {/* Explanation */}
           <article className="space-y-6 text-[var(--text-body)] leading-[1.8]">
             <div className="space-y-2 border-b border-[var(--border-subtle)] pb-4">
-              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold)]">
+              <div className="text-xs font-semibold tracking-wider text-[var(--accent-gold-text)]">
                 Explicația noastră
               </div>
               <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">

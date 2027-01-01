@@ -5,80 +5,90 @@
   --font-serif: "Lora", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  --color-cream: #FAF7F1;
-  --color-cream-soft: #F2EDE3;
-  --color-parchment: #E5DEC9;
-  --color-navy: #173028;
-  --color-navy-light: #214237;
-  --color-navy-muted: #52655D;
-  --color-forest: #1E4438;
-  --color-forest-hover: #15332A;
-  --color-gold: #8C6A2E;
-  --color-gold-soft: #D6B472;
+  --color-canvas: #FAF8F3;
+  --color-canvas-soft: #F2EFE7;
+  --color-surface: #FFFFFF;
+  --color-petrol: #123F50;
+  --color-petrol-hover: #0D313F;
+  --color-petrol-dark: #152B36;
+  --color-petrol-muted: #52616A;
+  --color-gold: #B88B42;
+  --color-gold-text: #856022;
+  --color-gold-soft: #DFBA73;
 }
 
 :root {
   color-scheme: light;
-  --sky-gradient: linear-gradient(180deg, #faf7f1 0%, #f3eee4 52%, #ebe4d7 100%);
-  --header-bg: rgba(250, 247, 241, 0.92);
-  --surface-card: rgba(255, 254, 251, 0.94);
-  --surface-card-solid: #fffefb;
-  --surface-band: rgba(235, 229, 217, 0.50);
-  --surface-input: #f7f3eb;
-  --surface-image-bg: #e4dccd;
-  --border-subtle: #d8cfc0;
-  --border-soft: #e6dfd1;
-  --text-primary: #172721;
-  --text-body: #2c3f37;
-  --text-muted: #52655d;
-  --accent-gold: #8c6a2e;
-  --accent-forest: #1e4438;
-  --accent-forest-hover: #15332a;
-  --btn-navy-bg: #173028;
-  --btn-navy-hover: #214237;
-  --btn-navy-text: #faf7f1;
-  --footer-bg: #11231d;
-  --bar-bg: #173028;
-  --shadow-editorial: 0 18px 42px -18px rgba(23, 39, 33, 0.16);
+  --bg-canvas: #faf8f3;
+  --sky-gradient: linear-gradient(180deg, #faf8f3 0%, #f5f1e8 55%, #efeae0 100%);
+  --header-bg: rgba(250, 248, 243, 0.94);
+  --surface-card: rgba(255, 255, 255, 0.96);
+  --surface-card-solid: #ffffff;
+  --surface-band: rgba(239, 234, 224, 0.56);
+  --surface-input: #f7f4ee;
+  --surface-image-bg: #e6e2d8;
+  --border-subtle: #d5dce0;
+  --border-soft: #e6eaec;
+  --text-primary: #152b36;
+  --text-body: #2a3e48;
+  --text-muted: #52616a;
+  --accent-primary: #123f50;
+  --accent-primary-hover: #0d313f;
+  --accent-gold: #b88b42;
+  --accent-gold-text: #856022;
+  --accent-link: #123f50;
+  /* Semantic aliases kept for existing components */
+  --accent-forest: #123f50;
+  --accent-forest-hover: #0d313f;
+  --btn-navy-bg: #152b36;
+  --btn-navy-hover: #1e3b49;
+  --btn-navy-text: #faf8f3;
+  --footer-bg: #152b36;
+  --bar-bg: #123f50;
+  --overlay-bg: #0c1a21;
+  --shadow-editorial: 0 18px 42px -18px rgba(21, 43, 54, 0.14);
 }
 
 .dark {
   color-scheme: dark;
-  --sky-gradient: linear-gradient(180deg, #0d1915 0%, #12241e 50%, #172e26 100%);
-  --header-bg: rgba(13, 25, 21, 0.93);
-  --surface-card: rgba(22, 42, 35, 0.92);
-  --surface-card-solid: #162a23;
-  --surface-band: rgba(16, 33, 27, 0.58);
-  --surface-input: #0f1f1a;
-  --surface-image-bg: #10201a;
-  --border-subtle: #2c493e;
-  --border-soft: #213a30;
-  --text-primary: #f5f1e9;
-  --text-body: #ddd6c8;
-  --text-muted: #b0bba9;
-  --accent-gold: #dcb976;
-  --accent-forest: #2d6652;
-  --accent-forest-hover: #387b64;
-  --btn-navy-bg: #23473a;
-  --btn-navy-hover: #2f5c4c;
-  --btn-navy-text: #faf7f1;
-  --footer-bg: #08120e;
-  --bar-bg: #11221c;
-  --shadow-editorial: 0 18px 44px -18px rgba(0, 0, 0, 0.5);
+  --bg-canvas: #0c1a21;
+  --sky-gradient: linear-gradient(180deg, #0c1a21 0%, #10232c 52%, #152b36 100%);
+  --header-bg: rgba(12, 26, 33, 0.94);
+  --surface-card: rgba(21, 43, 54, 0.92);
+  --surface-card-solid: #152b36;
+  --surface-band: rgba(14, 31, 40, 0.64);
+  --surface-input: #0e2029;
+  --surface-image-bg: #10222b;
+  --border-subtle: #284552;
+  --border-soft: #1f3844;
+  --text-primary: #f5f2eb;
+  --text-body: #d6dfe3;
+  --text-muted: #a7b8c0;
+  --accent-primary: #1f627a;
+  --accent-primary-hover: #287692;
+  --accent-gold: #dfba73;
+  --accent-gold-text: #dfba73;
+  --accent-link: #8ec5d6;
+  /* Semantic aliases kept for existing components */
+  --accent-forest: #1f627a;
+  --accent-forest-hover: #287692;
+  --btn-navy-bg: #18495c;
+  --btn-navy-hover: #215e75;
+  --btn-navy-text: #faf8f3;
+  --footer-bg: #09141a;
+  --bar-bg: #0f242e;
+  --overlay-bg: #071015;
+  --shadow-editorial: 0 18px 44px -18px rgba(0, 0, 0, 0.55);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #faf7f1;
+    background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
-  }
-
-  html.dark {
-    background-color: #0d1915;
   }
 
   body {

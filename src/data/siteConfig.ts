@@ -143,10 +143,11 @@ export const PRIMARY_NAV: NavGroup[] = [
     label: 'Slujiri',
     children: [
       { label: 'Slujiri și proiecte', route: '/slujiri-si-proiecte', description: 'Lucrarea noastră în zona Hălmagiu' },
-      { label: 'Televiziunea creștină', route: '/televiziunea-crestina', description: 'Proiectul Lumina Vie TV' },
-      { label: 'Undelemn Special Biblic (dar)', route: '/undelemn-sfant', description: 'Sticluță de 10 ml pentru primii donatori' },
+      { label: 'Televiziunea creștină', route: '/televiziunea-crestina', description: 'Proiectul Lumina Vie TV (în dezvoltare)' },
+      { label: 'Undelemn Special Biblic (dar)', route: '/undelemn-sfant', description: 'Sticluță de 10 ml — informații și condiții' },
     ],
   },
+  { label: 'Implică-te', route: '/implica-te' },
   {
     label: 'Media',
     children: [
@@ -156,6 +157,81 @@ export const PRIMARY_NAV: NavGroup[] = [
   },
   { label: 'Contact', route: '/contact' },
 ];
+
+export interface ActivityItem {
+  id: string;
+  frequency: string;
+  title: string;
+  details: string;
+  location: string;
+  status: 'confirmat' | 'la_anunt';
+}
+
+/**
+ * Calendar actualizabil al activităților — conține exclusiv informații confirmate.
+ * Pentru a adăuga un eveniment nou, adaugă un obiect nou în această listă.
+ */
+export const ACTIVITY_CALENDAR: ActivityItem[] = [
+  {
+    id: 'duminica-predicare',
+    frequency: 'În fiecare duminică, ora 15:00',
+    title: 'Predicare biblică expozitivă și tematică',
+    details: 'Întâlnire creștină deschisă tuturor: Cuvântul lui Dumnezeu, cântare și rugăciune.',
+    location: 'Calea Moților nr. 108, Hălmagiu',
+    status: 'confirmat',
+  },
+  {
+    id: 'programe-copii',
+    frequency: 'Program anunțat din timp',
+    title: 'Activități biblice pentru copii (în colaborare cu AMEC)',
+    details: 'Întâlnirile speciale și orarul pentru copii se anunță direct la telefon/WhatsApp 0772 211 762.',
+    location: 'Centrul Creștin Hălmagiu',
+    status: 'la_anunt',
+  },
+  {
+    id: 'lucrari-renovare',
+    frequency: 'În funcție de etape și voluntari',
+    title: 'Zile de lucru și renovare a spațiului',
+    details: 'Voluntarii care doresc să ajute la renovare sunt invitați să se înscrie prin formularul de mai jos.',
+    location: 'Calea Moților nr. 108, Hălmagiu',
+    status: 'la_anunt',
+  },
+];
+
+export const RENOVATION_OBJECTIVES = {
+  completed: [
+    'Preluarea clădirii fostului autoservice de pe Calea Moților nr. 108, Hălmagiu',
+    'Amenajarea sălii principale pentru întâlnirile duminicale de la ora 15:00',
+    'Demararea lucrărilor de renovare și vopsire în încăperea dedicată copiilor',
+    'Dotarea de bază pentru desfășurarea predicării, închinării și întâlnirilor cu copiii',
+  ],
+  needed: [
+    'Finalizarea lucrărilor de renovare, izolație, încălzire și finisaje interioare',
+    'Amenajarea completă și mobilarea spațiului pentru activitățile copiilor',
+    'Îmbunătățirea accesibilității pentru persoanele cu dizabilități',
+    'Echipare tehnică și organizatorică pentru dezvoltarea proiectului media Lumina Vie TV',
+  ],
+} as const;
+
+export const TV_VOLUNTEER_ROLES = [
+  'Reporteri',
+  'Prezentatori',
+  'Cameramani',
+  'Editori video / audio',
+  'Tehnicieni',
+  'Persoane dispuse să participe la interviuri',
+] as const;
+
+export const REAL_HOME_PHOTOS = {
+  heroGathering: './assets/aistudio/WhatsApp_Image_2026-12-28_at_16.27.29__1__063463b1.jpeg',
+  beforeExterior: './assets/aistudio/Screenshot_2026-12-28_173104_4c012695.png',
+  renovationKidsRoom: './assets/aistudio/WhatsApp_Image_2026-12-28_at_16.27.27__6__2a4276ba.jpeg',
+  renovationHall: './assets/aistudio/WhatsApp_Image_2026-12-28_at_16.27.27__7__8f784578.jpeg',
+  kidsActivity: './assets/aistudio/WhatsApp_Image_2026-12-28_at_16.27.27__4__68ada3f5.jpeg',
+  kidsNativity: './assets/aistudio/WhatsApp_Image_2026-12-28_at_16.27.27__1__4c0e37e6.jpeg',
+  prayerCommunity: './assets/aistudio/WhatsApp_Image_2026-12-28_at_16.27.27__2__125639af.jpeg',
+  preachingSunday: './assets/aistudio/WhatsApp_Image_2026-12-28_at_16.27.29_af1724c7.jpeg',
+} as const;
 
 export const LEGAL_LINKS: { label: string; route: PageRoute }[] = [
   { label: 'Politica de confidențialitate', route: '/politica-de-confidentialitate' },
